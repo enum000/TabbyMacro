@@ -1,5 +1,7 @@
 <div align="center">
 
+<a href="https://github.com/enum000/TabbyMacro"><img src="docs/star.png" alt="Поставь звезду Tabby Macro на GitHub"></a>
+
 <img src="macro/web/img/tabby.png" width="150" alt="Tabby Bee">
 
 # Tabby Macro
