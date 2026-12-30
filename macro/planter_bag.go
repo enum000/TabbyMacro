@@ -180,6 +180,25 @@ func sameBag(a, b *image.RGBA) bool {
 	return diff*25 <= n
 }
 
+// listed: на снимке есть строки инвентаря, хотя бы две. Подложка у них светлая и непрозрачная, как в sameBag.
+func (e *Engine) listed(img *image.RGBA) bool {
+	r, run, rows := img.Bounds(), 0, 0
+	for y := r.Min.Y; y < r.Max.Y; y++ {
+		light, all := 0, 0
+		for x := r.Min.X + r.Dx()*32/100; x < r.Max.X*98/100; x += 2 {
+			light += btoi(at(img, x, y).min() >= 205)
+			all++
+		}
+		if run++; light*10 < all*4 {
+			run = 0
+		}
+		if run == e.scaled(bagRow)/2 {
+			rows++
+		}
+	}
+	return rows >= 2
+}
+
 // scrollEnd листает до самого верха (1) или низа (-1).
 func (e *Engine) scrollEnd(way int) (*image.RGBA, error) {
 	var old *image.RGBA
@@ -256,10 +275,11 @@ func (e *Engine) findPlanter(id string) (image.Point, bool, error) {
 	if err != nil {
 		return image.Point{}, false, err
 	}
-	seen, img := map[string]bool{}, last
+	seen, img, list := map[string]bool{}, last, false
 	for same, i := 0, 0; same < 3 && i < 160; i++ {
 		if same++; i == 0 || !sameBag(last, img) {
 			same = 0
+			list = list || e.listed(img)
 			p := inkOf(img, img.Bounds(), true)
 			small := p.less(wordLess)
 			if at, ok := e.spotInBag(p, small, img.Bounds().Min, id); ok {
@@ -298,7 +318,12 @@ func (e *Engine) findPlanter(id string) (image.Point, bool, error) {
 	}
 	e.keep("плантера нет в инвентаре.png")
 	if len(seen) == 0 {
-		return image.Point{}, false, fmt.Errorf("%w: не вижу списка в инвентаре", errPlanter)
+		if !list {
+			return image.Point{}, false, fmt.Errorf("%w: не вижу списка в инвентаре", errPlanter)
+		}
+		// У новичка плантеров может не быть совсем. Это не поломка, и искать их каждые десять минут незачем.
+		e.note("Список в инвентаре вижу, но ни одного плантера в нём нет")
+		e.mishap("errand", true, "Плантеры: в инвентаре не увидел ни одного")
 	}
 	e.writePlanters(func(b *planterBook) {
 		until := e.g.Now().Add(planterForget)

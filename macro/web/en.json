@@ -1300,5 +1300,7 @@
   "Подстроился под новый экран, продолжаю": "Adjusted to the new screen, going on",
   "Окно игры %s на %s, масштаб %s %": "Game window %s by %s, scale %s%",
   "окно Roblox слишком маленькое для масштаба Windows %s %, и часть меню игры не видна. Разверни Roblox на весь экран, а если не поможет, поставь масштаб 100 % в параметрах экрана Windows и перезапусти Roblox": "the Roblox window is too small for the Windows scale of %s%, so part of the game menu is hidden. Make Roblox full screen, and if that doesn't help, set the scale to 100% in Windows display settings and restart Roblox",
-  "окно Roblox слишком маленькое, и часть меню игры не видна. Разверни Roblox на весь экран": "the Roblox window is too small, so part of the game menu is hidden. Make Roblox full screen"
+  "окно Roblox слишком маленькое, и часть меню игры не видна. Разверни Roblox на весь экран": "the Roblox window is too small, so part of the game menu is hidden. Make Roblox full screen",
+  "Плантеры: в инвентаре не увидел ни одного": "Planters: none seen in the inventory",
+  "Скорость: %s": "Speed: %s"
 }

@@ -401,6 +401,10 @@ func seeGear(img *image.RGBA) gear {
 	return gearIdle
 }
 
+// menuBlank — сколько щелчков колеса листать, пока строк статистики не видно. Настройки над ними занимают около 980 точек, щелчок
+// сдвигает меню примерно на 100.
+const menuBlank = 15
+
 // openStats открывает статистику и листает до Movespeed. Если не получилось, скорость считается по значку Haste.
 func (e *Engine) openStats() error {
 	e.menuAt = time.Time{}
@@ -450,7 +454,7 @@ func (e *Engine) openStats() error {
 	for _, way := range []int{-1, 1} { // сначала вниз до конца, потом вверх
 		var old *image.RGBA
 		img, err := shot()
-		for same, i := 0, 0; same < 3 && i < 150; i++ {
+		for same, blank, i := 0, 0, 0; same < 3 && i < 150; i++ {
 			if err != nil {
 				return e.noStats("не вижу меню")
 			}
@@ -468,6 +472,10 @@ func (e *Engine) openStats() error {
 			}
 			if same++; old == nil || !sameMenu(old, img) {
 				same = 0
+			}
+			// Над статистикой стоят промокоды и настройки. В невысоком окне видны только они, строк нет, и кажется, что меню не сдвинулось.
+			if len(statRows(img)) == 0 && blank < menuBlank {
+				same, blank = 0, blank+1
 			}
 			old = img
 			if !e.g.Focused() {
@@ -495,6 +503,7 @@ func (e *Engine) noStats(why string) error {
 	e.noMenu++
 	e.keep("меню игры.png")
 	e.say("Скорость в игре не вижу: %s. Считаю по значку Haste", why)
+	e.mishap("errand", true, "Скорость: "+why)
 	return nil
 }
 

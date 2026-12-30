@@ -514,6 +514,37 @@ func TestBagFind(t *testing.T) {
 	}
 }
 
+// У новичка нет ни одного плантера. Это не поломка: макрос запоминает и не возвращается к инвентарю каждые десять минут.
+func TestBagNoPlanters(t *testing.T) {
+	w := bssWorld(t)
+	for _, k := range []float64{1.25, 1} {
+		f, _ := newFarm(t, w, 6, k)
+		f.bag = slices.DeleteFunc(f.bag, func(id string) bool { return strings.Contains(id, "Plant") })
+		e := farmEngine(t, f, 6, func(*Config) {})
+		if err := e.openBag(); err != nil {
+			t.Fatal(err)
+		}
+		if _, ok, err := e.findPlanter("PlasticPlanter"); ok || err != nil {
+			t.Errorf("%.2f: %v %v", k, ok, err)
+		}
+		if _, ok := e.planters().next(e.Config().Planters, e.planter.have, e.g.Now()); ok {
+			t.Errorf("%.2f: снова собрался ставить плантер", k)
+		}
+	}
+	real := pngFile(t, "testdata/planters/game-list.png") // настоящий список из игры
+	shot := image.NewRGBA(image.Rectangle{Max: real.Bounds().Size()})
+	draw.Draw(shot, shot.Rect, real, real.Bounds().Min, draw.Src)
+	if e := farmEngine(t, func() *farmSim { f, _ := newFarm(t, w, 6, 1.25); return f }(), 6, func(*Config) {}); !e.listed(shot) {
+		t.Error("настоящий список не увидел")
+	}
+	// закрытый инвентарь списком не считается
+	f, _ := newFarm(t, w, 6, 1.25)
+	e := farmEngine(t, f, 6, func(*Config) {})
+	if img, err := e.bagShot(); err != nil || e.listed(img) {
+		t.Errorf("список виден, хотя инвентарь закрыт: %v", err)
+	}
+}
+
 // Дороги к плантерам на карте: приходят на своё поле.
 //
 // На части полей дорога авторов кончается на модели карты чуть мимо поля. Под модель

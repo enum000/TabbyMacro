@@ -171,15 +171,24 @@ type menuSim struct {
 	zoom   int // сколько раз колесо попало мимо меню
 	rowY   int // где Movespeed в списке
 	speed  string
+	high   int // высота окна, 0 — как у снимков
+	head   int // сколько точек над статистикой занимают промокоды и настройки
 }
 
 func newMenuSim(t *testing.T) *menuSim {
 	return &menuSim{sim: newSim(), shots: map[string]*image.RGBA{"stats": load(t, "menu/stats.png"), "quests": load(t, "menu/quests.png")}, rowY: 3000, speed: "29"}
 }
 
-func (m *menuSim) Window() (image.Point, bool) { return image.Pt(1920, 1351), true }
-func (m *menuSim) Point(p image.Point)         { m.mouse = p }
-func (m *menuSim) CenterMouse()                { m.mouse = image.Pt(960, 675) }
+func (m *menuSim) Window() (image.Point, bool) { return image.Pt(1920, m.tall()), true }
+
+func (m *menuSim) tall() int {
+	if m.high > 0 {
+		return m.high
+	}
+	return 1351
+}
+func (m *menuSim) Point(p image.Point) { m.mouse = p }
+func (m *menuSim) CenterMouse()        { m.mouse = image.Pt(960, 675) }
 func (m *menuSim) Send(k Key, d bool) {
 	if k == MouseL && d && m.mouse.Sub(gearAt).In(image.Rect(-30, -30, 30, 30)) && !m.dead {
 		m.open = !m.open
@@ -187,11 +196,11 @@ func (m *menuSim) Send(k Key, d bool) {
 	m.sim.Send(k, d)
 }
 func (m *menuSim) Wheel(n int) {
-	if !m.open || !m.mouse.In(image.Rect(0, 212, 400, 1215)) {
+	if !m.open || !m.mouse.In(image.Rect(0, 212, 400, m.tall()-136)) {
 		m.zoom++
 		return
 	}
-	m.scroll = max(0, min(3400, m.scroll-n*97))
+	m.scroll = max(0, min(3400+m.head, m.scroll-n*97))
 }
 
 func (m *menuSim) Capture(r image.Rectangle) (*image.RGBA, error) {
@@ -207,7 +216,7 @@ func (m *menuSim) Capture(r image.Rectangle) (*image.RGBA, error) {
 	if !m.open {
 		return out, nil
 	}
-	panel := image.Rect(0, 212, 383, 1215)
+	panel := image.Rect(0, 212, 383, m.tall()-136)
 	draw.Draw(out, panel, image.NewUniform(color.RGBA{110, 110, 130, 255}), image.Point{}, draw.Src)
 	labels := []int{255, 300, 345, 480, 525, 705, 750, 885} // чужие строки со снимка
 	for i := 0; i < 97; i++ {
@@ -216,7 +225,8 @@ func (m *menuSim) Capture(r image.Rectangle) (*image.RGBA, error) {
 		if y/45 == m.rowY/45 {
 			from = 660
 		}
-		to := image.Rect(0, 212+y-m.scroll, 383, 212+y-m.scroll+rowH)
+		at := 212 + m.head + y - m.scroll
+		to := image.Rect(0, at, 383, at+rowH)
 		cut := to.Intersect(panel)
 		draw.Draw(out, cut, m.shots["stats"], image.Pt(0, from+cut.Min.Y-to.Min.Y), draw.Src)
 	}
@@ -229,6 +239,10 @@ func TestOpenStats(t *testing.T) {
 		"уже открыто":    func(m *menuSim) { m.open = true },
 		"пролистано":     func(m *menuSim) { m.open, m.scroll = true, 3400; m.rowY = 1000 },
 		"строка в конце": func(m *menuSim) { m.rowY = 4300 },
+		// в невысоком окне сверху видны одни настройки, до статистики надо листать (1366x705 и 1440x837 при 100 %)
+		"низкое окно":     func(m *menuSim) { m.high, m.head = 881, 980 },
+		"окно чуть ниже":  func(m *menuSim) { m.high, m.head = 1046, 980 },
+		"низкое, в конце": func(m *menuSim) { m.high, m.head, m.scroll = 881, 980, 4380; m.rowY = 1000 },
 	} {
 		m := newMenuSim(t)
 		set(m)

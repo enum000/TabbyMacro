@@ -351,6 +351,7 @@ func (e *Engine) begin(mode string, work func() error) error {
 	go func() {
 		defer close(done)
 		e.passed, e.noMenu = nil, 0 // в прошлый раз меню могло не открыться, но это не навсегда
+		e.full = false              // остановили по дороге домой: в новом запуске это уже не «не дошёл до улья»
 		if mode != "record" {
 			go e.watch20(done)
 		}
