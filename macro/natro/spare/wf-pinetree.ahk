@@ -8,7 +8,7 @@
 	nm_Walk(18, FwdKey)
 	nm_Walk(6, FwdKey, RightKey)
 	nm_Walk(10, RightKey)
-	nm_Walk(2, LeftKey)
+	nm_Walk(6, LeftKey) ; [2026-12-30/Tabby Macro] was 2: that is the very edge of the gap, with lag the glider caught the fence and fell short of the hives
 	Sleep(700)
 	send "{" FwdKey " down}"
 	Walk(1.5)

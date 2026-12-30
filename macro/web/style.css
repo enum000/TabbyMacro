@@ -316,6 +316,10 @@ label.line{cursor:pointer}
 #fresh{flex:none;display:flex;align-items:center;gap:8px;min-height:50px;padding:7px var(--side);border-top:1px solid var(--line);background:var(--glass)}
 #fresh p{flex:1;min-width:0;margin:0}
 #fresh p.bad{color:#ff9a8f}
+#fresh.done{align-items:flex-end;padding-block:12px}
+#fresh.done>div{flex:1;min-width:0}
+#fresh.done h2{margin:0 0 2px;color:var(--honey)}
+#fresh.done ul{margin:6px 0 0;padding-left:18px}
 
 /* Что нужно от человека */
 #say{flex:none;display:flex;align-items:center;gap:13px;min-height:66px;padding:9px var(--side);color:var(--honey-ink);background:var(--honey)}

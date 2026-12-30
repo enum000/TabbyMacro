@@ -13,6 +13,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	"strings"
 	"sync"
@@ -148,14 +149,16 @@ func TestUpdateSwap(t *testing.T) {
 	src, _ := os.ReadFile("main.go")
 	work := t.TempDir()
 	here, _ := os.Getwd()
+	srcDir := here
 	build := func(ver, extra string) string {
-		s := strings.Replace(string(src), `version = "`+version+`"`, `version = "`+ver+`"`, 1)
+		s := regexp.MustCompile(`version = "[^"]*"`).ReplaceAllString(string(src), `version = "`+ver+`"`)
 		s = strings.Replace(s, "\thome := ", extra+"\thome := ", 1)
 		m, o, out := filepath.Join(work, ver+".go"), filepath.Join(work, ver+".json"), filepath.Join(work, ver)
 		os.WriteFile(m, []byte(s), 0o644)
-		b, _ := json.Marshal(map[string]any{"Replace": map[string]string{filepath.Join(here, "main.go"): m}})
+		b, _ := json.Marshal(map[string]any{"Replace": map[string]string{filepath.Join(srcDir, "main.go"): m}})
 		os.WriteFile(o, b, 0o644)
 		c := exec.Command("go", "build", "-tags", "kit", "-overlay", o, "-ldflags", "-X main.updateBase="+f.URL+"/releases -X main.updateKey="+f.pub, "-o", out, ".")
+		c.Dir = srcDir
 		if os.Getenv("UPDATE_WINE") != "" {
 			c.Env = append(os.Environ(), "GOOS=windows", "GOARCH=amd64")
 		}
@@ -165,13 +168,29 @@ func TestUpdateSwap(t *testing.T) {
 		return out
 	}
 	wine := os.Getenv("UPDATE_WINE") != ""
-	old, good, broken := build("1.0", ""), build("1.1", ""), build("1.2", "\tos.Exit(3)\n")
+	good, broken := build("1.1", ""), build("1.2", "\tos.Exit(3)\n")
+	first := os.Getenv("UPDATE_FROM") // папка macro выпущенной версии: люди обновляются именно с неё
+	if first != "" {
+		srcDir = first
+		src, _ = os.ReadFile(filepath.Join(first, "main.go"))
+	}
+	old := build("1.0", "")
 	dir := filepath.Join(work, "моя папка")
 	os.Mkdir(dir, 0o755)
 	exe := filepath.Join(dir, "TabbyMacro.exe")
 	copyFile(old, exe)
 	t.Setenv("FLOZMACRO_NOWINDOW", "1")
 	t.Setenv("FLOZMACRO_DIR", "")
+	home := filepath.Join(work, "дом")
+	for _, k := range []string{"XDG_CACHE_HOME", "LOCALAPPDATA", "XDG_CONFIG_HOME"} {
+		t.Setenv(k, home)
+	}
+	t.Setenv("HOME", home)
+	beside, always := filepath.Join(dir, dataName), filepath.Join(home, "TabbyMacro", dataName)
+	was := defaults()
+	was.Hive, was.Greeted = 6, true
+	os.MkdirAll(beside, 0o755)
+	save(Store{beside}.cfgPath(), was)
 	post := func(path string) string {
 		res, err := http.Post("http://"+addr+"/api/"+path, "application/json", strings.NewReader("{}"))
 		if err != nil {
@@ -232,8 +251,12 @@ func TestUpdateSwap(t *testing.T) {
 	if !bytes.Equal(read(exe), b) {
 		t.Error("файл не новый")
 	}
-	helper := filepath.Join(dir, "Данные макроса", "обновление", "прежняя.exe")
-	until("убрать прежнюю", func() bool { return !exists(helper) })
+	until("убрать прежнюю", func() bool {
+		return !exists(filepath.Join(beside, "обновление", "прежняя.exe")) && !exists(filepath.Join(always, "обновление", "прежняя.exe"))
+	})
+	if (Store{always}).config().Hive != 6 || (Store{beside}).config().Hive != 6 {
+		t.Error("настройки не доехали до постоянной папки")
+	}
 
 	// Сломанная: скачалась, человек закрыл программу и открыл снова.
 	x, _ := os.ReadFile(broken)
@@ -253,5 +276,36 @@ func TestUpdateSwap(t *testing.T) {
 	time.Sleep(3 * time.Second)
 	if v := seen(); v.Status != "" {
 		t.Errorf("снова предлагает сломанную: %+v", v)
+	}
+}
+
+// TestArrived: после обновления меню говорит, с какой версии перешли, даже если новую поставили руками. Второй раз не говорит.
+func TestArrived(t *testing.T) {
+	dir := t.TempDir()
+	say := func(ver string) {
+		f, _ := os.OpenFile(filepath.Join(dir, "журнал.txt"), os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o644)
+		fmt.Fprintf(f, "2026-12-30 14:26:50  Tabby Macro %s запущен, со входом, набор 1\n", ver)
+		f.Close()
+	}
+	from := func() string {
+		u := newUpdater(dir, "x")
+		u.arrived(lastVersion(dir))
+		return u.view().From
+	}
+	if v := from(); v != "" {
+		t.Error("первый запуск принял за обновление:", v)
+	}
+	say("0.22.6")
+	say("0.23.0")
+	if v := from(); v != "0.23.0" {
+		t.Error("не заметил обновления:", v)
+	}
+	say(version)
+	if v := from(); v != "" {
+		t.Error("говорит второй раз:", v)
+	}
+	b, _ := os.ReadFile("web/app.js")
+	if !strings.Contains(string(b), "const news = ['"+version+"'") {
+		t.Error("в web/app.js не написано, что нового в", version)
 	}
 }

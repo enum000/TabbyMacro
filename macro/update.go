@@ -15,9 +15,12 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
+	"syscall"
 	"time"
 )
 
@@ -55,15 +58,17 @@ type Release struct {
 type UpdateView struct {
 	Status  string `json:"status"` // пусто — новой версии нет, have — вышла, load — качаю, ready — можно ставить, swap — ставлю
 	Version string `json:"version"`
-	Done    int    `json:"done"`  // сколько процентов скачано
-	Error   string `json:"error"` // почему не вышло
-	From    string `json:"from"`  // с какой версии только что обновились
-	Bad     string `json:"bad"`   // эта версия не открылась, вернулась прежняя
-	On      bool   `json:"on"`    // сборка умеет обновляться
+	Done    int    `json:"done"`   // сколько процентов скачано
+	Error   string `json:"error"`  // почему не вышло
+	From    string `json:"from"`   // с какой версии только что обновились
+	Bad     string `json:"bad"`    // эта версия не открылась, вернулась прежняя
+	On      bool   `json:"on"`     // сборка умеет обновляться
+	Newest  bool   `json:"newest"` // сверился со страницей выпусков, новее нет
 }
 
 type Updater struct {
 	base, dir, exe string
+	old            string // папка обновлений из прежнего места: оттуда нас могла поставить старая версия
 	key            ed25519.PublicKey
 	http           *http.Client
 	auto           func() bool // качать ли без спроса
@@ -103,6 +108,28 @@ func (u *Updater) fresh() string  { return filepath.Join(u.dir, "новая.exe"
 func (u *Updater) paper() string  { return filepath.Join(u.dir, "update.txt") }
 func (u *Updater) helper() string { return filepath.Join(u.dir, "прежняя.exe") }
 func badPath(dir string) string   { return filepath.Join(dir, "не открылась.txt") }
+
+var startedLine = regexp.MustCompile(`Tabby Macro (\d+(?:\.\d+)+) `)
+
+// lastVersion — какая версия работала с этими данными в прошлый раз, по журналу. Новую могли поставить и руками, а не обновлением.
+func lastVersion(dir string) string {
+	for _, name := range []string{"журнал.txt", "журнал старый.txt"} {
+		b, _ := os.ReadFile(filepath.Join(dir, name))
+		if m := startedLine.FindAllSubmatch(b, -1); m != nil {
+			return string(m[len(m)-1][1])
+		}
+	}
+	return ""
+}
+
+// arrived: программа стала новее, чем в прошлый раз. Об этом скажет меню.
+func (u *Updater) arrived(was string) {
+	u.set(func(v *UpdateView) {
+		if v.From == "" && v.Bad == "" && newVersion(version, was) {
+			v.From = was
+		}
+	})
+}
 
 // newVersion: версия a новее b. Непонятная версия новее не бывает.
 func newVersion(a, b string) bool {
@@ -190,12 +217,12 @@ func (u *Updater) look() error {
 	}
 	bad, _ := os.ReadFile(badPath(u.dir))
 	if !newVersion(r.Version, version) || string(bad) == r.Version {
-		u.set(func(v *UpdateView) { v.Status, v.Version, v.Error = "", "", "" })
+		u.set(func(v *UpdateView) { v.Status, v.Version, v.Error, v.Newest = "", "", "", string(bad) != r.Version })
 		return nil
 	}
 	u.mu.Lock()
 	same := u.v.Status == "ready" && u.rel == r
-	u.rel, u.v.Version, u.v.Error = r, r.Version, ""
+	u.rel, u.v.Version, u.v.Error, u.v.Newest = r, r.Version, "", false
 	if !same {
 		u.v.Status = "have"
 	}
@@ -344,8 +371,13 @@ func (u *Updater) loop() {
 // clean убирает прежнюю версию: первые секунды она ещё следит, открылась ли новая.
 func (u *Updater) clean() {
 	os.Remove(u.fresh() + ".tmp")
+	left := []string{u.helper()}
+	if u.old != "" {
+		left = append(left, filepath.Join(u.old, filepath.Base(u.helper())))
+	}
 	for range 40 {
-		if !exists(u.helper()) || os.Remove(u.helper()) == nil {
+		left = slices.DeleteFunc(left, func(p string) bool { return !exists(p) || os.Remove(p) == nil })
+		if len(left) == 0 {
 			return
 		}
 		time.Sleep(time.Second)
@@ -547,7 +579,7 @@ func (j swapJob) run(answers func() string) {
 		}
 		return err
 	}
-	if put(func() error { return os.Rename(j.New, j.Exe) }) != nil {
+	if put(func() error { return replace(j.New, j.Exe) }) != nil {
 		back(true)
 		return
 	}
@@ -563,6 +595,18 @@ func (j swapJob) run(answers func() string) {
 	if err == nil {
 		back(true)
 	}
+}
+
+// replace ставит файл на место другого. Данные и программа бывают на разных дисках, там переименовать нельзя, только скопировать.
+func replace(from, to string) error {
+	err := os.Rename(from, to)
+	if err == nil || filepath.VolumeName(from) == filepath.VolumeName(to) && !errors.Is(err, syscall.EXDEV) {
+		return err
+	}
+	if err = copyFile(from, to); err == nil {
+		os.Remove(from)
+	}
+	return err
 }
 
 // alive: новая версия открылась и проработала несколько секунд. Если человек сам сразу её закрыл, это тоже хорошо.

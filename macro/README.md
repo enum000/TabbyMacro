@@ -31,7 +31,7 @@
 | Окно меню и значок в трее | `menu_windows.go`, `webview_windows.go`, `tray*.go` |
 | Работа с окном игры | `game*.go`, `fit.go`, `screen.go`, `popup.go`, `sign.go` |
 | Статус в профиле Discord | `presence*.go` |
-| Автообновление | `update.go` |
+| Автообновление | `update.go`, `datadir.go` (где лежат данные) |
 | Вход и связь с сервером | `access.go`, `beta.go`, `hub.go`, `usage.go`, `catalog.go`, `kit*.go`, `secret*.go` |
 
 ## Новые надписи

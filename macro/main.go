@@ -19,7 +19,7 @@ import (
 
 const (
 	title   = "Tabby Macro"
-	version = "0.23.1"
+	version = "0.23.2"
 	// kitVersion — с какой версии набор (kit.go) не менялся. Сервер хранит набор под этим именем, поэтому новой версии с тем же набором ничего на сервере не нужно.
 	kitVersion = "0.15.28"
 	addr       = "127.0.0.1:47831"
@@ -497,11 +497,11 @@ func main() {
 		fail("Не смог понять, где лежит программа: " + err.Error())
 		return
 	}
-	dir := filepath.Join(filepath.Dir(exe), "Данные макроса")
-	if v := os.Getenv("FLOZMACRO_DIR"); v != "" {
-		dir = v
-	}
+	dir, from := dataPlace(exe)
 	lang := firstLang(dir)
+	if from != "" {
+		lang = firstLang(from)
+	}
 	english.Store(lang == "en") // и для ошибок ниже
 	ln, err := net.Listen("tcp", addr)
 	if err != nil {
@@ -523,9 +523,18 @@ func main() {
 		fail("Программа не смогла открыть своё окно: порт занят. Перезагрузи компьютер и попробуй снова.\n\n" + err.Error())
 		return
 	}
+	var moved error
+	if from != "" {
+		if moved = moveIn(from, dir); moved != nil { // прежняя папка цела: работаем в ней, перенос повторится в следующий раз
+			dir = from
+		}
+	}
 	if err := os.MkdirAll(dir, 0o755); err != nil {
-		fail("Не могу создать папку «Данные макроса» рядом с программой. Распакуй программу в обычную папку, например на рабочий стол.\n\n" + err.Error())
-		return
+		dir = filepath.Join(filepath.Dir(exe), dataName)
+		if err := os.MkdirAll(dir, 0o755); err != nil {
+			fail("Не могу создать папку «Данные макроса» рядом с программой. Распакуй программу в обычную папку, например на рабочий стол.\n\n" + err.Error())
+			return
+		}
 	}
 	up := newUpdater(dir, exe)
 	if (Store{dir}).config().Update && up.pending() { // вышедшую версию ставим сразу, пока человек ничего не начал
@@ -535,6 +544,9 @@ func main() {
 		}
 	}
 	settled := settle16(dir, filepath.Join(filepath.Dir(exe), "Данные макроса Natro"))
+	if from != "" && moved == nil {
+		up.old = filepath.Join(from, "обновление")
+	}
 	first := !exists(Store{dir}.cfgPath())
 	a := &App{e: newEngine(newFit(newGame()), Store{dir}), up: up, quit: make(chan struct{}, 1)}
 	up.exit, up.note = a.exit, a.e.note
@@ -559,7 +571,16 @@ func main() {
 	if hubAddr != "" {
 		door = "со входом"
 	}
+	up.arrived(lastVersion(dir))
+	if v := up.view().From; v != "" {
+		a.e.note("Обновление установлено: было " + v + ", стало " + version)
+	}
 	a.e.note(fmt.Sprintf("Tabby Macro %s запущен, %s, набор %s", version, door, kitVersion)) // сборок две, и набор у них бывает разный
+	if moved != nil {
+		a.e.note("Не смог перенести данные в постоянную папку, работаю в прежней: " + moved.Error())
+	} else if from != "" {
+		a.e.note("Данные макроса теперь всегда в одной папке: " + dir + ". Перенёс их из " + from + ", прежняя папка осталась как была")
+	}
 	if settled {
 		a.e.note("Дороги теперь вложены в программу. Прежние настройки лежат в файле «" + filepath.Base(oldCfgPath(dir)) + "», записанные дороги не тронуты")
 	}

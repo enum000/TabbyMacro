@@ -332,7 +332,9 @@ const gates = {
 
 // --- новая версия ---
 
-let unfresh = '' // на это сообщение об обновлении уже ответили
+const unfresh = new Set() // на эти сообщения об обновлении уже ответили
+// news — что нового в этой версии, коротко. Меняется с каждым выпуском.
+const news = ['0.23.2', 'Макрос реже теряет улей по дороге с Pine Tree', 'Настройки больше не теряются с новой версией']
 const freshPage = () => button('freshpage', 'Что нового', () => post('update/page').then(v => v.error && toast(upper(v.error), true)))
 const freshGo = () => button('freshgo', 'Обновить', () => post('update').then(v => v.error && toast(upper(v.error), true)), false, 'main')
 // freshNow — что сказать об обновлении: ключ, слова, плохо ли это и кнопки.
@@ -340,20 +342,28 @@ function freshNow() {
   const u = state.update
   if (!u?.on) return null
   if (u.status === 'swap') return ['swap', 'Ставлю новую версию, макрос откроется сам.', false, []]
+  if (u.from && version && !unfresh.has('from' + u.from)) return ['from' + u.from, 'Обновление установлено', false, [freshPage], [`Было ${u.from}, стало ${version}`, ...news[0] === version ? news.slice(1) : []]]
   if (u.error) return ['error' + u.version + u.error, `Обновиться не вышло: ${u.error}`, true, [freshPage, freshGo]]
   if (u.status === 'load') return ['load', `Качаю версию ${u.version}: ${u.done}%`, false, [freshPage]]
   if (u.status === 'ready' && cfg?.update) return ['ready' + u.version, `Версия ${u.version} готова. Она встанет сама при следующем запуске.`, false, [freshPage, freshGo]]
   if (u.status) return ['have' + u.version, `Вышла версия ${u.version}.`, false, [freshPage, freshGo]]
   if (u.bad) return ['bad' + u.bad, `Версию ${u.bad} поставить не вышло, вернул прежнюю. Она работает как раньше.`, true, [freshPage]]
-  if (u.from) return ['from' + u.from, `Макрос обновился с ${u.from} до ${version}.`, false, [freshPage]]
   return null
 }
 function drawFresh() {
-  const v = freshNow(), off = !online || !v || busy() || v[0] === unfresh || beta.login !== 'ok' || $('foot').hidden
+  const v = freshNow(), off = !online || !v || busy() || unfresh.has(v[0]) || beta.login !== 'ok' || $('foot').hidden
   $('fresh').hidden = off
+  const u = state.update
+  $('updNow').hidden = !u?.on
+  if (u?.on) text($('updNow'), u.status === 'load' ? `Качаю версию ${u.version}: ${u.done}%` : u.status === 'swap' ? 'Ставлю новую версию, макрос откроется сам.'
+    : u.error ? `Обновиться не вышло: ${u.error}` : u.status === 'ready' ? `Версия ${u.version} готова. Она встанет сама при следующем запуске.` : u.status ? `Вышла версия ${u.version}.`
+      : u.newest ? `Стоит последняя версия, ${version}.` : `Стоит версия ${version}. Проверяю, нет ли новой.`)
   if (off) return
-  fill('fresh', v.slice(0, 3), () => [el('p', {textContent: v[1], className: v[2] ? 'bad' : '', role: 'status'}), ...v[3].map(f => f()),
-    v[0] !== 'swap' && button('freshlater', state.update.status ? 'Потом' : 'Понятно', () => { unfresh = v[0]; drawFresh() }, false, 'quiet')])
+  $('fresh').classList.toggle('done', !!v[4])
+  const say = () => v[4] ? el('div', {role: 'status'}, el('h2', {textContent: v[1]}), el('p', {textContent: v[4][0]}), v[4].length > 1 ? el('ul', {}, ...v[4].slice(1).map(s => el('li', {textContent: s}))) : '')
+    : el('p', {textContent: v[1], className: v[2] ? 'bad' : '', role: 'status'})
+  fill('fresh', [...v.slice(0, 3), v[4]], () => [say(), ...v[3].map(f => f()),
+    v[0] !== 'swap' && button('freshlater', v[4] || !state.update.status ? 'Понятно' : 'Потом', () => { unfresh.add(v[0]); drawFresh() }, false, 'quiet')])
 }
 
 let alone = false // меню открыли, хотя игра закрыта
