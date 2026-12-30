@@ -1,0 +1,18 @@
+*.exe
+*.kit
+*.key
+*.pem
+.env
+*.env
+bss.json
+Карта и пути.html
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+!world/studio/testdata/pine.rbxl
+!world/studio/testdata/pine.rbxlx
+журнал*.txt
+Данные макроса*/
+macro/macro
+*.net

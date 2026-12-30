@@ -1,0 +1,85 @@
+package main
+
+import (
+	"image"
+	"time"
+)
+
+// Окно игры с одной кнопкой OK, например «The trade was canceled». Оно затемняет весь экран, и макрос не видит ни улья, ни поля.
+// 28 декабря сосед принял обмен и отменил его, окно осталось висеть, и после шести ресетов подряд макрос остановился.
+
+var (
+	popEdge = hexRGB(0x3183ff) // рамка окна
+	popIn   = hexRGB(0x2256a9) // под текстом
+	popOK   = hexRGB(0x1b772c) // кнопка
+)
+
+// popupArea — середина экрана, где такое окно появляется.
+func popupArea(size image.Point, pct int) image.Rectangle {
+	c := size.Div(2)
+	return image.Rect(c.X-170*pct/125, c.Y-260*pct/125, c.X+170*pct/125, c.Y+260*pct/125).Intersect(image.Rectangle{Max: size})
+}
+
+// popupOK ищет середину кнопки OK. Сверху вниз по обе стороны от надписи должно идти: поле с текстом, рамка, зелёная кнопка,
+// снова рамка. У вопросов с Yes и No по одну сторону кнопка красная, а в разговоре с медведем кнопки нет.
+func popupOK(img *image.RGBA, pct int) (image.Point, bool) {
+	b := img.Bounds()
+	mid := b.Min.X + b.Dx()/2
+	column := func(x int) (top, bottom int, ok bool) {
+		in, edge, green, from := 0, 0, 0, 0
+		for y := b.Min.Y; y < b.Max.Y; y++ {
+			switch c := at(img, x, y); {
+			case sameColor(c, popOK, 26):
+				if green++; green == 1 {
+					from = y
+				}
+			case sameColor(c, popEdge, 26):
+				if green >= 24*pct/125 && edge >= 6*pct/125 && in >= 30*pct/125 {
+					return from, y, true
+				}
+				if green > 0 {
+					in, edge, green = 0, 0, 0
+				}
+				edge++
+			case sameColor(c, popIn, 26) && green == 0:
+				in, edge = in+1, 0
+			}
+		}
+		return 0, 0, false
+	}
+	t1, b1, ok1 := column(mid - 65*pct/125)
+	t2, b2, ok2 := column(mid + 65*pct/125)
+	if !ok1 || !ok2 || abs(t1-t2) > 3 || abs(b1-b2) > 3 {
+		return image.Point{}, false
+	}
+	y := (t1 + b1) / 2
+	for _, x := range []int{mid - 140*pct/125, mid + 140*pct/125} { // кнопка узкая, по бокам от неё рамка
+		if !sameColor(at(img, x, y), popEdge, 26) {
+			return image.Point{}, false
+		}
+	}
+	return image.Pt(mid, y), true
+}
+
+// dismiss закрывает такое окно, если оно висит. true — закрыл, и на экран стоит посмотреть ещё раз.
+func (e *Engine) dismiss() (bool, error) {
+	size, ok := e.g.Window()
+	if !ok {
+		return false, nil
+	}
+	img, err := e.g.Capture(popupArea(size, e.uiScale()))
+	if err != nil {
+		return false, nil
+	}
+	p, ok := popupOK(img, e.uiScale())
+	if !ok {
+		return false, nil
+	}
+	e.keep("окно игры.png")
+	e.note("Экран закрывало окно игры с кнопкой OK, закрываю его")
+	if err := e.click(p); err != nil {
+		return false, err
+	}
+	e.aside()
+	return true, e.sleep(400 * time.Millisecond)
+}

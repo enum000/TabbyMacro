@@ -1,0 +1,38 @@
+{
+ "id": "1798312519969",
+ "name": "От угла к улью 1",
+ "hive": 1,
+ "made": "2026-12-26T13:15:19.9696964-06:00",
+ "ms": 9373,
+ "events": [
+  {
+   "ms": 200,
+   "key": "a",
+   "down": true
+  },
+  {
+   "ms": 7033,
+   "key": "a",
+   "down": false
+  },
+  {
+   "ms": 7536,
+   "key": "s",
+   "down": true
+  },
+  {
+   "ms": 7936,
+   "key": "s",
+   "down": false
+  }
+ ],
+ "back": true,
+ "haste": [
+  {
+   "ms": 0,
+   "haste": 0,
+   "speed": 29
+  }
+ ],
+ "watched": true
+}

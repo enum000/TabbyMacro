@@ -1,0 +1,1983 @@
+{
+ "note": "studs from the corner at the red cannon. right = key D, ahead = key W (camera as after a reset, looking at the hives). 1 stud = 2.2298 px of the wiki picture (flower tile 8.919 px = 4 studs). No heights, no walls. Field edges +-2 studs, marker points are placed by hand, +-10.",
+ "fields": {
+  "Pine Tree": {
+   "right": [
+    83.4,
+    176.3
+   ],
+   "ahead": [
+    -605.0,
+    -483.5
+   ]
+  },
+  "Pumpkin": {
+   "right": [
+    -76.7,
+    56.5
+   ],
+   "ahead": [
+    -576.3,
+    -507.7
+   ]
+  },
+  "Cactus": {
+   "right": [
+    -78.5,
+    56.5
+   ],
+   "ahead": [
+    -496.5,
+    -420.2
+   ]
+  },
+  "Mountain Top": {
+   "right": [
+    -324.3,
+    -227.4
+   ],
+   "ahead": [
+    -580.3,
+    -467.8
+   ]
+  },
+  "Pineapple": {
+   "right": [
+    -520.2,
+    -428.7
+   ],
+   "ahead": [
+    -612.2,
+    -519.3
+   ]
+  },
+  "Strawberry": {
+   "right": [
+    -64.6,
+    24.2
+   ],
+   "ahead": [
+    -421.1,
+    -314.4
+   ]
+  },
+  "Spider": {
+   "right": [
+    -212.6,
+    -99.6
+   ],
+   "ahead": [
+    -418.9,
+    -319.3
+   ]
+  },
+  "Bamboo": {
+   "right": [
+    -408.6,
+    -251.6
+   ],
+   "ahead": [
+    -420.2,
+    -347.6
+   ]
+  },
+  "Rose": {
+   "right": [
+    67.7,
+    192.4
+   ],
+   "ahead": [
+    -268.2,
+    -187.5
+   ]
+  },
+  "Sunflower": {
+   "right": [
+    -28.3,
+    56.1
+   ],
+   "ahead": [
+    -249.4,
+    -115.7
+   ]
+  },
+  "Mushroom": {
+   "right": [
+    -175.4,
+    -43.5
+   ],
+   "ahead": [
+    -294.7,
+    -199.6
+   ]
+  },
+  "Blue Flower": {
+   "right": [
+    -432.3,
+    -259.7
+   ],
+   "ahead": [
+    -292.4,
+    -230.5
+   ]
+  },
+  "Dandelion": {
+   "right": [
+    -240.4,
+    -95.5
+   ],
+   "ahead": [
+    -172.2,
+    -99.6
+   ]
+  },
+  "Clover": {
+   "right": [
+    -408.6,
+    -299.1
+   ],
+   "ahead": [
+    -226.5,
+    -103.6
+   ]
+  },
+  "Coconut": {
+   "right": [
+    -8.5,
+    116.6
+   ],
+   "ahead": [
+    66.4,
+    152.5
+   ]
+  },
+  "Pepper": {
+   "right": [
+    247.6,
+    332.3
+   ],
+   "ahead": [
+    123.3,
+    232.3
+   ]
+  }
+ },
+ "points": [
+  {
+   "kind": "Mini-Bosses/Bosses",
+   "name": "Tunnel Bear",
+   "at": [
+    -484.8,
+    -399.9
+   ]
+  },
+  {
+   "kind": "Mini-Bosses/Bosses",
+   "name": "King Beetle",
+   "at": [
+    -398.7,
+    -218.3
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "30 Bee Zone",
+   "at": [
+    -232.6,
+    -579.4
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "20 Bee Zone",
+   "at": [
+    -251.1,
+    93.0
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "Star Hall",
+   "at": [
+    -343.9,
+    -48.3
+   ]
+  },
+  {
+   "kind": "Fields",
+   "name": "Stump Field",
+   "at": [
+    -625.6,
+    -524.5
+   ]
+  },
+  {
+   "kind": "Shops",
+   "name": "Dapper Bear's Shop",
+   "at": [
+    -656.1,
+    -665.9
+   ]
+  },
+  {
+   "kind": "NPCs",
+   "name": "Stick Bug",
+   "at": [
+    -69.2,
+    -199.9
+   ]
+  },
+  {
+   "kind": "Mini-Bosses/Bosses",
+   "name": "Mondo Chick",
+   "at": [
+    -223.3,
+    -499.1
+   ]
+  },
+  {
+   "kind": "Mini-Bosses/Bosses",
+   "name": "Commando Chick",
+   "at": [
+    -729.4,
+    -179.2
+   ]
+  },
+  {
+   "kind": "Fields",
+   "name": "Pepper Patch",
+   "at": [
+    310.3,
+    190.5
+   ]
+  },
+  {
+   "kind": "Mini-Bosses/Bosses",
+   "name": "Coconut Crab",
+   "at": [
+    65.8,
+    153.8
+   ]
+  },
+  {
+   "kind": "Fields",
+   "name": "Coconut Field",
+   "at": [
+    62.0,
+    105.0
+   ]
+  },
+  {
+   "kind": "Fields",
+   "name": "Clover Field",
+   "at": [
+    -360.2,
+    -150.0
+   ]
+  },
+  {
+   "kind": "Fields",
+   "name": "Dandelion Field",
+   "at": [
+    -158.8,
+    -130.9
+   ]
+  },
+  {
+   "kind": "Fields",
+   "name": "Sunflower Field",
+   "at": [
+    4.4,
+    -173.7
+   ]
+  },
+  {
+   "kind": "Fields",
+   "name": "Mushroom Field",
+   "at": [
+    -115.8,
+    -237.8
+   ]
+  },
+  {
+   "kind": "Fields",
+   "name": "Blue Flower Field",
+   "at": [
+    -347.6,
+    -245.5
+   ]
+  },
+  {
+   "kind": "Fields",
+   "name": "Spider Field",
+   "at": [
+    -153.9,
+    -346.3
+   ]
+  },
+  {
+   "kind": "Fields",
+   "name": "Strawberry Field",
+   "at": [
+    -22.2,
+    -355.1
+   ]
+  },
+  {
+   "kind": "Fields",
+   "name": "Mountain Top Field",
+   "at": [
+    -281.5,
+    -515.3
+   ]
+  },
+  {
+   "kind": "Fields",
+   "name": "Pineapple Patch",
+   "at": [
+    -459.1,
+    -556.2
+   ]
+  },
+  {
+   "kind": "Fields",
+   "name": "Bamboo Field",
+   "at": [
+    -328.6,
+    -373.8
+   ]
+  },
+  {
+   "kind": "Fields",
+   "name": "Rose Field",
+   "at": [
+    129.5,
+    -208.8
+   ]
+  },
+  {
+   "kind": "Fields",
+   "name": "Pine Tree Forest",
+   "at": [
+    128.6,
+    -530.7
+   ]
+  },
+  {
+   "kind": "Mobs",
+   "name": "Werewolf",
+   "at": [
+    -76.5,
+    -500.2
+   ]
+  },
+  {
+   "kind": "Fields",
+   "name": "Cactus Field",
+   "at": [
+    -16.8,
+    -454.0
+   ]
+  },
+  {
+   "kind": "Fields",
+   "name": "Pumpkin Patch",
+   "at": [
+    -17.3,
+    -531.6
+   ]
+  },
+  {
+   "kind": "Mobs",
+   "name": "Cave Monsters",
+   "at": [
+    -97.9,
+    -501.1
+   ]
+  },
+  {
+   "kind": "NPCs",
+   "name": "Science Bear",
+   "at": [
+    -469.5,
+    -330.7
+   ]
+  },
+  {
+   "kind": "NPCs",
+   "name": "Brown Bear",
+   "at": [
+    -482.3,
+    -110.4
+   ]
+  },
+  {
+   "kind": "NPCs",
+   "name": "Black Bear",
+   "at": [
+    54.9,
+    -55.7
+   ]
+  },
+  {
+   "kind": "NPCs",
+   "name": "Robo Bear",
+   "at": [
+    244.7,
+    -237.8
+   ]
+  },
+  {
+   "kind": "NPCs",
+   "name": "Dapper Bear",
+   "at": [
+    -791.9,
+    -726.8
+   ]
+  },
+  {
+   "kind": "NPCs",
+   "name": "Onett",
+   "at": [
+    -191.7,
+    -874.8
+   ]
+  },
+  {
+   "kind": "NPCs",
+   "name": "Gifted Bucko Bee",
+   "at": [
+    -504.1,
+    -244.9
+   ]
+  },
+  {
+   "kind": "NPCs",
+   "name": "Gifted Riley Bee",
+   "at": [
+    160.6,
+    -141.9
+   ]
+  },
+  {
+   "kind": "NPCs",
+   "name": "Spirit Bear",
+   "at": [
+    165.6,
+    130.5
+   ]
+  },
+  {
+   "kind": "NPCs",
+   "name": "Polar Bear",
+   "at": [
+    -91.7,
+    -432.2
+   ]
+  },
+  {
+   "kind": "NPCs",
+   "name": "Honey Bee",
+   "at": [
+    185.9,
+    -563.8
+   ]
+  },
+  {
+   "kind": "NPCs",
+   "name": "Panda Bear",
+   "at": [
+    -304.9,
+    -300.2
+   ]
+  },
+  {
+   "kind": "Shops",
+   "name": "Blue HQ",
+   "at": [
+    -448.4,
+    -258.0
+   ]
+  },
+  {
+   "kind": "Shops",
+   "name": "Red HQ",
+   "at": [
+    95.3,
+    -144.2
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "35 Bee Zone",
+   "at": [
+    168.5,
+    39.7
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "5 Bee Zone",
+   "at": [
+    -197.9,
+    -282.5
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "25 Bee Zone",
+   "at": [
+    -295.5,
+    -448.0
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "10 Bee Zone",
+   "at": [
+    -427.2,
+    -416.5
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "15 Bee Zone",
+   "at": [
+    25.3,
+    -432.6
+   ]
+  },
+  {
+   "kind": "Shops",
+   "name": "Mountain Top Shop",
+   "at": [
+    -180.5,
+    -495.8
+   ]
+  },
+  {
+   "kind": "Shops",
+   "name": "Pro Shop",
+   "at": [
+    -359.2,
+    -497.0
+   ]
+  },
+  {
+   "kind": "Shops",
+   "name": "Noob Shop",
+   "at": [
+    -256.2,
+    -57.3
+   ]
+  },
+  {
+   "kind": "Shops",
+   "name": "Petal Shop",
+   "at": [
+    259.9,
+    94.0
+   ]
+  },
+  {
+   "kind": "Shops",
+   "name": "Coconut Cave",
+   "at": [
+    2.8,
+    134.9
+   ]
+  },
+  {
+   "kind": "Transportation",
+   "name": "Slingshot",
+   "at": [
+    -281.6,
+    -202.6
+   ]
+  },
+  {
+   "kind": "Transportation",
+   "name": "Blue Cannon",
+   "at": [
+    88.3,
+    -326.5
+   ]
+  },
+  {
+   "kind": "Transportation",
+   "name": "Yellow Cannon",
+   "at": [
+    -469.4,
+    -366.1
+   ]
+  },
+  {
+   "kind": "Transportation",
+   "name": "Spawn",
+   "at": [
+    -86.9,
+    -83.1
+   ]
+  },
+  {
+   "kind": "Transportation",
+   "name": "Red Cannon",
+   "at": [
+    40.2,
+    -18.2
+   ]
+  },
+  {
+   "kind": "Shops",
+   "name": "Ticket Tent",
+   "at": [
+    32.9,
+    49.1
+   ]
+  },
+  {
+   "kind": "Machines",
+   "name": "Special Sprout Summoner",
+   "at": [
+    71.9,
+    -82.6
+   ]
+  },
+  {
+   "kind": "Hives",
+   "name": "Hive 1",
+   "at": [
+    -15.7,
+    -14.8
+   ]
+  },
+  {
+   "kind": "Hives",
+   "name": "Hive  2",
+   "at": [
+    -55.5,
+    -16.9
+   ]
+  },
+  {
+   "kind": "Hives",
+   "name": "Hive 3",
+   "at": [
+    -88.1,
+    -19.5
+   ]
+  },
+  {
+   "kind": "Hives",
+   "name": "Hive 4",
+   "at": [
+    -126.0,
+    -17.0
+   ]
+  },
+  {
+   "kind": "Hives",
+   "name": "Hive 5",
+   "at": [
+    -160.8,
+    -19.4
+   ]
+  },
+  {
+   "kind": "Hives",
+   "name": "Hive 6",
+   "at": [
+    -197.5,
+    -14.3
+   ]
+  },
+  {
+   "kind": "Machines",
+   "name": "Wind Shrine",
+   "at": [
+    286.3,
+    57.5
+   ]
+  },
+  {
+   "kind": "Machines",
+   "name": "Wealth Clock",
+   "at": [
+    -532.5,
+    -158.9
+   ]
+  },
+  {
+   "kind": "Machines",
+   "name": "Honeystorm Summoner",
+   "at": [
+    -433.2,
+    -188.9
+   ]
+  },
+  {
+   "kind": "Shops",
+   "name": "Badge Bearer's Guild",
+   "at": [
+    173.2,
+    -418.1
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "Memory Match",
+   "at": [
+    -336.9,
+    -450.0
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "Night Memory Match",
+   "at": [
+    -180.2,
+    -621.8
+   ]
+  },
+  {
+   "kind": "Obstacle Courses (Obbies)",
+   "name": "Mushroom Field Obby",
+   "at": [
+    -147.2,
+    -243.4
+   ]
+  },
+  {
+   "kind": "Obstacle Courses (Obbies)",
+   "name": "Lava Obby",
+   "at": [
+    -364.5,
+    11.7
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "Commando Chick Hideout's Obby",
+   "at": [
+    -612.0,
+    -182.7
+   ]
+  },
+  {
+   "kind": "Obstacle Courses (Obbies)",
+   "name": "Bamboo Field Obby",
+   "at": [
+    -298.6,
+    -411.1
+   ]
+  },
+  {
+   "kind": "Obstacle Courses (Obbies)",
+   "name": "Dapper Bear's Shop Obby",
+   "at": [
+    -751.1,
+    -654.8
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "Cloud Obby",
+   "at": [
+    40.4,
+    -602.3
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "Extreme Memory Match",
+   "at": [
+    205.8,
+    197.0
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "The Computer",
+   "at": [
+    179.6,
+    -19.8
+   ]
+  },
+  {
+   "kind": "Shops",
+   "name": "Robo Bear's Shop",
+   "at": [
+    266.8,
+    -226.5
+   ]
+  },
+  {
+   "kind": "Shops",
+   "name": "Royal Jelly Shop",
+   "at": [
+    95.8,
+    -287.2
+   ]
+  },
+  {
+   "kind": "Shops",
+   "name": "Basic Egg Shop",
+   "at": [
+    -57.2,
+    -112.8
+   ]
+  },
+  {
+   "kind": "Shops",
+   "name": "Treat Shop",
+   "at": [
+    30.9,
+    -260.2
+   ]
+  },
+  {
+   "kind": "NPCs",
+   "name": "Mother Bear",
+   "at": [
+    -23.1,
+    -261.9
+   ]
+  },
+  {
+   "kind": "Mini-Bosses/Bosses",
+   "name": "Stump Snail",
+   "at": [
+    -670.1,
+    -522.6
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "Mega Memory Match",
+   "at": [
+    225.0,
+    -405.5
+   ]
+  },
+  {
+   "kind": "Machines",
+   "name": "Blender",
+   "at": [
+    251.3,
+    -320.9
+   ]
+  },
+  {
+   "kind": "Machines",
+   "name": "Field Booster",
+   "at": [
+    -160.0,
+    -537.2
+   ]
+  },
+  {
+   "kind": "Shops",
+   "name": "Ticket Shop",
+   "at": [
+    -183.5,
+    -573.7
+   ]
+  },
+  {
+   "kind": "NPCs",
+   "name": "Bubble Bee Man",
+   "at": [
+    -291.7,
+    -625.6
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "Ant Challenge",
+   "at": [
+    -292.3,
+    193.3
+   ]
+  },
+  {
+   "kind": "Shops",
+   "name": "Gummy Bee Egg Claim",
+   "at": [
+    -220.8,
+    133.7
+   ]
+  },
+  {
+   "kind": "Shops",
+   "name": "Gummy Bear's Lair (High in the Sky)",
+   "at": [
+    -713.4,
+    -18.2
+   ]
+  },
+  {
+   "kind": "NPCs",
+   "name": "Gummy Bear (High in the Sky)",
+   "at": [
+    -714.4,
+    -63.7
+   ]
+  },
+  {
+   "kind": "Shops",
+   "name": "Vicious Bee Egg Claim",
+   "at": [
+    -81.5,
+    -384.3
+   ]
+  },
+  {
+   "kind": "Obstacle Courses (Obbies)",
+   "name": "Diamond Mask Obby",
+   "at": [
+    137.7,
+    -672.6
+   ]
+  },
+  {
+   "kind": "Shops",
+   "name": "Gumdrop Shop",
+   "at": [
+    -268.0,
+    -321.3
+   ]
+  },
+  {
+   "kind": "Shops",
+   "name": "Magic Bean Shop",
+   "at": [
+    -553.9,
+    -432.7
+   ]
+  },
+  {
+   "kind": "Obstacle Courses (Obbies)",
+   "name": "30 Bee Zone Obby",
+   "at": [
+    -373.1,
+    -746.5
+   ]
+  },
+  {
+   "kind": "Transportation",
+   "name": "Red Teleporter",
+   "at": [
+    143.1,
+    -159.4
+   ]
+  },
+  {
+   "kind": "Transportation",
+   "name": "Blue Teleporter",
+   "at": [
+    -504.1,
+    -231.8
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "Nectar Pot",
+   "at": [
+    -312.1,
+    -660.6
+   ]
+  },
+  {
+   "kind": "Dispensers",
+   "name": "Free Robo Pass Dispenser",
+   "at": [
+    -142.0,
+    -634.6
+   ]
+  },
+  {
+   "kind": "Dispensers",
+   "name": "Robo Pass Dispenser",
+   "at": [
+    -140.2,
+    -653.3
+   ]
+  },
+  {
+   "kind": "Shops",
+   "name": "Diamond Mask Shop",
+   "at": [
+    136.9,
+    -748.7
+   ]
+  },
+  {
+   "kind": "Shops",
+   "name": "Stinger Shop",
+   "at": [
+    -322.3,
+    83.5
+   ]
+  },
+  {
+   "kind": "Dispensers",
+   "name": "Glue Dispenser (High in the Sky)",
+   "at": [
+    -713.7,
+    10.6
+   ]
+  },
+  {
+   "kind": "Shops",
+   "name": "Demon Mask Shop",
+   "at": [
+    -386.5,
+    -4.7
+   ]
+  },
+  {
+   "kind": "Dispensers",
+   "name": "Ant Pass Dispenser",
+   "at": [
+    -350.2,
+    169.4
+   ]
+  },
+  {
+   "kind": "Dispensers",
+   "name": "Free Ant Pass Dispenser",
+   "at": [
+    -326.7,
+    144.9
+   ]
+  },
+  {
+   "kind": "Dispensers",
+   "name": "Honey Dispenser",
+   "at": [
+    -254.3,
+    -17.9
+   ]
+  },
+  {
+   "kind": "Machines",
+   "name": "Instant Converter",
+   "at": [
+    -483.8,
+    -413.7
+   ]
+  },
+  {
+   "kind": "Mobs",
+   "name": "Ladybug",
+   "at": [
+    -21.8,
+    -401.8
+   ]
+  },
+  {
+   "kind": "Machines",
+   "name": "Instant Converter",
+   "at": [
+    -55.8,
+    -155.0
+   ]
+  },
+  {
+   "kind": "Machines",
+   "name": "Instant Converter",
+   "at": [
+    -343.3,
+    -562.9
+   ]
+  },
+  {
+   "kind": "Dispensers",
+   "name": "Blueberry Dispenser",
+   "at": [
+    -489.5,
+    -223.4
+   ]
+  },
+  {
+   "kind": "Dispensers",
+   "name": "Coconut Dispenser",
+   "at": [
+    -21.8,
+    175.1
+   ]
+  },
+  {
+   "kind": "Machines",
+   "name": "Moon Amulet Generator",
+   "at": [
+    -222.4,
+    -405.0
+   ]
+  },
+  {
+   "kind": "Beesmas",
+   "name": "Beesmas Feast",
+   "at": [
+    -96.4,
+    -468.6
+   ]
+  },
+  {
+   "kind": "Machines",
+   "name": "Blue Field Booster",
+   "at": [
+    -472.4,
+    -271.3
+   ]
+  },
+  {
+   "kind": "Machines",
+   "name": "Red Field Booster",
+   "at": [
+    119.4,
+    -111.2
+   ]
+  },
+  {
+   "kind": "Dispensers",
+   "name": "Treat Dispenser",
+   "at": [
+    -397.7,
+    -472.7
+   ]
+  },
+  {
+   "kind": "Dispensers",
+   "name": "Strawberry Dispenser",
+   "at": [
+    119.0,
+    -82.5
+   ]
+  },
+  {
+   "kind": "Dispensers",
+   "name": "Royal Jelly Dispenser",
+   "at": [
+    -283.6,
+    -111.4
+   ]
+  },
+  {
+   "kind": "Machines",
+   "name": "Star Amulet Generators",
+   "at": [
+    -340.2,
+    -3.4
+   ]
+  },
+  {
+   "kind": "Leaderboards",
+   "name": "All-Time Top Blue Collectors",
+   "at": [
+    -518.7,
+    -280.9
+   ]
+  },
+  {
+   "kind": "Leaderboards",
+   "name": "All-Time Top Honeymakers",
+   "at": [
+    -114.6,
+    -75.7
+   ]
+  },
+  {
+   "kind": "Leaderboards",
+   "name": "All-Time Top Red Collectors",
+   "at": [
+    172.4,
+    -109.9
+   ]
+  },
+  {
+   "kind": "Leaderboards",
+   "name": "All-Time Top White Collectors",
+   "at": [
+    279.0,
+    47.5
+   ]
+  },
+  {
+   "kind": "Leaderboards",
+   "name": "Daily Top Honeymakers",
+   "at": [
+    -55.2,
+    -80.2
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "Beequip Storage",
+   "at": [
+    -188.8,
+    -77.6
+   ]
+  },
+  {
+   "kind": "Leaderboards",
+   "name": "Daily Top Blue Collectors",
+   "at": [
+    -518.4,
+    -214.0
+   ]
+  },
+  {
+   "kind": "Leaderboards",
+   "name": "Daily Top Red Collectors",
+   "at": [
+    155.2,
+    -102.5
+   ]
+  },
+  {
+   "kind": "Leaderboards",
+   "name": "Daily Top White Collectors",
+   "at": [
+    239.5,
+    45.2
+   ]
+  },
+  {
+   "kind": "Leaderboards",
+   "name": "Fastest Crab Slayers",
+   "at": [
+    -17.6,
+    118.1
+   ]
+  },
+  {
+   "kind": "Leaderboards",
+   "name": "Global Top Battlers",
+   "at": [
+    -338.9,
+    -323.3
+   ]
+  },
+  {
+   "kind": "Leaderboards",
+   "name": "Highest Damage to a Single Puffshroom",
+   "at": [
+    -782.4,
+    -748.3
+   ]
+  },
+  {
+   "kind": "Leaderboards",
+   "name": "Highest Robo Bear Challenge Scores",
+   "at": [
+    275.9,
+    -211.1
+   ]
+  },
+  {
+   "kind": "Leaderboards",
+   "name": "Highest Snowbear Level",
+   "at": [
+    -264.3,
+    -302.5
+   ]
+  },
+  {
+   "kind": "Beesmas",
+   "name": "Snowbear",
+   "at": [
+    -125.3,
+    -355.9
+   ]
+  },
+  {
+   "kind": "Beesmas",
+   "name": "Snowbear Summoner",
+   "at": [
+    -242.9,
+    -313.4
+   ]
+  },
+  {
+   "kind": "Beesmas",
+   "name": "Bee Bear",
+   "at": [
+    -155.0,
+    -61.3
+   ]
+  },
+  {
+   "kind": "Beesmas",
+   "name": "Stockings",
+   "at": [
+    -434.2,
+    -116.5
+   ]
+  },
+  {
+   "kind": "Leaderboards",
+   "name": "Top Ant Exterminators",
+   "at": [
+    -353.4,
+    192.8
+   ]
+  },
+  {
+   "kind": "Leaderboards",
+   "name": "Top Brown Bear Helpers",
+   "at": [
+    -469.6,
+    -99.8
+   ]
+  },
+  {
+   "kind": "Leaderboards",
+   "name": "Top Bucko Bee Helpers",
+   "at": [
+    -518.8,
+    -273.4
+   ]
+  },
+  {
+   "kind": "Beesmas",
+   "name": "Beesmas Tree",
+   "at": [
+    -229.5,
+    11.5
+   ]
+  },
+  {
+   "kind": "Leaderboards",
+   "name": "Top Stick Bug Fighters",
+   "at": [
+    -45.6,
+    -224.6
+   ]
+  },
+  {
+   "kind": "Beesmas",
+   "name": "Festive Nymphs",
+   "at": [
+    -73.2,
+    -226.2
+   ]
+  },
+  {
+   "kind": "Beesmas",
+   "name": "Gingerbread House",
+   "at": [
+    2.5,
+    -251.1
+   ]
+  },
+  {
+   "kind": "Beesmas",
+   "name": "Beesmas Lights",
+   "at": [
+    -520.5,
+    -356.2
+   ]
+  },
+  {
+   "kind": "Mobs",
+   "name": "Ladybug",
+   "at": [
+    -328.1,
+    -110.4
+   ]
+  },
+  {
+   "kind": "Mobs",
+   "name": "Ladybug",
+   "at": [
+    -99.8,
+    -276.7
+   ]
+  },
+  {
+   "kind": "Mobs",
+   "name": "Spider",
+   "at": [
+    -153.5,
+    -404.6
+   ]
+  },
+  {
+   "kind": "Mobs",
+   "name": "Ladybug",
+   "at": [
+    13.3,
+    -353.4
+   ]
+  },
+  {
+   "kind": "Mobs",
+   "name": "Rhino Beetle",
+   "at": [
+    -288.0,
+    -406.5
+   ]
+  },
+  {
+   "kind": "Mobs",
+   "name": "Rhino Beetle",
+   "at": [
+    -373.2,
+    -406.8
+   ]
+  },
+  {
+   "kind": "Mobs",
+   "name": "Rhino Beetle",
+   "at": [
+    -404.6,
+    -559.2
+   ]
+  },
+  {
+   "kind": "Mobs",
+   "name": "Rhino Beetle",
+   "at": [
+    -402.0,
+    -198.5
+   ]
+  },
+  {
+   "kind": "Mobs",
+   "name": "Rhino Beetle",
+   "at": [
+    -282.5,
+    -282.7
+   ]
+  },
+  {
+   "kind": "Mobs",
+   "name": "Mantis",
+   "at": [
+    159.0,
+    -564.2
+   ]
+  },
+  {
+   "kind": "Mobs",
+   "name": "Mantis",
+   "at": [
+    162.8,
+    -495.5
+   ]
+  },
+  {
+   "kind": "Mobs",
+   "name": "Mantis",
+   "at": [
+    -453.8,
+    -590.3
+   ]
+  },
+  {
+   "kind": "Mobs",
+   "name": "Scorpion",
+   "at": [
+    149.7,
+    -189.8
+   ]
+  },
+  {
+   "kind": "Mobs",
+   "name": "Scorpion",
+   "at": [
+    91.1,
+    -248.9
+   ]
+  },
+  {
+   "kind": "Rogue Vicious Bee",
+   "name": "Rogue Vicious Bee",
+   "at": [
+    -384.4,
+    -131.6
+   ]
+  },
+  {
+   "kind": "Rogue Vicious Bee",
+   "name": "Rogue Vicious Bee",
+   "at": [
+    289.6,
+    189.5
+   ]
+  },
+  {
+   "kind": "Beesmas",
+   "name": "Honeyday Candles",
+   "at": [
+    198.4,
+    -71.6
+   ]
+  },
+  {
+   "kind": "Beesmas",
+   "name": "Honey Wreath",
+   "at": [
+    81.4,
+    -1.4
+   ]
+  },
+  {
+   "kind": "Rogue Vicious Bee",
+   "name": "Rogue Vicious Bee",
+   "at": [
+    -262.7,
+    -490.3
+   ]
+  },
+  {
+   "kind": "Rogue Vicious Bee",
+   "name": "Rogue Vicious Bee",
+   "at": [
+    101.6,
+    -214.7
+   ]
+  },
+  {
+   "kind": "Rogue Vicious Bee",
+   "name": "Rogue Vicious Bee",
+   "at": [
+    8.3,
+    -440.3
+   ]
+  },
+  {
+   "kind": "Beesmas",
+   "name": "Samovar",
+   "at": [
+    -622.6,
+    -689.2
+   ]
+  },
+  {
+   "kind": "Machines",
+   "name": "Mythic Meteor Shower Summoner",
+   "at": [
+    246.0,
+    -297.0
+   ]
+  },
+  {
+   "kind": "Beesmas",
+   "name": "Onett's Lid Art",
+   "at": [
+    -231.8,
+    -864.0
+   ]
+  },
+  {
+   "kind": "Beesmas",
+   "name": "Snow Machine",
+   "at": [
+    -466.0,
+    -250.3
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "King Beetle's Lair",
+   "at": [
+    -358.2,
+    -165.7
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "Werewolf's Cave",
+   "at": [
+    -87.4,
+    -500.8
+   ]
+  },
+  {
+   "kind": "Fields",
+   "name": "Ant Field",
+   "at": [
+    -294.0,
+    253.8
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "White Tunnel",
+   "at": [
+    -597.6,
+    -390.0
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "Blue Maze",
+   "at": [
+    110.1,
+    57.2
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "Pro Shop Maze",
+   "at": [
+    -372.7,
+    -561.1
+   ]
+  },
+  {
+   "kind": "NPCs",
+   "name": "Digital Bee (NPC)",
+   "at": [
+    293.4,
+    -231.6
+   ]
+  },
+  {
+   "kind": "Shop Bears",
+   "name": "Top Bear",
+   "at": [
+    -205.8,
+    -515.2
+   ]
+  },
+  {
+   "kind": "Shop Bears",
+   "name": "Pro Bear",
+   "at": [
+    -338.7,
+    -514.9
+   ]
+  },
+  {
+   "kind": "Shop Bears",
+   "name": "Noob Bear",
+   "at": [
+    -340.1,
+    25.0
+   ]
+  },
+  {
+   "kind": "Beesmas",
+   "name": "Robo Bear's Party Cake",
+   "at": [
+    200.4,
+    -213.5
+   ]
+  },
+  {
+   "kind": "Leaderboards",
+   "name": "Highest Robo Party Cake Rank Leaderboard",
+   "at": [
+    218.3,
+    -188.6
+   ]
+  },
+  {
+   "kind": "Rogue Vicious Bee",
+   "name": "Rogue Vicious Bee",
+   "at": [
+    -142.0,
+    -327.6
+   ]
+  },
+  {
+   "kind": "Machines",
+   "name": "Sticker Stack",
+   "at": [
+    216.0,
+    -497.8
+   ]
+  },
+  {
+   "kind": "Machines",
+   "name": "Sticker Printer",
+   "at": [
+    -401.1,
+    -548.6
+   ]
+  },
+  {
+   "kind": "Leaderboards",
+   "name": "Tallest Sticker Stack",
+   "at": [
+    269.2,
+    -490.4
+   ]
+  },
+  {
+   "kind": "Transportation",
+   "name": "Hub Portal",
+   "at": [
+    -412.6,
+    162.3
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "Public Sticker Board (in hive hub)",
+   "at": [
+    -726.6,
+    262.7
+   ]
+  },
+  {
+   "kind": "Shops",
+   "name": "Hub Field Shop (in hive hub)",
+   "at": [
+    -691.2,
+    263.4
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "Beequip Storage (in hive hub)",
+   "at": [
+    -740.9,
+    253.8
+   ]
+  },
+  {
+   "kind": "Leaderboards",
+   "name": "Top Sticker-Seekers (in hive hub)",
+   "at": [
+    -675.9,
+    254.7
+   ]
+  },
+  {
+   "kind": "Fields",
+   "name": "Hub Field (in hive hub)",
+   "at": [
+    -709.3,
+    216.4
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "Sticker Sprout Timer (in hive hub)",
+   "at": [
+    -693.9,
+    199.2
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "Nectar Condenser",
+   "at": [
+    216.4,
+    -7.2
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "Honey Void Entrance",
+   "at": [
+    367.4,
+    -28.9
+   ]
+  },
+  {
+   "kind": "Code Hint",
+   "name": "Cog",
+   "at": [
+    -267.5,
+    -34.4
+   ]
+  },
+  {
+   "kind": "Code Hint",
+   "name": "38217",
+   "at": [
+    -9.4,
+    -0.6
+   ]
+  },
+  {
+   "kind": "Code Hint",
+   "name": "Roof",
+   "at": [
+    99.8,
+    -168.0
+   ]
+  },
+  {
+   "kind": "Code Hint",
+   "name": "Wink",
+   "at": [
+    -704.2,
+    -393.7
+   ]
+  },
+  {
+   "kind": "Transportation",
+   "name": "Hive Hub Spawn (in hive hub)",
+   "at": [
+    -709.2,
+    270.2
+   ]
+  },
+  {
+   "kind": "Locations",
+   "name": "Winter Memory Match",
+   "at": [
+    265.1,
+    -579.8
+   ]
+  },
+  {
+   "kind": "Gift Boxes",
+   "name": "Shiny Gift Box",
+   "at": [
+    -382.4,
+    -315.7
+   ]
+  },
+  {
+   "kind": "Leaderboards",
+   "name": "All-Time Top Riley Bee Helpers",
+   "at": [
+    166.4,
+    -109.9
+   ]
+  },
+  {
+   "kind": "Gift Boxes",
+   "name": "Playful Gift Box",
+   "at": [
+    157.1,
+    -19.6
+   ]
+  },
+  {
+   "kind": "Code Hint",
+   "name": "Crawlers",
+   "at": [
+    -314.1,
+    -110.9
+   ]
+  },
+  {
+   "kind": "Gift Boxes",
+   "name": "Ruby Gift Box",
+   "at": [
+    -390.3,
+    92.7
+   ]
+  },
+  {
+   "kind": "Gift Boxes",
+   "name": "Stellar Gift Box",
+   "at": [
+    -279.3,
+    -46.8
+   ]
+  },
+  {
+   "kind": "Gift Boxes",
+   "name": "Intimidating Gift Box",
+   "at": [
+    -302.3,
+    -642.7
+   ]
+  },
+  {
+   "kind": "Gift Boxes",
+   "name": "Ticket Gift Box (in Hive Hub)",
+   "at": [
+    -709.0,
+    246.2
+   ]
+  },
+  {
+   "kind": "Gift Boxes",
+   "name": "Blinking Gift Box (in Hive Hub)",
+   "at": [
+    -709.0,
+    236.3
+   ]
+  },
+  {
+   "kind": "Obstacle Courses (Obbies)",
+   "name": "Hive Hub Obby (in Hive Hub)",
+   "at": [
+    -741.3,
+    235.9
+   ]
+  },
+  {
+   "kind": "Gift Boxes",
+   "name": "Confectionery Gift Box",
+   "at": [
+    -143.1,
+    172.7
+   ]
+  },
+  {
+   "kind": "Gift Boxes",
+   "name": "Crafty Gift Box",
+   "at": [
+    -528.8,
+    -113.0
+   ]
+  },
+  {
+   "kind": "Gift Boxes",
+   "name": "Mythic Gift Box",
+   "at": [
+    -688.0,
+    -685.3
+   ]
+  },
+  {
+   "kind": "Gift Boxes",
+   "name": "Restful Gift Box",
+   "at": [
+    257.0,
+    -17.0
+   ]
+  },
+  {
+   "kind": "Gift Boxes",
+   "name": "Festive Gift Box",
+   "at": [
+    -233.9,
+    -936.4
+   ]
+  },
+  {
+   "kind": "Gift Boxes",
+   "name": "Mondo Gift Box",
+   "at": [
+    -179.7,
+    -475.9
+   ]
+  },
+  {
+   "kind": "Transportation",
+   "name": "Retro Swarm Lobby Portal",
+   "at": [
+    -574.8,
+    -651.3
+   ]
+  },
+  {
+   "kind": "Beesmas",
+   "name": "Naughty List",
+   "at": [
+    -233.9,
+    -662.7
+   ]
+  },
+  {
+   "kind": "Beesmas",
+   "name": "Gummy Beacon",
+   "at": [
+    -274.7,
+    -85.5
+   ]
+  }
+ ]
+}

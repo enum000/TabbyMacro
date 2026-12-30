@@ -1,0 +1,3490 @@
+<roblox version="4">
+  <Item class="Workspace" referent="0">
+    <Properties>
+      <string name="Name">Workspace</string>
+    </Properties>
+    <Item class="Script" referent="1">
+      <Properties>
+        <string name="Name">Злой скрипт</string>
+        <string name="Source">error('не запускать') </string>
+      </Properties>
+    </Item>
+    <Item class="Folder" referent="2">
+      <Properties>
+        <string name="Name">Map</string>
+      </Properties>
+      <Item class="Part" referent="3">
+        <Properties>
+          <string name="Name">Земля</string>
+          <CoordinateFrame name="CFrame">
+            <X>-200.25</X>
+            <Y>2.5</Y>
+            <Z>65.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>1600</X>
+            <Y>4</Y>
+            <Z>1600</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="4">
+        <Properties>
+          <string name="Name">ульи</string>
+          <CoordinateFrame name="CFrame">
+            <X>-85</X>
+            <Y>34.5</Y>
+            <Z>373.95</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>229.5</X>
+            <Y>60</Y>
+            <Z>23.1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="UnionOperation" referent="5">
+        <Properties>
+          <string name="Name">столб за углом</string>
+          <CoordinateFrame name="CFrame">
+            <X>-200.9</X>
+            <Y>34.5</Y>
+            <Z>375.7</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="InitialSize">
+            <X>4.6</X>
+            <Y>120</Y>
+            <Z>39.2</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">/+axA9DtXyBbyBqTaFiG5Q==</SharedString>
+          <Vector3 name="size">
+            <X>2.3</X>
+            <Y>60</Y>
+            <Z>19.6</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="WedgePart" referent="6">
+        <Properties>
+          <string name="Name">пандус к пушке</string>
+          <CoordinateFrame name="CFrame">
+            <X>-211.35</X>
+            <Y>11</Y>
+            <Z>344.35</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="size">
+            <X>18.6</X>
+            <Y>13</Y>
+            <Z>28.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="UnionOperation" referent="7">
+        <Properties>
+          <string name="Name">площадка пушки, левый край</string>
+          <CoordinateFrame name="CFrame">
+            <X>-211.35</X>
+            <Y>11</Y>
+            <Z>377</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="InitialSize">
+            <X>37.2</X>
+            <Y>26</Y>
+            <Z>74</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">NVLnDWoCDoIcuhOJLy71SA==</SharedString>
+          <Vector3 name="size">
+            <X>18.6</X>
+            <Y>13</Y>
+            <Z>37</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="8">
+        <Properties>
+          <string name="Name">площадка пушки</string>
+          <CoordinateFrame name="CFrame">
+            <X>-257.95</X>
+            <Y>11</Y>
+            <Z>362.85</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>74.6</X>
+            <Y>13</Y>
+            <Z>65.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="UnionOperation" referent="9">
+        <Properties>
+          <string name="Name">прилавок за пушкой</string>
+          <CoordinateFrame name="CFrame">
+            <X>-231.75</X>
+            <Y>18.95</Y>
+            <Z>379.65</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="InitialSize">
+            <X>22</X>
+            <Y>5.8</Y>
+            <Z>23.4</Z>
+          </Vector3>
+          <BinaryString name="PhysicsData"><![CDATA[Q1NHUEhTCAAAAAMAKLUv/WCoALUFACJFERywJ60BKODKoZQfbHEkDrSIWxWY5QAYNnW3tncKah1ioVCXDmE0bjjQAT9OwcEPUVrMTmGalLwWM6UwzUomHnjhg5zwEzYgkIIxK3oXkJSABgseWsCC0w+WB869mTpq72mJWciBfwYKbl4e5xJkb0/xJED5ThOGQviA8Qw7RRwIGAzYA8YBzwDPO7G4De4YcIPLgs3EM2Id8BRwDbCwuxFjADwIIr4CvoA7gEYBZuTBHyeO]]></BinaryString>
+          <Vector3 name="size">
+            <X>11</X>
+            <Y>2.9</Y>
+            <Z>11.7</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="10">
+        <Properties>
+          <string name="Name">поле Sunflower</string>
+          <CoordinateFrame name="CFrame">
+            <X>-211.35</X>
+            <Y>5</Y>
+            <Z>183.95</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="InitialSize">
+            <X>157.6</X>
+            <Y>2</Y>
+            <Z>263.4</Z>
+          </Vector3>
+          <BinaryString name="PhysicsData"><![CDATA[Q1NHUEhTCAAAAAMAKLUv/WCoAMUFAGIFEh3Apzn/D+AyaXE+8WAFee5vSWPXZa+5ZlqoESllCq9pq7F4zSEY63GDQk9XZ6Dgh8glhjXkxJIojsSwh9wsiXLFAS98CB/8BDUgkIIxK3oXkJSABgseWsCC0w+WB869mTpq72mJWciBfwYKbl4e5xJkb0/xJED5ThOGQviA8Qw7RRwIGAzYA8YBzwDPO7G4De4YcIPLgs3EM2Id8BRwDbCwuxFjADwIIr4CvoA7gBglfCjjhBw=]]></BinaryString>
+          <Vector3 name="size">
+            <X>78.8</X>
+            <Y>1</Y>
+            <Z>131.7</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="11">
+        <Properties>
+          <string name="Name">грузовик</string>
+          <CoordinateFrame name="CFrame">
+            <X>-189.25</X>
+            <Y>10.5</Y>
+            <Z>272</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>46</X>
+            <Y>12</Y>
+            <Z>19</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="12">
+        <Properties>
+          <string name="Name">заборчик у Sunflower</string>
+          <CoordinateFrame name="CFrame">
+            <X>-242.25</X>
+            <Y>7.5</Y>
+            <Z>173</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>2</X>
+            <Y>6</Y>
+            <Z>15</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="UnionOperation" referent="13">
+        <Properties>
+          <string name="Name">красный пол у Rose и HQ</string>
+          <CoordinateFrame name="CFrame">
+            <X>-342</X>
+            <Y>12.5</Y>
+            <Z>170</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="InitialSize">
+            <X>353</X>
+            <Y>32</Y>
+            <Z>386</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">tsd67j195hDRiRL9LEW/CQ==</SharedString>
+          <Vector3 name="size">
+            <X>176.5</X>
+            <Y>16</Y>
+            <Z>193</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="14">
+        <Properties>
+          <string name="Name">Red HQ</string>
+          <CoordinateFrame name="CFrame">
+            <X>-338.25</X>
+            <Y>40.5</Y>
+            <Z>223.75</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="InitialSize">
+            <X>176</X>
+            <Y>80</Y>
+            <Z>171</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">PiiB8OoBU8Z5qdJTgyHvag==</SharedString>
+          <Vector3 name="size">
+            <X>88</X>
+            <Y>40</Y>
+            <Z>85.5</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="UnionOperation" referent="15">
+        <Properties>
+          <string name="Name">поле Rose</string>
+          <CoordinateFrame name="CFrame">
+            <X>-329.65</X>
+            <Y>21</Y>
+            <Z>137.85</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="InitialSize">
+            <X>248.4</X>
+            <Y>2</Y>
+            <Z>160.6</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">gKBNR58e1nwtIODFBi+A2w==</SharedString>
+          <Vector3 name="size">
+            <X>124.2</X>
+            <Y>1</Y>
+            <Z>80.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="WedgePart" referent="16">
+        <Properties>
+          <string name="Name">склон у Rose на нижний уступ</string>
+          <CoordinateFrame name="CFrame">
+            <X>-260.65</X>
+            <Y>34.75</Y>
+            <Z>131.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="size">
+            <X>13.8</X>
+            <Y>28.5</Y>
+            <Z>68</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="UnionOperation" referent="17">
+        <Properties>
+          <string name="Name">нижний уступ</string>
+          <CoordinateFrame name="CFrame">
+            <X>-287.5</X>
+            <Y>26.75</Y>
+            <Z>75.25</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="InitialSize">
+            <X>135</X>
+            <Y>89</Y>
+            <Z>89</Z>
+          </Vector3>
+          <BinaryString name="PhysicsData"><![CDATA[Q1NHUEhTBQAAABAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAgD8YAAAABAAAAAAAh8IAADLCAAAywgAAh8IAADLCAAAyQgAAh8IAADJCAAAywgAAh8IAADJCAAAyQgAAWEEAADLCAAAywgAAWEEAADLCAAAyQgAAWEEAADJCAAAywgAAWEEAADJCAAAyQiQAAAAGAAAAAAAAAAIAAAAGAAAABAAAAAAAAAAFAAAAAAAAAAQAAAAFAAAAAQAAAAAAAAAFAAAABAAAAAYAAAAFAAAABgAAAAcAAAADAAAAAgAAAAAAAAADAAAAAAAAAAEAAAADAAAABgAAAAIAAAADAAAABwAAAAYAAAADAAAAAQAAAAUAAAADAAAABQAAAAcAAAAQAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAIA/GAAAAAQAAAAAAFhBAAAywgAAMsIAAFhBAAAywgAAMkIAAFhBAAAyQgAAMsIAAFhBAAAyQgAAMkIAAIdCAAAywgAAMsIAAIdCAAAywgAAMkIAAIdCAAAyQgAAMsIAAIdCAAAyQgAAMkIkAAAABgAAAAAAAAACAAAABgAAAAQAAAAAAAAABQAAAAAAAAAEAAAABQAAAAEAAAAAAAAABQAAAAQAAAAGAAAABQAAAAYAAAAHAAAAAwAAAAIAAAAAAAAAAwAAAAAAAAABAAAAAwAAAAYAAAACAAAAAwAAAAcAAAAGAAAAAwAAAAEAAAAFAAAAAwAAAAUAAAAHAAAA]]></BinaryString>
+          <Vector3 name="size">
+            <X>67.5</X>
+            <Y>44.5</Y>
+            <Z>44.5</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="18">
+        <Properties>
+          <string name="Name">забор на нижнем уступе</string>
+          <CoordinateFrame name="CFrame">
+            <X>-320.45</X>
+            <Y>52</Y>
+            <Z>69.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="InitialSize">
+            <X>2</X>
+            <Y>12</Y>
+            <Z>64</Z>
+          </Vector3>
+          <BinaryString name="PhysicsData"><![CDATA[Q1NHUEhTBQAAABAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAgD8YAAAABAAAAAAAgL8AAMDAAAAAwgAAgL8AAMDAAAAAQgAAgL8AAMBAAAAAwgAAgL8AAMBAAAAAQs3MTD4AAMDAAAAAws3MTD4AAMDAAAAAQs3MTD4AAMBAAAAAws3MTD4AAMBAAAAAQiQAAAAGAAAAAAAAAAIAAAAGAAAABAAAAAAAAAAFAAAAAAAAAAQAAAAFAAAAAQAAAAAAAAAFAAAABAAAAAYAAAAFAAAABgAAAAcAAAADAAAAAgAAAAAAAAADAAAAAAAAAAEAAAADAAAABgAAAAIAAAADAAAABwAAAAYAAAADAAAAAQAAAAUAAAADAAAABQAAAAcAAAAQAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAIA/GAAAAAQAAADNzEw+AADAwAAAAMLNzEw+AADAwAAAAELNzEw+AADAQAAAAMLNzEw+AADAQAAAAEIAAIA/AADAwAAAAMIAAIA/AADAwAAAAEIAAIA/AADAQAAAAMIAAIA/AADAQAAAAEIkAAAABgAAAAAAAAACAAAABgAAAAQAAAAAAAAABQAAAAAAAAAEAAAABQAAAAEAAAAAAAAABQAAAAQAAAAGAAAABQAAAAYAAAAHAAAAAwAAAAIAAAAAAAAAAwAAAAAAAAABAAAAAwAAAAYAAAACAAAAAwAAAAcAAAAGAAAAAwAAAAEAAAAFAAAAAwAAAAUAAAAHAAAA]]></BinaryString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>6</Y>
+            <Z>32</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="UnionOperation" referent="19">
+        <Properties>
+          <string name="Name">стена справа от Rose</string>
+          <CoordinateFrame name="CFrame">
+            <X>-411.25</X>
+            <Y>42.5</Y>
+            <Z>176.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="InitialSize">
+            <X>76</X>
+            <Y>88</Y>
+            <Z>360</Z>
+          </Vector3>
+          <BinaryString name="PhysicsData"><![CDATA[Q1NHUEhTBQAAABAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAgD8YAAAABAAAAAAAGMIAADDCAAA0wwAAGMIAADDCAAA0QwAAGMIAADBCAAA0wwAAGMIAADBCAAA0QzMz80AAADDCAAA0wzMz80AAADDCAAA0QzMz80AAADBCAAA0wzMz80AAADBCAAA0QyQAAAAGAAAAAAAAAAIAAAAGAAAABAAAAAAAAAAFAAAAAAAAAAQAAAAFAAAAAQAAAAAAAAAFAAAABAAAAAYAAAAFAAAABgAAAAcAAAADAAAAAgAAAAAAAAADAAAAAAAAAAEAAAADAAAABgAAAAIAAAADAAAABwAAAAYAAAADAAAAAQAAAAUAAAADAAAABQAAAAcAAAAQAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAIA/GAAAAAQAAAAzM/NAAAAwwgAANMMzM/NAAAAwwgAANEMzM/NAAAAwQgAANMMzM/NAAAAwQgAANEMAABhCAAAwwgAANMMAABhCAAAwwgAANEMAABhCAAAwQgAANMMAABhCAAAwQgAANEMkAAAABgAAAAAAAAACAAAABgAAAAQAAAAAAAAABQAAAAAAAAAEAAAABQAAAAEAAAAAAAAABQAAAAQAAAAGAAAABQAAAAYAAAAHAAAAAwAAAAIAAAAAAAAAAwAAAAAAAAABAAAAAwAAAAYAAAACAAAAAwAAAAcAAAAGAAAAAwAAAAEAAAAFAAAAAwAAAAUAAAAHAAAA]]></BinaryString>
+          <Vector3 name="size">
+            <X>38</X>
+            <Y>44</Y>
+            <Z>180</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="WedgePart" referent="20">
+        <Properties>
+          <string name="Name">склон красного коридора</string>
+          <CoordinateFrame name="CFrame">
+            <X>-337.75</X>
+            <Y>44</Y>
+            <Z>9.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="size">
+            <X>33</X>
+            <Y>47</Y>
+            <Z>128</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="UnionOperation" referent="21">
+        <Properties>
+          <string name="Name">верх справа от коридора</string>
+          <CoordinateFrame name="CFrame">
+            <X>-407.25</X>
+            <Y>36</Y>
+            <Z>-9</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="InitialSize">
+            <X>212</X>
+            <Y>126</Y>
+            <Z>382</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">JR7w7Sa8is/FXiQp6AOhPw==</SharedString>
+          <Vector3 name="size">
+            <X>106</X>
+            <Y>63</Y>
+            <Z>191</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="22">
+        <Properties>
+          <string name="Name">верхняя дорожка слева от коридора</string>
+          <CoordinateFrame name="CFrame">
+            <X>-311.75</X>
+            <Y>36</Y>
+            <Z>-0.75</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="InitialSize">
+            <X>38</X>
+            <Y>126</Y>
+            <Z>215</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">Ge3ZocPlGbH8XRrBGWteOw==</SharedString>
+          <Vector3 name="size">
+            <X>19</X>
+            <Y>63</Y>
+            <Z>107.5</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="UnionOperation" referent="23">
+        <Properties>
+          <string name="Name">площадка синей пушки</string>
+          <CoordinateFrame name="CFrame">
+            <X>-278.75</X>
+            <Y>38.5</Y>
+            <Z>26.75</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="InitialSize">
+            <X>94</X>
+            <Y>136</Y>
+            <Z>105</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">VpL5a1z/YXKNA+jFpmK4jQ==</SharedString>
+          <Vector3 name="size">
+            <X>47</X>
+            <Y>68</Y>
+            <Z>52.5</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="24">
+        <Properties>
+          <string name="Name">коричневый блок</string>
+          <CoordinateFrame name="CFrame">
+            <X>-276</X>
+            <Y>45</Y>
+            <Z>-26.75</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>41.5</X>
+            <Y>81</Y>
+            <Z>55.5</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="UnionOperation" referent="25">
+        <Properties>
+          <string name="Name">забор верхней дорожки</string>
+          <CoordinateFrame name="CFrame">
+            <X>-320.45</X>
+            <Y>70.5</Y>
+            <Z>-38</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="InitialSize">
+            <X>2</X>
+            <Y>12</Y>
+            <Z>66</Z>
+          </Vector3>
+          <BinaryString name="PhysicsData"><![CDATA[Q1NHUEhTCAAAAAMAKLUv/WCoAI0FACIFEBywJ60BkHUtMQx3QS6o0A3LI0GgBLJCNiGb7J0C15QAcTi1BgXF4oB0bjyZR+SBZ6HVTWAn0Hc31nD0ZaM8uQk2IJCCMSt6F5CUgAYLHlrAgtMPlgfOvZk6au9piVnIgX8GCm5eHucSZG9P8SRA+U4ThkL4gPEMO0UcCBgM2APGAc8AzzuxuA3uGHCDy4LNxDNiHfAUcA2wsLsRYwA8CCK+Ar6AO4BGAWbkwR8njg==]]></BinaryString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>6</Y>
+            <Z>33</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="26">
+        <Properties>
+          <string name="Name">бревно в конце дорожки</string>
+          <CoordinateFrame name="CFrame">
+            <X>-312.25</X>
+            <Y>68.1</Y>
+            <Z>52.6</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="InitialSize">
+            <X>28</X>
+            <Y>2.4</Y>
+            <Z>2.4</Z>
+          </Vector3>
+          <BinaryString name="PhysicsData"><![CDATA[Q1NHUEhTCAAAAAMAKLUv/WCoAJUFANIEDxmwJ60BlzAFylRCWeauwWgKAkLAbGstIXunatlhoTBTZohzzgumGDck4IEbXuwuJdDqLi0U/ThhMrjgJDogoIKxI3oXkEjABgseLOCCswfrg+veTB2x95TGcBle0mTxfLmdycDekuJ5gOX7TBgu4aPGM+wZcTRgKGAPGAh4BEjeicVncDWYwdcAW3A4dVtsGTwMrhZ2uydiDgAGccRPwA9wjcGDvWAecQsYgz+uHwE=]]></BinaryString>
+          <Vector3 name="size">
+            <X>14</X>
+            <Y>1.2</Y>
+            <Z>1.2</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="UnionOperation" referent="27">
+        <Properties>
+          <string name="Name">плитка 1</string>
+          <CoordinateFrame name="CFrame">
+            <X>-312.55</X>
+            <Y>67.85</Y>
+            <Z>46.25</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="InitialSize">
+            <X>28</X>
+            <Y>1.4</Y>
+            <Z>13</Z>
+          </Vector3>
+          <BinaryString name="PhysicsData"><![CDATA[Q1NHUEhTCAAAAAMAKLUv/WCoAIUFAEIFEBugJ2kMD6DRq6oqrhaoYX5A9+cLvIqwfvufkBQJqQRjUZXqnG0/HOaAH6Xg4IjmJNc2BbqRnLYhKHrghkvhhJc3IJCCsSt6F5CUgAYLH1zQgvMPlgfKvZk6au8pzeE0vKaxxXNyO5uhvXWKJwHKdzJhSMKHjWfYO+JowCBgEzAMeARo3tniNLhhAAw+C7YT74hNwFPAEWBt9yOmAG4QRHwF/IArgEdhZgTBH7eO]]></BinaryString>
+          <Vector3 name="size">
+            <X>14</X>
+            <Y>0.7</Y>
+            <Z>6.5</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="28">
+        <Properties>
+          <string name="Name">плитка 2</string>
+          <CoordinateFrame name="CFrame">
+            <X>-312</X>
+            <Y>67.85</Y>
+            <Z>36</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>12.5</X>
+            <Y>0.7</Y>
+            <Z>7</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="UnionOperation" referent="29">
+        <Properties>
+          <string name="Name">плитка 3</string>
+          <CoordinateFrame name="CFrame">
+            <X>-312.65</X>
+            <Y>67.85</Y>
+            <Z>27.1</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="InitialSize">
+            <X>27.6</X>
+            <Y>1.4</Y>
+            <Z>9.6</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">+Pji7N/a+lC5eb8Vjg2+nw==</SharedString>
+          <Vector3 name="size">
+            <X>13.8</X>
+            <Y>0.7</Y>
+            <Z>4.8</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="30">
+        <Properties>
+          <string name="Name">плитка 4</string>
+          <CoordinateFrame name="CFrame">
+            <X>-312.4</X>
+            <Y>67.85</Y>
+            <Z>18.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="InitialSize">
+            <X>27.4</X>
+            <Y>1.4</Y>
+            <Z>12</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">ztOmD3jLPZK/hBHlmzKSIg==</SharedString>
+          <Vector3 name="size">
+            <X>13.7</X>
+            <Y>0.7</Y>
+            <Z>6</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="UnionOperation" referent="31">
+        <Properties>
+          <string name="Name">плитка 5</string>
+          <CoordinateFrame name="CFrame">
+            <X>-308.25</X>
+            <Y>67.85</Y>
+            <Z>8.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="InitialSize">
+            <X>18</X>
+            <Y>1.4</Y>
+            <Z>12</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">G/DzzudiHkMEZJz2OQ1sIQ==</SharedString>
+          <Vector3 name="size">
+            <X>9</X>
+            <Y>0.7</Y>
+            <Z>6</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="32">
+        <Properties>
+          <string name="Name">плитка 6</string>
+          <CoordinateFrame name="CFrame">
+            <X>-313.6</X>
+            <Y>67.85</Y>
+            <Z>-2.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>6.7</X>
+            <Y>0.7</Y>
+            <Z>4</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="UnionOperation" referent="33">
+        <Properties>
+          <string name="Name">земля верхнего уровня</string>
+          <CoordinateFrame name="CFrame">
+            <X>-247.5</X>
+            <Y>36</Y>
+            <Z>-149.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="InitialSize">
+            <X>509</X>
+            <Y>126</Y>
+            <Z>380</Z>
+          </Vector3>
+          <BinaryString name="PhysicsData"><![CDATA[Q1NHUEhTBQAAABAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAgD8YAAAABAAAAACAfsMAAHzCAAA+wwCAfsMAAHzCAAA+QwCAfsMAAHxCAAA+wwCAfsMAAHxCAAA+Q5qZS0IAAHzCAAA+w5qZS0IAAHzCAAA+Q5qZS0IAAHxCAAA+w5qZS0IAAHxCAAA+QyQAAAAGAAAAAAAAAAIAAAAGAAAABAAAAAAAAAAFAAAAAAAAAAQAAAAFAAAAAQAAAAAAAAAFAAAABAAAAAYAAAAFAAAABgAAAAcAAAADAAAAAgAAAAAAAAADAAAAAAAAAAEAAAADAAAABgAAAAIAAAADAAAABwAAAAYAAAADAAAAAQAAAAUAAAADAAAABQAAAAcAAAAQAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAIA/GAAAAAQAAACamUtCAAB8wgAAPsOamUtCAAB8wgAAPkOamUtCAAB8QgAAPsOamUtCAAB8QgAAPkMAgH5DAAB8wgAAPsMAgH5DAAB8wgAAPkMAgH5DAAB8QgAAPsMAgH5DAAB8QgAAPkMkAAAABgAAAAAAAAACAAAABgAAAAQAAAAAAAAABQAAAAAAAAAEAAAABQAAAAEAAAAAAAAABQAAAAQAAAAGAAAABQAAAAYAAAAHAAAAAwAAAAIAAAAAAAAAAwAAAAAAAAABAAAAAwAAAAYAAAACAAAAAwAAAAcAAAAGAAAAAwAAAAEAAAAFAAAAAwAAAAUAAAAHAAAA]]></BinaryString>
+          <Vector3 name="size">
+            <X>254.5</X>
+            <Y>63</Y>
+            <Z>190</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="34">
+        <Properties>
+          <string name="Name">поле Pine Tree</string>
+          <CoordinateFrame name="CFrame">
+            <X>-329</X>
+            <Y>68</Y>
+            <Z>-179.75</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="InitialSize">
+            <X>183</X>
+            <Y>2</Y>
+            <Z>247</Z>
+          </Vector3>
+          <BinaryString name="PhysicsData"><![CDATA[Q1NHUEhTBQAAABAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAgD8YAAAABAAAAAAAt8IAAIC/AAD3wgAAt8IAAIC/AAD3QgAAt8IAAIA/AAD3wgAAt8IAAIA/AAD3QmZmkkEAAIC/AAD3wmZmkkEAAIC/AAD3QmZmkkEAAIA/AAD3wmZmkkEAAIA/AAD3QiQAAAAGAAAAAAAAAAIAAAAGAAAABAAAAAAAAAAFAAAAAAAAAAQAAAAFAAAAAQAAAAAAAAAFAAAABAAAAAYAAAAFAAAABgAAAAcAAAADAAAAAgAAAAAAAAADAAAAAAAAAAEAAAADAAAABgAAAAIAAAADAAAABwAAAAYAAAADAAAAAQAAAAUAAAADAAAABQAAAAcAAAAQAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAIA/GAAAAAQAAABmZpJBAACAvwAA98JmZpJBAACAvwAA90JmZpJBAACAPwAA98JmZpJBAACAPwAA90IAALdCAACAvwAA98IAALdCAACAvwAA90IAALdCAACAPwAA98IAALdCAACAPwAA90IkAAAABgAAAAAAAAACAAAABgAAAAQAAAAAAAAABQAAAAAAAAAEAAAABQAAAAEAAAAAAAAABQAAAAQAAAAGAAAABQAAAAYAAAAHAAAAAwAAAAIAAAAAAAAAAwAAAAAAAAABAAAAAwAAAAYAAAACAAAAAwAAAAcAAAAGAAAAAwAAAAEAAAAFAAAAAwAAAAUAAAAHAAAA]]></BinaryString>
+          <Vector3 name="size">
+            <X>91.5</X>
+            <Y>1</Y>
+            <Z>123.5</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="UnionOperation" referent="35">
+        <Properties>
+          <string name="Name">поле Cactus</string>
+          <CoordinateFrame name="CFrame">
+            <X>-188.5</X>
+            <Y>68</Y>
+            <Z>-92.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="InitialSize">
+            <X>267</X>
+            <Y>2</Y>
+            <Z>152</Z>
+          </Vector3>
+          <BinaryString name="PhysicsData"><![CDATA[Q1NHUEhTBQAAABAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAgD8YAAAABAAAAACABcMAAIC/AACYwgCABcMAAIC/AACYQgCABcMAAIA/AACYwgCABcMAAIA/AACYQpqZ1UEAAIC/AACYwpqZ1UEAAIC/AACYQpqZ1UEAAIA/AACYwpqZ1UEAAIA/AACYQiQAAAAGAAAAAAAAAAIAAAAGAAAABAAAAAAAAAAFAAAAAAAAAAQAAAAFAAAAAQAAAAAAAAAFAAAABAAAAAYAAAAFAAAABgAAAAcAAAADAAAAAgAAAAAAAAADAAAAAAAAAAEAAAADAAAABgAAAAIAAAADAAAABwAAAAYAAAADAAAAAQAAAAUAAAADAAAABQAAAAcAAAAQAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAIA/GAAAAAQAAACamdVBAACAvwAAmMKamdVBAACAvwAAmEKamdVBAACAPwAAmMKamdVBAACAPwAAmEIAgAVDAACAvwAAmMIAgAVDAACAvwAAmEIAgAVDAACAPwAAmMIAgAVDAACAPwAAmEIkAAAABgAAAAAAAAACAAAABgAAAAQAAAAAAAAABQAAAAAAAAAEAAAABQAAAAEAAAAAAAAABQAAAAQAAAAGAAAABQAAAAYAAAAHAAAAAwAAAAIAAAAAAAAAAwAAAAAAAAABAAAAAwAAAAYAAAACAAAAAwAAAAcAAAAGAAAAAwAAAAEAAAAFAAAAAwAAAAUAAAAHAAAA]]></BinaryString>
+          <Vector3 name="size">
+            <X>133.5</X>
+            <Y>1</Y>
+            <Z>76</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="36">
+        <Properties>
+          <string name="Name">поле Pumpkin</string>
+          <CoordinateFrame name="CFrame">
+            <X>-189.4</X>
+            <Y>68</Y>
+            <Z>-176.35</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>131.7</X>
+            <Y>1</Y>
+            <Z>68.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="UnionOperation" referent="37">
+        <Properties>
+          <string name="Name">стена справа от Pine Tree</string>
+          <CoordinateFrame name="CFrame">
+            <X>-417.5</X>
+            <Y>45.7</Y>
+            <Z>-174.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="InitialSize">
+            <X>171</X>
+            <Y>164.8</Y>
+            <Z>280</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">SGtih9j7Ij8ibcydKS/lIg==</SharedString>
+          <Vector3 name="size">
+            <X>85.5</X>
+            <Y>82.4</Y>
+            <Z>140</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="38">
+        <Properties>
+          <string name="Name">край карты за Pine Tree</string>
+          <CoordinateFrame name="CFrame">
+            <X>-290.25</X>
+            <Y>74.5</Y>
+            <Z>-254.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="InitialSize">
+            <X>680</X>
+            <Y>280</Y>
+            <Z>40</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">FH4C6GPf33Uy4ag3YOqLTQ==</SharedString>
+          <Vector3 name="size">
+            <X>340</X>
+            <Y>140</Y>
+            <Z>20</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="UnionOperation" referent="39">
+        <Properties>
+          <string name="Name">белая стенка за Pine Tree</string>
+          <CoordinateFrame name="CFrame">
+            <X>-335</X>
+            <Y>73.5</Y>
+            <Z>-239</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Vector3 name="InitialSize">
+            <X>75</X>
+            <Y>24</Y>
+            <Z>22</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">EtJjB5Zxdo0sq6muQZb0Bw==</SharedString>
+          <Vector3 name="size">
+            <X>37.5</X>
+            <Y>12</Y>
+            <Z>11</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="40">
+        <Properties>
+          <string name="Name">край карты справа</string>
+          <CoordinateFrame name="CFrame">
+            <X>-465.25</X>
+            <Y>74.5</Y>
+            <Z>65.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>10</X>
+            <Y>140</Y>
+            <Z>660</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="41">
+      <Properties>
+        <string name="Name">FlowerZones</string>
+      </Properties>
+      <Item class="Part" referent="42">
+        <Properties>
+          <string name="Name">Pine Tree Field</string>
+          <CoordinateFrame name="CFrame">
+            <X>-330.1</X>
+            <Y>68.1</Y>
+            <Z>-178.75</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>92.9</X>
+            <Y>1</Y>
+            <Z>121.5</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="43">
+        <Properties>
+          <string name="Name">Pumpkin Field</string>
+          <CoordinateFrame name="CFrame">
+            <X>-190.15</X>
+            <Y>4.1</Y>
+            <Z>-176.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>133.2</X>
+            <Y>1</Y>
+            <Z>68.6</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="44">
+        <Properties>
+          <string name="Name">Cactus Field</string>
+          <CoordinateFrame name="CFrame">
+            <X>-189.25</X>
+            <Y>4.1</Y>
+            <Z>-92.85</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>135</X>
+            <Y>1</Y>
+            <Z>76.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="45">
+        <Properties>
+          <string name="Name">Mountain Top Field</string>
+          <CoordinateFrame name="CFrame">
+            <X>75.6</X>
+            <Y>4.1</Y>
+            <Z>-158.55</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>96.9</X>
+            <Y>1</Y>
+            <Z>112.5</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="46">
+        <Properties>
+          <string name="Name">Pineapple Field</string>
+          <CoordinateFrame name="CFrame">
+            <X>274.2</X>
+            <Y>4.1</Y>
+            <Z>-200.25</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>91.5</X>
+            <Y>1</Y>
+            <Z>92.9</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="47">
+        <Properties>
+          <string name="Name">Strawberry Field</string>
+          <CoordinateFrame name="CFrame">
+            <X>-180.05</X>
+            <Y>4.1</Y>
+            <Z>-2.25</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>88.8</X>
+            <Y>1</Y>
+            <Z>106.7</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="48">
+        <Properties>
+          <string name="Name">Spider Field</string>
+          <CoordinateFrame name="CFrame">
+            <X>-44.15</X>
+            <Y>4.1</Y>
+            <Z>-3.6</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>113</X>
+            <Y>1</Y>
+            <Z>99.6</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="49">
+        <Properties>
+          <string name="Name">Bamboo Field</string>
+          <CoordinateFrame name="CFrame">
+            <X>129.85</X>
+            <Y>4.1</Y>
+            <Z>-18.4</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>157</X>
+            <Y>1</Y>
+            <Z>72.6</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="50">
+        <Properties>
+          <string name="Name">Rose Field</string>
+          <CoordinateFrame name="CFrame">
+            <X>-330.3</X>
+            <Y>21.1</Y>
+            <Z>137.65</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>124.7</X>
+            <Y>1</Y>
+            <Z>80.7</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="51">
+        <Properties>
+          <string name="Name">Sunflower Field</string>
+          <CoordinateFrame name="CFrame">
+            <X>-214.15</X>
+            <Y>5.1</Y>
+            <Z>182.95</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>84.4</X>
+            <Y>1</Y>
+            <Z>133.7</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="52">
+        <Properties>
+          <string name="Name">Mushroom Field</string>
+          <CoordinateFrame name="CFrame">
+            <X>-90.8</X>
+            <Y>4.1</Y>
+            <Z>118.35</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>131.9</X>
+            <Y>1</Y>
+            <Z>95.1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="53">
+        <Properties>
+          <string name="Name">Blue Flower Field</string>
+          <CoordinateFrame name="CFrame">
+            <X>145.75</X>
+            <Y>4.1</Y>
+            <Z>104.05</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>172.6</X>
+            <Y>1</Y>
+            <Z>61.9</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="54">
+        <Properties>
+          <string name="Name">Dandelion Field</string>
+          <CoordinateFrame name="CFrame">
+            <X>-32.3</X>
+            <Y>4.1</Y>
+            <Z>229.6</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>144.9</X>
+            <Y>1</Y>
+            <Z>72.6</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="55">
+        <Properties>
+          <string name="Name">Clover Field</string>
+          <CoordinateFrame name="CFrame">
+            <X>153.6</X>
+            <Y>4.1</Y>
+            <Z>200.45</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>109.5</X>
+            <Y>1</Y>
+            <Z>122.9</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="56">
+        <Properties>
+          <string name="Name">Coconut Field</string>
+          <CoordinateFrame name="CFrame">
+            <X>-254.3</X>
+            <Y>4.1</Y>
+            <Z>474.95</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>125.1</X>
+            <Y>1</Y>
+            <Z>86.1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="57">
+        <Properties>
+          <string name="Name">Pepper Field</string>
+          <CoordinateFrame name="CFrame">
+            <X>-490.2</X>
+            <Y>4.1</Y>
+            <Z>543.3</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <token name="shape">1</token>
+          <Vector3 name="size">
+            <X>84.7</X>
+            <Y>1</Y>
+            <Z>109</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="58">
+      <Properties>
+        <string name="Name">Проба</string>
+      </Properties>
+      <Item class="MeshPart" referent="59">
+        <Properties>
+          <string name="Name">h0</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">ujH2c1I5wz2tRqgo2YdBxA==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="60">
+        <Properties>
+          <string name="Name">h1</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">z5fy5J8dE1baaiPWrLl67Q==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="61">
+        <Properties>
+          <string name="Name">h2</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">zE8Z0QmtxKR5QGfwTSMfkg==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="62">
+        <Properties>
+          <string name="Name">h3</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">uOXI/9/vyHtN5nXrmHs+VA==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="63">
+        <Properties>
+          <string name="Name">h4</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">veUkKdE42DhahR94++gYXg==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="64">
+        <Properties>
+          <string name="Name">h5</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">2RT0acDD24mKFfZcrzpdzw==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="65">
+        <Properties>
+          <string name="Name">h6</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">Ic6k6/em9yt5luNs/cKxsQ==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="66">
+        <Properties>
+          <string name="Name">h7</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">2lhhyt5/HZxSmz295i40VA==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="67">
+        <Properties>
+          <string name="Name">h8</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">nOtnUpeSa/XdgzCdALTFEw==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="68">
+        <Properties>
+          <string name="Name">h9</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">zxcD6TXhgzf3M2rmIsBkMQ==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="69">
+        <Properties>
+          <string name="Name">h10</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">dxvIpaG0XGJSuAG7LWcoaA==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="70">
+        <Properties>
+          <string name="Name">h11</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">pBZUagvxluy2gdlhdtBVtw==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="71">
+        <Properties>
+          <string name="Name">h12</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">0n+vMCfSOGH1JiptWcQ7jA==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="72">
+        <Properties>
+          <string name="Name">h13</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">zyyt5i5fphJZ13IZWpz5Ew==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="73">
+        <Properties>
+          <string name="Name">h14</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">1mWJ6zFhgr3KVrtKGblpyQ==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="74">
+        <Properties>
+          <string name="Name">h15</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">0PDNAZOE9MUtdHF9k3tfLg==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="75">
+        <Properties>
+          <string name="Name">h16</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">Sw7bgzZDyfcKpsbfmlJFxw==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="76">
+        <Properties>
+          <string name="Name">h17</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">J26o+R+elLzYHiGMW7dKvw==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="77">
+        <Properties>
+          <string name="Name">h18</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">YD9Y1RY9w8Dj2/kNcArb1Q==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="78">
+        <Properties>
+          <string name="Name">h19</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">9vsjmz5JjvXACfdfUim2dA==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="79">
+        <Properties>
+          <string name="Name">h20</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">6KVT5cP1lCaYZoAYOHUDHA==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="80">
+        <Properties>
+          <string name="Name">h21</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">lT1xJFBJAFy1Kld1/MDlPA==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="81">
+        <Properties>
+          <string name="Name">h22</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">O5pw8VAraw/k6ISUeLm07w==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="82">
+        <Properties>
+          <string name="Name">h23</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">ZlqWB+ao0HrV1cdE4GI5Zg==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="83">
+        <Properties>
+          <string name="Name">h24</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">wxfo0KYQbMsk5NdcB6scFw==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="84">
+        <Properties>
+          <string name="Name">h25</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">Jg2e6vuuUsfvuQldYxfcWg==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="85">
+        <Properties>
+          <string name="Name">h26</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">2ld8FlWqOLUsILvtlp7x5w==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="86">
+        <Properties>
+          <string name="Name">h27</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">bHy2+AnLuS5K7C9pzog8TQ==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="87">
+        <Properties>
+          <string name="Name">h28</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">S+qGXriWJmiPkP5GjPiOhw==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="88">
+        <Properties>
+          <string name="Name">h29</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">JDVHwZuCtrxPV8RZsvWCxg==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="89">
+        <Properties>
+          <string name="Name">h30</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">pngS0R6ZYvY/ljkqOgU+yw==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="90">
+        <Properties>
+          <string name="Name">h31</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">a8dvU2rrqOwdzCLdDjLh7Q==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="91">
+        <Properties>
+          <string name="Name">h32</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">FrEahXFYJbaZmKvzxUUubA==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="92">
+        <Properties>
+          <string name="Name">h33</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">P4eet+DJPcDqjhihqRFSfg==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="93">
+        <Properties>
+          <string name="Name">h34</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">SVlPzPwLoAPH5D065GtxoQ==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="94">
+        <Properties>
+          <string name="Name">h35</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">lMo1AqetZaEz3KikbSYQrQ==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="95">
+        <Properties>
+          <string name="Name">h36</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">iXVWJSIStQhN5QZpzAgN7g==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="96">
+        <Properties>
+          <string name="Name">h37</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">NNZUIiEIb1s/p5cOu+hEsA==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="97">
+        <Properties>
+          <string name="Name">h38</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">U/CBJWvunSfvr08T5ekPSg==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="98">
+        <Properties>
+          <string name="Name">h39</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">vXzBGk066tJyr5FrATe5Cw==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="99">
+        <Properties>
+          <string name="Name">h40</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">fnN31wYtdsglFGRsbNyVwg==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="100">
+        <Properties>
+          <string name="Name">h41</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">kk9wvLx3W7FUQUpqAKvfzA==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="101">
+        <Properties>
+          <string name="Name">h42</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">41TENz+2QJQGJP54x7aA5A==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="102">
+        <Properties>
+          <string name="Name">h43</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">Di56qjovDjXX/9cenNxDbg==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="103">
+        <Properties>
+          <string name="Name">h44</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">/hTNd9N8InN9IgwRs2R7EA==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="104">
+        <Properties>
+          <string name="Name">h45</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">mPo+NFL4UrOPP7NeTCAB5Q==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="105">
+        <Properties>
+          <string name="Name">h46</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">kufi/zQYZr5Y21KmWJo9kw==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="106">
+        <Properties>
+          <string name="Name">h47</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">EHDBCpXT+4mDI0jaT3QMaA==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="107">
+        <Properties>
+          <string name="Name">h48</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">6dFwdr9Fw/mbz7wsXHqp4A==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="108">
+        <Properties>
+          <string name="Name">h49</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">a0l9y64PNLjnyOKGmXY7dA==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="109">
+        <Properties>
+          <string name="Name">h50</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">Hrz59oY39hzCye8bSQ1XNg==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="110">
+        <Properties>
+          <string name="Name">h51</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">TisrkmTUegtWP3FVKHVu1w==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="111">
+        <Properties>
+          <string name="Name">h52</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">4QjUhAx2QpUv5RwVX7Y4dw==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="112">
+        <Properties>
+          <string name="Name">h53</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">TiRYmsomSV3T9MXjhajAXQ==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="113">
+        <Properties>
+          <string name="Name">h54</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">5zFNG8QrqgZOZ+ejLozTSA==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="114">
+        <Properties>
+          <string name="Name">h55</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">rzEDeLM7N3DJo0ZYOV3tJw==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="115">
+        <Properties>
+          <string name="Name">h56</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">+3tlYUoNOna53+v3WTkMcg==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="116">
+        <Properties>
+          <string name="Name">h57</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">Ab2G0WoKfC7XieIzjzjQ6Q==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="117">
+        <Properties>
+          <string name="Name">h58</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">595HOULT2fXHY0DaK7G9Yg==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="MeshPart" referent="118">
+        <Properties>
+          <string name="Name">h59</string>
+          <CoordinateFrame name="CFrame">
+            <X>-3200.25</X>
+            <Y>4.5</Y>
+            <Z>365.5</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Vector3 name="InitialSize">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <SharedString name="PhysicalConfigData">uVDup7d0GUFvdi+/THRmIQ==</SharedString>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <SharedStrings>
+    <SharedString md5="Ab2G0WoKfC7XieIzjzjQ6Q==">Q1NHUEhTCAAAAAMAKLUv/WDwAFULANQQAQAAAAgAAAAMUAEAABcAAAAEAAAAYAAAAP5J5r8f8/W/okdcv98giECmcYZAZ0ynQAIAMAAHAwAAAAUCCQMHAAAABgUBBggeAAAAnwlUQA57L0DnMFY+LIo5QIoSSUA56ZVALitten5sQFpdnD+TLEdAWVL1PyRbFkDcoVVAy1TLP6Qc9D/toJM/6Y1kQPimREAycSbuH+k/2kDQPyVW1T/gGwlAN8eXQELXJEDiL+o/B+nHvK+yCwApMrW9YV4jQKKKPL/lMcA/MKIXQMAnOz26uxY/T97SP8QMGkDdtQA9uD4Nv9snFUCsMrm9szgAv/jWyD+4MD4/KAHJP4EoLL+hEBc/kwzqP63rZD8pIEACw7CxDYcZAO0lwU5G+Ete+U8tPwgZDLuF08L1An6LjevC2QL9RjaeFmzjLo4BCyxcubFdWLowWbCN+xwrC97uBj/2wuQCvAC/b4WjThfO08sCxqJRZmA5</SharedString>
+    <SharedString md5="Di56qjovDjXX/9cenNxDbg==">Q1NHUEhTCAAAAAMAKLUv/WA8BB0fABY300AwHE8663SnMpfsFViqIFGL94lLmQeTUpC/C1f3MOsDK8YUxzWPVsN1p3uOk1Np9ld4lyeHzG7slNB4up45kLUytADBAMgAM158Dzt1In5dnGeI827YvdtlM/EUq8cLObN+S9Huit3rwaDWvAtHjFNJgMRJVFmOBfD0M8tLrHVtXkvs7NcxOO+RBuVNp9W1Sqi8bEjhn3+D71OzdDHDL4fWETqW08NThIj6TxBld+NmMxqlDgEBEf38TKdC3Q2gu6UBegR097O7fbobRjtPqfV6GDldPklZxxXKVMt05Ii4UrcI3U5qd1e7e63bCaa7g7ob2t0fulupu3sCbY97gvlHrTJ/uW+ehXL5kBDXGa0Inzj4j0iMfBomed9auzwMyul1U0sMRSxdj5LxTYfXsybs1bCSdEcFq4R/bwMv3aU3J32GQFdtyBzKGvi6O8bPXTjxaxuVx6B6/Y8vDjcmsvlLiHgxHjPuNOPwr6vsp0mO73Jj5tUkzA8ZwOLHsBwnw4O+rYaYd50pfJ2MuVNdWDigpdN3gMi6BiMZs+m1+VVf1ommbLjzcguO81TkJKSkfIX2w/OoU4egOOB0AWHPjzlKj9eo+D8sLi6kRIKv8WU/yMR0CZB718NQ40mIBDGdaPVURj0Oo4mPl5DUe5Wu63dg01yNTmY2qaL8YCwO9jPTGlqB1LKVc2PCSD7UXKRxcIsHSRCbWMyQc0Qa4cQsWJnri+8wEFAJN1ZBkJ9ojgO/1PDb6bIR3IR3TpZkbhG55vVQqAUX9TXIT80R+IcV7c6oPZygSglXTcVyAbkiPIZA9z4slLyHDp4YKhFDHIeR7KO4vB4l4vAEoiK8xZ2hp1F13QKNOMrLMJpYh3yUl4i1zHBxnVdlxoN0lNMkkeCsdS3fIT692q+h3Fh2lNV0w2A7nxtbQ6w2J+gLfcdpwFoWeJh71eK5pilsYxEFtjyQBiOQwsRAqnTgPQp3WQCFL5yR2LgUC3dIpELme+SOILZ0TLHVY9uSswq2Xj8Gi9mICV7+ciVPxgZZ5SB2/rIJOi54yU6ebEVbeykvtbaVRWdvgiPjCmWqbdOkD7AlmLYvkbPjYJNwHytgdhVvPQfM637syc2PBC04IdnW0wJiqBFvVkmhfjQGMAICnRXnEMCSrQH8PUllmiOx6qJ8oQzExj+J18uz63cVuUO7vA5yPI8twX3yXvdxeH6f3yFyPjWXOwb9RjdnH3uwIt76qE87/OJnCPmX6X1zfB1uBt6q+9jUx2GUfBq+fE0Z+I7IGLYtr3I6Ge+r9+G52Xz5GTmuuXd67vHcwNSv3Am1RRvl6P4B</SharedString>
+    <SharedString md5="EHDBCpXT+4mDI0jaT3QMaA==">Q1NHUEhTCAAAAAMAKLUv/WBAAY0KAGQOAAAEAgCWybi/gbkBvy2C7L4aPoRAkPppQPsPTUBOAAsAAAAIAAAADgAAAAoAAAAEAAAABgYDCQINAAcMAQUMLQAAAFpnLz9dMUxAWSw6QPcSH7+u6iY/4XsVQMrxlT/JbfI+q/NGQH9OpT7xdPw/4A92PX8AY0B4KYs8nCvWP1gZJEBvIx9AffxDQJkFDDtud1C9NCIVP9XYWj8pt4I/LzkkPpbJuL/9Qbs+irnEPwupFkCGHSlAYzYzP2QBH72zE1c+0nrEP2PrH0Bq4j9AObrqPyZn0j81Rwq60P4/gbkBvz5xnT9BqAHv1KdWmwFQAoHszAMQsFKtDJsB99M/norCr9MTri7veettaMPC2hGz/1ssPHwn7uHHjBjo2a/ncOwGqN+YPbkfng5DDI/ZF3s0Wy/rl5c8j3m+yP7hd+GfXfZrB0N09US5qZcpOT8=</SharedString>
+    <SharedString md5="EtJjB5Zxdo0sq6muQZb0Bw==">Q1NHUEhTCAAAAAMAKLUv/WAEANUDANQDAgAAABAAAAAYAAAACAAAAAwALsAWwgAAQMEAADDBAAAWQgAAQEEAADBBou5yUXc58EDCQcFBwcFBAAAwQRsAIJMXBF8RHBUALoAMAAeQN5WNHQI3tgMhQHYvKL7mTcEGSNiqwc4HwL2nOIAFNxMzlDloN9MxGLAD</SharedString>
+    <SharedString md5="FH4C6GPf33Uy4ag3YOqLTQ==">Q1NHUEhTCAAAAAMAKLUv/WAEANUDANQDAgAAABAAAAAYAAAACAAAAAwALsCqwwAADMMAAKDBAACqQwAADEMAAKBBou5yUXc5iELDQcFBwcFDAACgQRsAIJMXBF8RHBUALoAMAAeQN5WNHQI3tgMhQHYvKL7mTcEGSNiqwc4HwL2nOIAFNxMzlDloN9MxGLAD</SharedString>
+    <SharedString md5="FrEahXFYJbaZmKvzxUUubA==">Q1NHUEhTCAAAAAMAKLUv/WAEBdUsAOpfRBY6IFyjxgO7RqOlRGFG3MeRh/497hyuytUM5o3bPuUYSJqURh10iXVsbqD3R+TFkg8kwGKFBjnjwfAUO1YBVgFTAWs7HkJc5WERju4GtOAurDRtRjwE75Mic64mYU4VR/Yja9nLpt4vTuJdxBOOA6qg/ioK4mp4kjeQF/mxmNXzwBjYip4Z/kX0O1gSq+1lC7gl52R59MB0X46XdpQ5xQvh+W6/LNY3lfU8fAFxd67Z+xJN/pErmLMtWbIblYKOQKzlNQjH+4sK8r0eMXwHExqHUM7zKEry4bLlj0XJew63ytOBWS93h+dPUtOvdTldbwztR6Bz+5Jt8YRacgeRAsS2awN7hsXpNpJE+EqNehvTWrfJ8MB+iZrgHro+tx/AavcbwnNpmrL9pBY79gONzWaGeuyZD11k5v2qK3uXLH4LpWw+Xu6ZtYlQE0T0NUIpDpSgxxkj8KABSoiL7jAyYoqUGWPbHx+iKDjzmHQmb9ml+pnzsIY6Z2tw4mYNKXWi6aA9mqaraPpnj15A0zQSTdOSNE17aZoeCmfutJxinWfKxthMXNkLABWzPev8acdk32t1qXGh8Zid5SZl4z05ORmcqn2miMpu4zi1b9wx/qzuO82h+yqMCT/yVHM+MmAuFoJ7mY7J88kI/QE5t/NIGnsaAjAb8VPsG6ppf3NysxO/zG5Fx3kxRZd7szK6VSRL/Jxl6Ic4IHt1rek/rthc72vmTMBtG7OP/DspEbfr+/n2jeXBYgAOuGfibDrChzrDfTkTweWuilsJjMsHEbG9BDS+fbbqcbdNNpcmybtSGuw3iH8ewsfjvpwgPRV076gJh4fz3viJLcpdPtM3vGK+xRsll4uM3gM3xx7jYrztTHtxIyhCu4gaAdquChabi8SC2UfUuIY6Z/cfHAUbS07XVk8A0+ZThs6WhBNiawmtbs8jMk7FhLGLoNi2WENhD6AhuwdhWNl02KTaSM3jT8SdfWq3tf0cr79Jhd+jy9utBFiB18qs/g0u6oWZiH+R5/gm7tzNEsrnngGeAJLg6YTm7j2HX2UJei4eZ+c+Fl0aAexnYJVHIsjgWEu0k990w63meXDh+pW3BH/SrXPymn9Kib834WovWPR1J1RMJ5fFDzxTeLFd41GAI+/HpOhTAe6+BdngdmlTr4CD6wbwsi7mZuVeSHvHGl++QZuuX5N43Q7s8i2sqk+wws7BQ2sOZE7KjpxKXzk443pwabcLu3kktszxvG2OosITKouQV9ozsEr5ZoFszj3nmuka3oB2ovZa3bhWEyK4rWGaWxncK7WLOMvtlRJdVPjkKtQmxiD3E4ZuLUResAtoHthL5iAzIhLBTdYk3FZSKXf2jZtMzVqvmRne6EZoDU7crAfNWJszDo0ZC4k7H5ry21NYoeZGC5/vZtgyB1ah9hWC4p3CyNliH+Ar4HP3JDRRs+SRqyM9DdiaAa+jsGHjeCs/rUx1r84+85cQE29KELjzemTuzzE372697KsfLPaDGgCuxEm56UAPNxBh2ZOaBHiY9mqeInW9UQEdz3Jz4EmEWTYYwJvHoHbYjp3cvUYGkNdJeV6pSIiTgadsLGxSbC5AiC9SQcPeYuPzW3Pujtaotf8wP29GIfwFfuHNFWa0oWxtHkqPeX8gUbjxkITZLMSWu0+WFztMBashpU5nmiQ6dk91h80qNpG46Tvcmdx8X9NDYKP0FFG1WxjgvdkQ0Et8abhVnvV9gNSbCGJ4ad2Q7xBUu+OSCPfRWXVMOpM382XyEm0fbqh9829i0M3hrG8x8vcGoY7HQqXDgwRZuxYc5cUKBW8BiPDVKvVpPK3d74fLaUaunzkPD6gG4pZdqh9m+X2KZumFiOIPDuL4nxPj7zgQ3fELmtfYoPc9beKb3MCr2kIfWMl0HQEBAAYQBg==</SharedString>
+    <SharedString md5="Ge3ZocPlGbH8XRrBGWteOw==">Q1NHUEhTCAAAAAMAKLUv/WAEAJUDADKEDhuwNa0BDGhAlm04fRkNDfhhAkBQN0du4OzaSQG2trs7M3VJc84IYGEGAVsbWknf+tAqCY7EhxsvLgQYACCTFwRfmQMZoAXAAeRNZWOHwI0JTEUAZPfi+IKFr/IB46OC7SQBsnuqM91MAprMdBcGwg==</SharedString>
+    <SharedString md5="G/DzzudiHkMEZJz2OQ1sIQ==">Q1NHUEhTBwAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAACAPxgAAAAEAAAAAAAQwTMzM78AAMDAAAAQwTMzM78AAMBAAAAQwTMzMz8AAMDAAAAQwTMzMz8AAMBAZmbmPzMzM78AAMDAZmbmPzMzM78AAMBAZmbmPzMzMz8AAMDAZmbmPzMzMz8AAMBAJAAAAAYAAAAAAAAAAgAAAAYAAAAEAAAAAAAAAAUAAAAAAAAABAAAAAUAAAABAAAAAAAAAAUAAAAEAAAABgAAAAUAAAAGAAAABwAAAAMAAAACAAAAAAAAAAMAAAAAAAAAAQAAAAMAAAAGAAAAAgAAAAMAAAAHAAAABgAAAAMAAAABAAAABQAAAAMAAAAFAAAABwAAABAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAgD8YAAAABAAAAGZm5j8zMzO/AADAwGZm5j8zMzO/AADAQGZm5j8zMzM/AADAwGZm5j8zMzM/AADAQAAAEEEzMzO/AADAwAAAEEEzMzO/AADAQAAAEEEzMzM/AADAwAAAEEEzMzM/AADAQCQAAAAGAAAAAAAAAAIAAAAGAAAABAAAAAAAAAAFAAAAAAAAAAQAAAAFAAAAAQAAAAAAAAAFAAAABAAAAAYAAAAFAAAABgAAAAcAAAADAAAAAgAAAAAAAAADAAAAAAAAAAEAAAADAAAABgAAAAIAAAADAAAABwAAAAYAAAADAAAAAQAAAAUAAAADAAAABQAAAAcAAAA=</SharedString>
+    <SharedString md5="Hrz59oY39hzCye8bSQ1XNg==">Q1NHUEhTCAAAAAMAKLUv/SBwtQIABAQBAAAABAcwAAAA+1ysP8q5RL4d7eQ/xip+QLQOO0Cpr4JALwAAADT5N0DJqS5A1GUpO1gcQB3t5D+BhxFTmVtACABXiYMIP28sZYQ/7d/MA1a4c1o=</SharedString>
+    <SharedString md5="Ic6k6/em9yt5luNs/cKxsQ==">Q1NHUEhTCAAAAAMAKLUv/WAQAIEIAAIAAAARAAAAGgAAAAUAAAAGAAAAAAAAADIAAAAIAAAAzAAAAO8i6j7xCMS+LR6BP9x2k0B6OG5AI/5yQK2i4C6/eQIAOHUmQEV+0D8p0bA/YWqRQPEIxL5hqtk/aGzVP9tgO0Aj/nJAIex0QO4XLUA2Cvc/le0mQDr7MUBYvE9AwDeWPycjGUBz/lFA7yLqPi+kZkAh7O4/5Tv9P7UWEj99W0RAeTgoQAukrD8+6lxA+IGCQH2I1j/FNWNAIKxnQAECCkB+nuo/8SWAQB0vOEAtHoE/H0/6P8voD0CNfas/zkIeQDRfJUCf1os/ei4XQHo4bkAMr6U/4E3NP/X7TEDspEZA3HaTQNVoLEDNym5A</SharedString>
+    <SharedString md5="JDVHwZuCtrxPV8RZsvWCxg==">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</SharedString>
+    <SharedString md5="JR7w7Sa8is/FXiQp6AOhPw==">Q1NHUEhTCAAAAAMAKLUv/WAEAKUDADIEDxzAJa0B/z7Akp8CjeEHnewPGhi5RQm99uuiSUkBZT5nd1V2gAOh8DIICBKGMh/0SZ/Z0JYQyuPGkyMvAhgAIJMXBF+ZAxmgBcAB5E1lY4fAjQlMRQBk9+L4goWv8gHjo4LtJAGye6oz3UwCmsx0FwbC</SharedString>
+    <SharedString md5="Jg2e6vuuUsfvuQldYxfcWg==">Q1NHUEhTCAAAAAMAKLUv/WB4A9UaALautUZQGpp0yEFGTK8WyKdui9d1O92yJ2zfwViC2kp6dM1fxN1+VwWYvaAEo0fZWM0bA55P+tIknmzQqQa+OI0mvYIxjBCEUdsBngCmAKQATw1OIyp6ntrXp2ZZmu5JrdFcaTXFkGseQer54/fEpUiicZokCV09YjtNKfcgGegeYCvOmU7bL6mWfY1706XNW59eI4q5VVyxpyQQi0EwiTlnDDygHoCdEJEY9P18vWEx5yzMOQNzzkE55xaZd7EvQT+DKh58IAz2KuAGBiLhB/gJDhM577jknI05Z6yceTZyzkc556Gcc5xzZpBz7gUeGsoA8dI2uFfxJcVjWJIdpgPkW0wPLoPM2o3AvDq71XCvsDzvQoPeq4Hae+Ce7KLaXLlR4nKEYrPejkllSAcys+BjNajpstmpVlB8QBStzTRDfIEd4SfUmfO1lnG7gg/rxCMzpp8jqO8cGYnu6v5pKEmuLkpz02ULWrjrilP3IVTwYZMN33WF+ASkqsdkPS40pEC8FUanhb5wd4xtA2wOWosVnw8FQhSXgq513fL5D2fC/JpU8ikRrRuXul/SAkKR5JW2wQ6toeJWBkA9hhrjPBzeN8hwpJNsct0Dqe20KHHM5gGPR9mMLWeq7LfhgGYeJimfcho51wJRM1um7VsnoPuYoF0Jrbp2jMCdfoT9AA0It16lWs2NJDcR9XzTHR03qiL7zImTLsoS8yqrMnHstqShFAX4iTmieAYWsP9+d/4UwBRnwSB7EBt/ChHyBEReHAj29SuStsOIsEegp9tucPF3gRftm6SYaSMr5nqLYEMPU+D50hOcHvFnGqf91E7hDPjdkprmEdVxpeXQLwgp6LoSZTdqud50pcONsJR08YPWkSLavtI4Nu0VIdceZFDdOqLbYKQOrhR0voaLMSfRB8Q7XKheTNm908jhTiHVuahXTiVH8GPh3meEWdw7tuJT7vMAhF/n7sh+KlSoAW9QfpVRaQMwAmTZkGMQwJKtAcDrBOrZjHPdmlXkvqxYkRI5ISHz0+vzyX0zhs+I0Pnk1bnFX/HxL83n4O3bPHMPwMOFDzf8R5k63LBf3z78hvGB67FevHH45lxY30eDMWhuuuBq7zlb3J9HoPsx40kHrgjkNzedTJxa3xGgAg==</SharedString>
+    <SharedString md5="J26o+R+elLzYHiGMW7dKvw==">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</SharedString>
+    <SharedString md5="NNZUIiEIb1s/p5cOu+hEsA==">Q1NHUEhTCAAAAAMAKLUv/WDUADUJAGQLAACYAQAMeHA/adSNPvHejD4F8UhAeUtFQEDph0ACADwACgAAAAUAAAADAAAACwgGAAAACQAEAgcHJAAAAIN5QUBxja0/BxadPx0SgXvHfUDuBr4/YRchQPHejD7OVD5A5dZrQBv/K8NCyT99icA/rKwBadaoPyBv5z/ra1w//RADQI+UHEBxgk1Au6FEQDiNoT8mGvo/JC6jPygSM0ABXqM/6tkyQIUNhj/a5ShADa5AQNvtAUA0IFAiRFod8JgBp3K+2jvKtb5ExGCyUxEjAq4Av7VbEOLLu7ZYDBaDi8HDwtnuRtwDZsAVcCbAZ97FYjB4DGYM3gxg4QeBrd0TwobUyeLF4BZsCU7ASMAKuAGOgeR3t40/rxKWMws6sBgGDueBNg==</SharedString>
+    <SharedString md5="NVLnDWoCDoIcuhOJLy71SA==">Q1NHUEhTCAAAAAMAKLUv/WAEAKUDAHIEDxrAF1oD/73PQVoBtTiLzF+gj5FA79Vys4C4FFaTOzs7d0gUY8MCoXg0rCZlYlC6+pSPQemOQsEDJ3xwQBgAIJMXBF8RHBUAJIAWAAeQN5WNHQI3tgMhQHYvKL7mTcEGSNiqwc4HwL2nOsPNrGdmYQBh</SharedString>
+    <SharedString md5="O5pw8VAraw/k6ISUeLm07w==">Q1NHUEhTCAAAAAMAKLUv/SCIjQMA9AUBAAAABgAAAAgPAAAABAAAAEgAAAAzj5O/OaDOv8RhF78CArY/I9y/Pwal5D93CwAAYC2svlx08776j4S/iCbWPjbYjsmJ5j55X0S/BkvuPXI88j3K1oU/OtVZP4XplAYAUN4TYl11PfwkACHMKEc=</SharedString>
+    <SharedString md5="PiiB8OoBU8Z5qdJTgyHvag==">Q1NHUEhTBwAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAACAPxgAAAAEAAAAAACwwgAAIMIAAKvCAACwwgAAIMIAAKtCAACwwgAAIEIAAKvCAACwwgAAIEIAAKtCzcyMQQAAIMIAAKvCzcyMQQAAIMIAAKtCzcyMQQAAIEIAAKvCzcyMQQAAIEIAAKtCJAAAAAYAAAAAAAAAAgAAAAYAAAAEAAAAAAAAAAUAAAAAAAAABAAAAAUAAAABAAAAAAAAAAUAAAAEAAAABgAAAAUAAAAGAAAABwAAAAMAAAACAAAAAAAAAAMAAAAAAAAAAQAAAAMAAAAGAAAAAgAAAAMAAAAHAAAABgAAAAMAAAABAAAABQAAAAMAAAAFAAAABwAAABAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAgD8YAAAABAAAAM3MjEEAACDCAACrws3MjEEAACDCAACrQs3MjEEAACBCAACrws3MjEEAACBCAACrQgAAsEIAACDCAACrwgAAsEIAACDCAACrQgAAsEIAACBCAACrwgAAsEIAACBCAACrQiQAAAAGAAAAAAAAAAIAAAAGAAAABAAAAAAAAAAFAAAAAAAAAAQAAAAFAAAAAQAAAAAAAAAFAAAABAAAAAYAAAAFAAAABgAAAAcAAAADAAAAAgAAAAAAAAADAAAAAAAAAAEAAAADAAAABgAAAAIAAAADAAAABwAAAAYAAAADAAAAAQAAAAUAAAADAAAABQAAAAcAAAA=</SharedString>
+    <SharedString md5="P4eet+DJPcDqjhihqRFSfg==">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</SharedString>
+    <SharedString md5="SGtih9j7Ij8ibcydKS/lIg==">Q1NHUEhTCAAAAAMAKLUv/WAEAJ0DADLEDhqwJx0Mzh2BxbmQlEQAV1LwqG3QBU/hg2wiBVdvxfYOayiZvkgOpFmu3k4mQ996PJkQMcT1B//wCz8QGAAgkxcEX5kDGaAFwAHkTWVjh8CNCUxFAGT34viCha/yAeOjgu0kAbJ7qjPdTAKazHQXBsI=</SharedString>
+    <SharedString md5="SVlPzPwLoAPH5D065GtxoQ==">Q1NHUEhTCAAAAAMAKLUv/WBUAaESAAMAAAArAAAASgAAABIAAAAgAAAAAAAAAJEAAAAUAAAABAIAANnjMb9nmUO+ivUHvnEGtUBl9pxAR9CZQHIVVQr+2i14WnBbFOXCb7Z3nQAAW/oRv++wI0AGlvk/2eMxv1EPpj8uqTs/OglJP2eZQ76asVJA6ecvQPdgSkBH0JlAoZY8QEUTzT826odAdmFvQOyxkz9/fgJAgbI6QG5fUD+ibdQ/dMk+QNpQMkDg+Ag/mljLPizqWkDMrW0/j52uP4VbeUDLfRBAFyU2QAczXEBIdlVAgbdPQFsPUUCNcWpAGnpaQBHfNEDsQItAKwhjQM1mqD+Q5CpAq6poQPi6BkDugSZAZpozQF4sW0AJzS1AdREcQGFAWkCrtMk/uM+mP+8IV0CwPFM/tvRWQBsNT0AbKV0/TYo3QGX2nECYcwRAcQa1QIusFEBeLgxAQ7CFQI+94D+BJs0/wlOQQMYOSz8sQmRAMhKjQAxOSUCNnVpACh6IQCf9mEDKOIFADWVEQL5Gi0DvAV1AiwEWP05e/z8/QTBABY53P8kjAUCBlxNALLYrQHdXwT+rAFlA6BE9QEQRCEDHsnxAwpY+QLGdQECPoYhAgAaFQBBwSkAVH4ZAS3RIQK8PVED5EIhAHoW4PpwbUEDS/xM+fW3YP1Aakz5R9sM/CJxGvdT7DUCEHDBA+AK+P3AwUkA1MTJAIP4BQCEQXEAYLWVA0IQyQEE5VD/+s2VAl8vAP1ApTz8XBjZAw0c7QLblJT8LSbI8w4mEQGJQgUCK9Qe+gjglQGTANkCDHWdA</SharedString>
+    <SharedString md5="Sw7bgzZDyfcKpsbfmlJFxw==">Q1NHUEhTCAAAAAMAKLUv/WBsAWETAAMAAAAtAAAATgAAAA0AAAAWAAAAAAAAAJkAAAAUAAAAHAIAAJhevL+MWiPAQq4jwO05lUDKZrFAyBOJQFvVKigtuOA9xX26LULLRcE/z9YBpS2hP+pNLz9CriPA/nWXPyjNIkCnHuo/p2LDPw/J5r4tAJs+0ck1P4xaI8Cwpwo/HEf4PbRLCr/VNwNA+feKv064ej+JeAU//X1dv6Af5D/dBxO9hknYvvyX9D+ojFy/TcqQvR+p8T+49Ya/BkiEPuWjuz9hrwzAehliv47277/SJzO+JNOkv5nfmL6aGpA9mF68v2T4nz5CzfW+ol6FQCNOc0CFSsU/XyrRPw0VS0CHboE/JQ9IQMpmsUBBMEhA7TmVQOT1fED5kElA/z+CQKW+gkDlFmBAqHlQQCT8bECiF35AGu4RQLtMuj/IE4lArqr7Px0LgEC2hCRA9AwPQOcM+T9QJS5A9rlmQAkBxT8HASZAcKFWQPsXGUBXzqw/Is6QQLMGHkC3qLA/2dCFQH1n7z+xkD9ABJFYQMkcE0Ct6nlAbmwCP8klAkCN229AyzZAPyG6hUADwDJAzMbXPilIvT9DTRpAEGtIP6Qss77zjBNA2SGVP1d1tD/fuww/MWEMP9OFB0BmRwFAdwE5QEqyBkB6+HW+c0wjQK0uWUBMTIY/3eQgQAhqaED2SLE/n/bUP3m9cUDiXE5AvWE+QFN0JkCPZlRAjoaGQHGUA0BpOkZAQx2+P/htPT9g5kVAyg0wQMiV4T5HOAM/8pJxQJdgxD/RGLk/1N5vQCoKD0BnW5Y/GMiGQHpUMkBQhQBAWEBXQMZlJ0AHBmA/</SharedString>
+    <SharedString md5="S+qGXriWJmiPkP5GjPiOhw==">Q1NHUEhTCAAAAAMAKLUv/WDcBPUrAPpbkBU4IJybxgbjwQh4xtpliA6W6b0jExsbHJzkDdpBYB0YWTClm5kr4yw3W4iZ5HfMJX29h6+WpLbK4g5HAVIBSAGnHizFqnjcqU/SHhRs8UexsEOOobxg4Y0ftqj7kjUtZ4yic8xByvcQUnrGUtGDtxHeCJTkXjuo86nFXQsV6ml8wDyE0DafUiXubF7vt/66/Mgj1F9kUb7typNTACrwbhXRPQm5+CidLi54Z/srV3wobYYPkw4+cQjsHTrrh/f8PqnB6WVbcm74pMD7roTbSSjRvXItLrhkxoGEWVxrCz2z8/A5KNgdUBLN27ronITohAcadfidI9klvHBxrcmthw2dvowP6LdWYH1NxNLuoghzWTviSnpljuSm5ITfxJ0p52vndXndxNS3GuIuUvTOwAEcVbQ6MF+wXyV7jLTcR64ZRcYGZZrAAVJMBHfRNLHOdmytREeZaBhVD4ZS/HG2+88yV5ZiVTzqsZ5hjVlpKstDeLIsc8nyz54MQJZlIlmWM2VZzpNlOUC79FFrznN6tYNIObEtEG73Bm2bvSZGdU4Dg8hOpSSb39ipqCOhiHcQJKGVUkQka8kCVDOoVUo9JEgctrpZ99VQth6CAW7rmJLnUWNv4VMl4hvYeHbe+C4cpULGzpIXt7s4mKn1UKi9L+3AdRhxXsz05Y1Yq3tJhM+Fw5YDVpkeM1PuiVVCTjYAxBk7CbxwTvZtSAgeZQ3fVyAJvXAA6seQADgYUHs1LTG3NHHn30rBM9aX14br/M2KDe4jBBwLuhxJ0/gTquSZ3Q7NzFdsOPg8g23MtiPzjyN8G8jywf4BtQcrR0vTlpwa2j6MNtB7XLSby65vU4LNqAxSlranTOVtPoYWsEJXSVsKjSRXYCfGJvMGuom2XjvxgvgjUsvuoCvDvvIwPBa16j9YU+qqFydW82nTl5Vw81cLbB9ardh916BajYy7x5gWoem8wW1H75dvA1LuVQq6gDwrzmLvbqeqWdxNVtm/yexOpmkbHNZuEzAI954x1Ne6n9s76XShNygf27tuHJ98jpblegakp8+m4PuJmV1Pz/EhtIScbgnrcGFebocGdrw1Eb7mueF8mkvuJfp3I2BGPjUuu5VBnK1IZXFjDjFtwiVrX2A9PTcLcotB2/xsVnoXV/lJRLif4ITMGZA2HgXT3EHAiXCpb9EHJGDzpbrwNpPa5l9j2h2H8buuAPkZdX8fYgR83ijcRv2Auikz5R4Up/BHd7jz1I2iOkzRKR15ekUPejap6WjO+pK+q9kCUdSknqY1HWpi9ku8cXbmZIuheesbhVZbTbF0rr3gqSO/rlvuwZw6nABNWLLCzw7cetW1CiczfUdvum6aZdG4jU5087Gl8KJqxziL9FMWcA0JBIvuw3rWWVtbW5MpXIcApFDb0eLPwuizxYwi3RrlOz9IAp/KAd2zQQTQoSC49tJn5aukeLvqd0YvhunZPo6+ZjcwoPRhmDfbFFF8Ap1cmvOv7bOLOl/SYIfugYd0rBxwXn2ksYHmNJifxOW4WwWzjSYbNg+5Jv0BGjef89vco3slajdu5g38DO5OogSPgAi+kbVPvW0z3pFyVdoTCOfcpPs0kwpRbSUcTOiy0MN7ieoHELx6CgJ3fgj++pweljtuPxzvMsTpRum8EfTnUyA6vHut7w2r8SOpzeN5mR0ptXs2bdfZ1DxewF7cmfypfU7p7NbL0Gvm4PuioZ3rwPId8kODN/HsHkla34tgFjmhlzJ3HJM7GYbU04yKR8yUe+Am4sdgM97nx+VlQk1HPCO4v3WBl7mB/04e/elL1oZDybY3uQ5crkLjoTqkHYrN3Hs0ztmfRbicSJ8GANNMIZH3TYRkgoR73xv+x1ebMBAG</SharedString>
+    <SharedString md5="TiRYmsomSV3T9MXjhajAXQ==">Q1NHUEhTCAAAAAMAKLUv/WCIAY0LAPQOAABMAgCiSDY+STwuQKH6AkATqMNADKHeQB4Jx0BaAAAABQAAAAQJAAAAEAMHAA4AAAANBgsKDwwBCAwzAAAANwiZQJBugkC1yDhAi1+IQFK0MUBgHbpA1icZQHFmXEDeAUtA4asXQFIMsEAjFLdAOj1yQPLtWF5rnkAHa2pAbSKFidyEQGVQfUBuWMlA/h/GQDD4bEA7vFpAos6+QIiQjkAgR4dAozKoQMuUTkCuPrhAge+lQK/RTECQ6ZZAvNBWQHvIcEDeV8G735lABZWLQEGEmEBip7ZAovFvQE02n0Av8Z1XtRpAswjaQCB+hEBTqOGmpCmjPsViQAJiYVUHELCjqgybAQ9JQ78iKRxI/ddryccuS1p7+DT+3xAtHDZ0HR5xDXOia2DU79TMieVvauTq4wZ+m/rrN5b9CB0ft8v/09D5yfZ0txM903v1ef/0VGy7Zw+Nz/shvlLb+Cj29fuROMNO0fP1qCAUpJTcGQ==</SharedString>
+    <SharedString md5="TisrkmTUegtWP3FVKHVu1w==">Q1NHUEhTCAAAAAMAKLUv/WD0ByUmAPZ30kNAGGvofnuiz1udo0oXGBdIXOdHhKj1FtJrY7YUXwZsZN5oB38B2W9at+c17ZxFQLGf9Yf9Wcke3BLwL5XT1k5tj5UBuwDBAMAAgHtkly5tX2WGrzPtspoJWPFoE6hxA8GkX6dbVutWRmai4XglFmryE6+zzDiFOw5idLrPId4vdPm4U9OGcdFbVb5y84GQtn9QhkOum2B1CRUWZK+gtLuhdLeO7tbqbgY8yqTyyWzqOJXNnmVOEwfJZDI72Y10JpNPnJybHeczwHO5s4PTOjk8PTc53d3s7ptOdjezu5HdyKzuXtPddN2doQHciqHiAZfaLjio1YuANx1/wTgy/oYx0sq77jPWRD0NjsbzOsh4GVDhKRDquFfww8U4HI/NO/sPGIKfWFM7HWLZc2DRLgHK+bcpM4+mUc8kIPtviSdnI5ReBJvPxX6GHyGkH/T4dLQr8J/AVp53RO1nSOMneAIfisRzGFmuiwXJ/lvFuxhJ6w+Was6EyvQ2tn7vClxfItd3MBBNGZHN2q9ZilnIbkhOUxTNSdqkZB5tsKxZP0o/tedGYUXGVM1sPkoaqw6GUeUfoB56QahoJyJLvolT+Kf3+qFAPGuOJ7uqPpvYdjKokpNwTLpYW/0dFxfnG8L1PRxRT6ti4n2Ejw8TYTkcmOmlYooOAUjjkdRQciJvYjel37kR0nxGd/taePmBQ8Q7CcsfIB07kgtXB18B/N4Z8LVYUp8z9LkD6JZPuONxOyvno87MHSumH7eW4nWNaL419ofl/k4X5v3Vht21xEenaizzH2Ej2a9OLft4PPAdAODOJfV4pS+K592A/oXY30ksHuYxX67kLkVafMeO1eewQt/KFj4O6nrPbZbztl45AaKJbABDjFwFFb3SIuCNoH6OnTLKQWlVWVrIvI8CxRM4NSNYa75rhkrm+ZpduwEre52azkVq8yIXsYtI1PCy913Kke9CWbr5i8MylzEhZrMQc3nB2dWn/hJ/5bL96SHHoXEFfh3bWbuUGfyXmwYrFt/1Q1/qwahQZKsKtEdBxF1F3FgGR3GRtWwx5iwZMB9advWQbd17cDuRAyibWS5q6Rj+GJxI7igzEYex1jgkYw30Csx1TNGHR2D5FLqA6aihOimjpDxSKDQGUAJhqIjKAxBwInSpsowBm6c1fTz1Ue5OVHBl8nPDhILuS1ssTgc/FEe/Ri1txXvitox8xkq6dDbZUjynP3sQ1SvZqvuWGTP3v90bsh+NzXxNP+C5nGN9hB84jTytGbXmMZbh89ZnFeVZOZTyzVEGHpVpVfcxrIHcW+ZoW0D8WXjnKXj/ID950e7bf2OmH7Ycu9gMMwjwuzmWPjyEfZTjB+pT9AkAbrBvhP9d1ZbMqN8oad6p94n7DDHCLTw3uBfc9s03+9B8y0PuyfDaD33wIf6NfqMMWSc+Dt3/WpdLFsCMb8Ks2zj4aiF2PuP9jr5t9KebcPVxPGe/MW/DgG/32OjDGH6S/0MbFuyYo9c9LTn2xOeOLmcps9qhTxxPnPnzpGE/5KgfPOuopZ+HJzyv7JbuZq7tPfkM2tty5c/s0qvT3f7jPxPuNXzNVk23S6+bd6b/tuG6Z+fongKO/E4/XqZJKFepECl2n4AU</SharedString>
+    <SharedString md5="U/CBJWvunSfvr08T5ekPSg==">Q1NHUEhTCAAAAAMAKLUv/WAEAM0HAFQOAQAAABAAAAAcNwAAAAgAAADAAAAAFxpmv0CrzL2V/Ym/QJxiQFkxTEBt0FVAs7RQBW/rPAC5Ul9AIbX4P1UweT3ym3w/DmgiP8/RA0Bkx888Y8y4vcP35z/9e+0/lf2Jv5yrSD/VBmo+8qu9PpneyD+u8r4/xtfzP3hzg70IQFU/Nr4uQJg2uD4Z07w/I1JJQIba2z8q6FFAg2VIQNRCDECwmx5AHw0FQMgsO0Bt0FVAD7MmP8GTJUBDwztA3ZS6vroCBr4CgjM/YDL2P53SFz9IGlo+c6cRQCy2EL8x2kFA9wr6PwYAMwsiNhYGvhAbh4oFYc0ocg==</SharedString>
+    <SharedString md5="VpL5a1z/YXKNA+jFpmK4jQ==">Q1NHUEhTCAAAAAMAKLUv/WAEAJUDACIEDhuwJWkMDAMkS05zWim86Cy85JZKR1xDxBjReAp1rq1W23IgtCIABAqDOle6zDsvPUNIFieO3PgQGQAgkxcEXxEcFQAkgBYAB5A3lY0dAje2AyFAdi8ovuZNwQZI2KrBzgfAvac6080koMlMd2EgDA==</SharedString>
+    <SharedString md5="YD9Y1RY9w8Dj2/kNcArb1Q==">Q1NHUEhTCAAAAAMAKLUv/WDsAnUdAAa95T4wHFNjE1spuT5GAPXw+oYib6NBYjxoMp6OFg2q3V7sABkJd3E/IJQ4WGuDEdUt0jBm/0ENHzrgPrdwt3W/A9YA0ADbANxR7eXqFI/4ZfYmMTjnBk7d7arHocicbvhV8ylujGMrq64NLx6xxt7/lHZOZVblYCNBXoZVfRL48FAqva6DBvwajY9/SSM/QmjMzdzAy00ueXfHhkNugv7EFxOf1AG6WBXWzTV/LyQqu7Z6+SE/S6e0yT7JeOyJmktv06TyM1XCkC3qBy1U2XCfnFkH9Y6MCPfOlFExzAzXRJa1wKB4cwsYx53EIlr/QsDzU0Atb2VIr8ykQ1G5q+VCFjeApGmbHzRNR6Bp+gzNQ9M0Dk3TbDRNV9E0LSCfynC65ogL9/bm5SAmMK6TPGmPxKz+y2t4JU9jpyOT3TvA62hSQvdawccbE70c59RL3O3cLwTfKZMW3Opr8mBD7Rcfx8+hYfBrSBhcSB3lyzZpD8OQ+TNohtdtcC9BmnRIMl6e1zU+JTjobZ2S/4rIfoql4reAbm9jtevQWvB60XyhzjKnEdb0OShiDw+VXYhn4r1RfVcBAPvvhL7XVjy/S1P3wm397wO1AxGbcUYeUe4iSMELJ1zdDmf0b0JnZwQ78zkDTy+iJboQJIrTVZIfZ6GF/C2S54k+z7YTvJtdK3l9ukV4B3WZrdVHPYFRzt33yHmjBuYH2OZsKyDJW11WOIUwn/spavNAUWlHIjvadqQ3+wcxdENNqX3qx0TO8XPckAiy//keXc1mVNtJ4+CtY8a9FqhhGynCcaAbBnaXT8GtdPkf6KP3GHOUTcUiZgNOd76x1S1hFAf5sIfElzKpW9DzqnyhJm+8Tqb7PCpdf3p8IHuzZPsF1tR+kxIlh0ODbqSVu16e8cpEcBDKMTSPvKfr8Uqa1FTuarlsuCzC8taHa2fjeK6SAMIBnzMDczcXZwcBtn1RJtd35vXWreiWcoTIv3x8B9JFdiOmBN9g13TxUNbt0IwdG+484CeFX2h8sc3U9T+A7Tgbhq13KQWvowTC9apSrzq2HWqTw53Ofl87U51EYuihtgAfmEX3bGX3cXtbLm4cH+vN+98b2qVqVtzG5efDaojvbfPZpZhXjuRT+haCNWfDmdydMHIumKb0de1zPzNYfhcZ9/K58ntVpV+SovtGTbTXZWE+r8fwHhQLb4VBlgNqD48kyvJYa4Iv3dl4OATXm/wFBQYANEACYnrjydEN879Zh5anWoSBMA==</SharedString>
+    <SharedString md5="ZlqWB+ao0HrV1cdE4GI5Zg==">Q1NHUEhTCAAAAAMAKLUv/WDsB40sAKpN0BE7IF5rGAPPjzQBebzKF1VESZPZWjCrVZ9NH9tlmkr7sl2fMfZv9DEdO4uvooqsZnFkITOR8wsZjz27JzIIAQ8BDAFgjq2+eYyzsHvXsBcAo8DHC6aeZ4PvQBit7nW7+9UZ33GIyydXcjm5ytYNL83PVlq9ENPwjheSrgSG0QPBmB5Oy/M8HwseOUHsfVyoUCXK81n3XC774EugOq9k9nQiZob3ehjxIAo9Npi5My8BuH2PFVSe4jLzNyhHvElWzum41Wu50F7GxO2D48R/nantOXp6ztdXdS0Sk1rrsNbahdaaS2u9ZEQ0nUqnRkZSHwFHR0UCnlEfISGiH6j0SfR8RqHSp9AQgB+tdQCtNZDW2kfrZ5DWOk9rDae1rtLROyJS3cxWAgfdWZe4iN1M3BrDtJ7Hilo/xWitj7TWaFoDiALVWl9rLUFrDQ03c+49C5DGjyexXggG2mvCLpyvhpdteejgYk6qi7U+zvb35ZQEDPzsqHYZ4bevPcF4G9OKPxVonW3O0bPkLF/i5HM2AhtexlaP2EHwJ5zSToPM0sGm10ufRt50YOlRY5AH8kq7l5RvP6ntbkJCZpup5A3Z+GS7+SG4VVrgVd/NqxodjVcntT17Ro05e5HA454MIz2qsMXpuuB87GbAk7B1vstj82OIOJxOi3m4wwrHgMZqvzmp3HqwdL1BntO1CoNejhH+kUevj+DhfZ8k5aFMEQ4izvhzdXM3s5XwF0/wHE8E48V6RD2uLOLaPzO7D0r3h3F0/5E1P48aYddxu7vhkeSbwMTcCpp1EEU7/tUGQVbNm3+efA6L8GBtkS9zze9OJjgho9aDcOr9gQzN/xU9D2QvwqnU/e8d7vEeqX4gCPeb2ne1B1Vv08TckJlTV+LScS8R9mh52uw31Sq3UjP8jm57cFHWwU78fhaXfc3880Dx1u3mrrZUW+LWU8Hhamagy7e0SPuC4te1rG+Xcr/b6lxmPY8VnwDxb1Mhh9k0otSoHUtCQrihLnEYKWUVQ3xNTugAy71V0z/pmR8F4sM3aCk6YCWdN+qRf2dEdjwpe+cOPv3sA3Q9uvOZriSdO+XyOc4orngWeT1BBO8CQR4bhXolDWKXKnvew3bIh3jHB9QMPNwPNXcUYw+GAP5WcMyN1CG9geT3RTCABYcya/uQG7IdJ5d2Cph028ISqeuOQaSNpYzWWqZLtiOxzuwDdmP7xQw7T8LzTGwKJ3mAQD07c2lqQ10D8+Z0zNyIckOsafRoPgvy+8jW3sZzWOdWJ7htgELQK7A48eo5yQ6RILqnLCjwLCOb7xvnX8UgfcB58UgMtrxr67etaMWeNOC7LYXitmSm2newoSUuYjfvZie72VSpe5sFdeUiyH1VFOtlprGTLcsczwz9V7fx4TDdn2FA8a+9p4u7gwezWTjZ9Hxxl9ntLq1OFvJ48FWW+yHo8q946lTlGH+LQvG2ID4e54V7V5MJB+zkehg2fBNdjvxwbvoWaMKOpMr0wSu5f0Hl3UR4ezsv8fvWpB6AtqjxtjyKatRoDDACw1RVdQMRkIoYJrbMAejXElDNLIlKgyQUf5DfHrgqX4/ur979ysqvdU+2e9cPJ17NN/pY7/SX1AQBxEHqTwI4u3PsNZG3s/FdEydnFg7IAJk/3Ai3P91s2c/jy7aMayb+y2hu4MBdLR7f+a9p7c/lO3+xKcuwLTN/a7l94054tW44CzCfusIfs07xGH7A+7GPGo3F/wsDnE/Jfb2iKp5GyPqx6nu+jxNdcRU26puXEF8d3HApFw/hTh9FxjBGV3Ru81Bv2J95oeWw2sb1c7FwPnpeuZAPvL70vzpO37z+dmPz0/P0is/VA65agBv2kdMP8vCK2+vBf565KnLGZ9bH5z6bbd/3Rgmf/6ekAQ==</SharedString>
+    <SharedString md5="a0l9y64PNLjnyOKGmXY7dA==">Q1NHUEhTCAAAAAMAKLUv/WBYAgUZAEYzwT1A4s4cAYTsxphYwQhQRMGNg+jOB8utb0kTHjNrLt85GPQ+4xLt6ZNj1ba+TsRceZkVhbzdeQ2sn6FeKoYMtgCqAK0A01GHZtalmHpkQGqPhqcMWmzo2Hz6DDyQa/EVW4DjHZMQdrE/cxgS8RiQvXeMBS8/6ZC8rQriRZQq8jr1WIcLwnu3KOTevKrsRVYWFzkG+AxQu9XiYcAmuqKX1Wh7q1D9Xu2X20wb5IZzOi3lnOMCUCOzk5RmzRmEImekJMaMFMgxKgnAnoyIqJ5AGs1k3W+yQbMxe27DRKEeLl0rD4P8FLhugKbruowuAdd1l67rirmuu+u6QAFZx1ACMI80z0eE4Qpd2rFWOf5bkjZZGZHnvkRtuGT13l+b2bzUVmQq7hThaieVSGaDtHvh8pAt2OfB1OXVP0zrOtCQmAmdtK2M07OssJ3IV2ctY9RC7ChPhGwOeIDHSh77JsTTHNEK7rUSapaavU+96bBgJXahJQJrOTr4qgJrICuGmxByZbTFrhlQzwaLtBopSfatEZU3haIzsdl6DEGO3aiWU9ji8t3cM9azh6zdDUVlxX9wkMZG5u2kQsZ2Lp85YLu8kXr4zgIBvS1DdbErFwaS9XEhoICDuGHf+5JehY/QZWQiTAgmzmoOGqx1I3BtlNJHcX1LvW4cJE+Lt/IDltuKHkfjMnoouudBKL2pISiXUOdxD2AmzPUkfKqYthdY0tMCTaZx4ukUCRa3epG9MInyJ2sCH3ub20if6olLKUevWJtVQX3Xx3mRKcAXzEneT84wV4IX0DimKCihtGsYhoMbiNo5bGrVfTQEdYYqom2PM2EzXf1exTCqtyp2ONVrBM1K3fwEajLUlXb7pmfmB3h/r2HjFNpEN+NNYufdIlhCvnQ1qsNAZNySkcN8S6BdT5qEe7VYOryUYnxHGT1QagGibRQO3vQD+H65MOO7L8KZ9HD+oyntNQtZttYRuUxpy1c+Fjd7r+M4w/qtsXkYUtxHDiXHc/H3piHRtx2zcb2polNAT7lTt2AHAFwTNLBfIqKDKXITtbQmVRfTsmVpGAgD</SharedString>
+    <SharedString md5="a8dvU2rrqOwdzCLdDjLh7Q==">Q1NHUEhTCAAAAAMAKLUv/WBoBfUfAEa1yUZQmlI6U5W4fFmA0qq0Ieol2NszIhUUvT9VLxQaOeGGAgOaJLgZIOT5TpPKdGqLvq1Q9TCt0Q5Yelk/vm2AZtwSCk+ANSIDqgC3AL4AeQxC14Xg4rxprEB+lWg/oDqN2ZrWd0nGL5PJgteK1nmGJlNZjKcu65XRyIFIXHEWozlXUGfpzLu2C/nF5QpbCLMYVu1q9WrS3Tm6m0R3L7tbgc9wOOwuEneIbWyjEcgldlBQdxddHtcF4LrEne726e5hd/N0N7a7zbpbqrsldM+x9FV5nxa9KFfLGWf5qcsjWkKJ/4ACdHdgd/9099vdM8HY3Qy6e6i7hwFUfK8D4zsXPzE/osLoaGgAz/T09jIUzWPBFL46Zsi/nJTcKW/Bz4jLa5NWl5Ijuh3T1qFop7+TOh912nqWjvNUnFy4ECXe2fSarcnKqVfscwwijwRB/lsEIHdA3R6GI3UOPn1/egV+acOUpxkBXerk+bi0sHMtFTmTgFsGg4Xutt0eyrR91zLozSn2X38MfnUsyu4U0gu3ByK7KTLyDXvWfOWyke/aXOUrgCq+Zvcm1zgR4aVqswFKUX68Clz3tRZvbyThiUSfJzpacTsfeBSg0Vw8G7EFB8nbyYNke7kNjp8sJaC8PknbcqGBZHwtamLnGw+vtMJcrKQy8SNmhwyDcHt3+5fZGMmK5dbQ5cAwV8dgJeRJBqZwNQQ0/qHsEt9V7cgfsETFdFXJ/B7w8CIlsrgK9ZIzTAlds8kkfFzKZcIkGXmrtpYHpSTARWFMvoPqfFkV2AUc4fA4Ksw/wfJHCEL9FpB3y0rxrjjGv+lQOtoMrDMDUFV+STCelmA2A+Dr1cs+XzS+q9zulxfw2sZPR2I5xl+LbAZC+Rb6ULOYKlxWyiKIh3x4T+XDCE+QAiZr3bDIURSIuSfwTF6inYNhEshYbYoun3mh9iIBm35mHf6JHKynNWM8eSEfWqLH5bbKvAGZ1dt45ChXy3kmaY6fwxq7lW56tiTOP4mhzhxg9aaZi7OQo33ROPSk4tjxyrLPSiC9EunGH4SJeJQZ5c0hwh8tKB/mqOElDuC4eyzzf6jRvqicQj2GNVCCYWqobAMQeCJkySwHhKHSivBLMtUISUq9ILF9yHWQvoAZf/gjnDD2v0F3wpf9gi/bRPMfdnB2tADsC1j8r/pSB1os0UfMi9GVMFA55TZBoXvw8i2Af7TedPZG7DxOJYbRzesHxD0/no8F8Amf5+jdZ+9+ZJ7zAvxY/z/rVR/VA+UB/3jdyzW7Mwc2jA3llmcPAS+xm8TfMf5f8XrMG8zRvPp89PvTn95+0/NHn39mPP76y8FB8MOUp1z58Pyxm2DTL039L5bqj6EC</SharedString>
+    <SharedString md5="bHy2+AnLuS5K7C9pzog8TQ==">Q1NHUEhTCAAAAAMAKLUv/WDEAoURAGQYAACIAwCXzPQ+SD6RPqJj4b6l5c5AMdu6QKV17kAEAAwAAAA2AAAAhAABAAAAAgAHAAgIBQUEBgwMDAkKCg4AAAANCwUJDg4EJwAAAFQAAACnJFVAbAFlQDkHNEDRfaJAhnKtP82Ag0ASXzlAInc7QEelVUByVgRAcV8rQFlwB0BiCWpAh/KEQMk9QUBSFYNA83IiQNRILEAP914/ST4yQDMYOkC48Yo/aalaQB3dE0C7zJBA3HctQPxNcUAQiXQ/7N/QPzRvFUC3ohNANd9EQPGfbECB1yM/iudYQNHrRj9J+IpAqj0wQMxWR0AytodAVRflP80TgUBCORETphxAFAIQQI/ubUBSxo1Amx6ZQIhCNkB/Z4dAwrKdQBsxhUDhGZZAPhWMQJ+D3z+EP6pAiNKLQP9zakD0eUlAEceFfA/GQAp5TkCc3KVAuOIJQEXBUUB+4oNAxKezQMGlf0CBMalA9YWkQDgJ/z+R8hFAVBF4QGl7MkAwfbFApg4AQNwasEDu1ZRAYKihOknKKKjUmA5AAsJYkXURkApVpZWNAz80qQeTQ/clCnmXqlOZQpviR++u4aq/7uTXkI4M9vyOZ/Cjj7aku+P1lryKW3z+EpfswfREj5O9fvtF8/b8pcGng39OZ6s8wNtX9Q7BGFhXjN8twsNYg8/mkef/x319hK/xbwLOcPE3PtHT3OQ/8s//1W/R7S4NfWvvKXSRq9/zDKPpaLiiGL52/vt7FUgB</SharedString>
+    <SharedString md5="dxvIpaG0XGJSuAG7LWcoaA==">Q1NHUEhTCAAAAAMAKLUv/WAIA8UeAMY+8DwgHtNwG55k+Cn2asMAvxC6iB1CCHPKIWTBh2Bb0Keu3sgBTs8Xmk0i1srZnyRLLUaIRaHXf6Qt8kchZwfmAN8A4gDU2YlRnnDjiQJNRcA0ZzHjlJGQ+MI87Kbhq+bQTOniRm8wU+tok93PqjfAg4qXM1eseSY2N9NDHiAaSrHEfAU+nPE6yD2HrjnjCTJ2GIDlm3ffWdKbFs5Co8hP2rkvUEA8FXdtTgJn1IFbGR+AlU6/k5PhNoKaV4sgqDO5ZLnQ2pL6auTEpWNI3kWFpvG4rMh0oi3iOB5iUdh0NwgpN8lds8IZw4qP0EtlAtt3zVxkmorJOz28MftiGdHRJJCfxrmleKCEkeJX1siMqccmjoeUxHFMFcdCzdgpjuOkOI5rxHFcFsdxUVHNZvGxMZH+5EPCOm12bezMNLRGslTqJTuVzUil7cTqlPkP0jkraZLZlGsOwlmysFUMhDHrEW0+5i5qUMwZGr94QhPmpPBWjtPAyqMILU+9Qv2pj86tWCAvYqrtRDhcz+ZYcq8SUVtSj5wtu+XdrCMnO+o6B0oT70ux/ZuWDA8R4cw/WJk7jR4C3jZXXsxP61gsiOf+6YNNAb6vB9N1hKt+3fPjTwVbbkeEoK8Y9q2zoOe5YdN+bmOeXROjowAC8yHRoUOlJPgWWF47UhhzLylpF8bhCufpojM/Sl42opqHMgN5kmjePVTxPQdgVoPlIOWnCMHLeEs8E9uULPZ1+bY0k/25KXI1qktzkKpzJy1yn4Ghp5lo6f0ZBLMlBOBeyIbjrYJI7xV16zsVLPxILfJYV/O75roylgGtY2kYdAlpoGSrIypksFnhieoCyYw2qsJHMRb0123uLS0VeZC7Q8a81NBk+gI7h56fbHlYo5/SBrzIC4Yv4IwvjcQ69bupU2fGgY9V9Tud5bahADFsPEVItFbSSq7TtQ2TuYXJRLrexjrfZjFyvDOkZJs8gw7NHB2MVCxSu7aNSLQGY1GnL1IEV6qTvo4A5a/UsD8RWvobFIHrCMLggjK6h7Nr85kPnMNo6v4pSojXqOJ4TETuYGmBp8Ldvk8N7T78VI/l7u4bdqwdEULcBSuTvvT352N8PP7E2eAVnYUX8uzLYZ83FOHVNUR6dm/xVgd2vlhGdK3YkBOC+fqHJejj4PYOVSJyGkJ7vkdGy6vKynwPQODJxuIuTQQfW6b0rMfGW71hb6jRm14Eup4Rniuw9rkfI9ffliD878zx27+xn83xgHHQtzjzPF+S1I8QVRyIYd6NfOGdTvqgK7d1AQYAY4V4wFcl5ube4D6uSeDNWGkAYQ==</SharedString>
+    <SharedString md5="fnN31wYtdsglFGRsbNyVwg==">Q1NHUEhTCAAAAAMAKLUv/WBUAaESAAMAAAArAAAASgAAAA8AAAAaAAAAAAAAAJEAAAAUAAAABAIAAHp8pL+Susi/OArbvzQCwUCHeM5ArUbAQHyWUhSW4vVZlFK81dYFu1rv6QAA1XT2P0r9qT6jUJw/PcRhQMx8MUAiCwm+TwGJQIh5qz/p7fs/rQYBQE96Tz647jtA3e90QO2oJkCL0o9AZxd3QNU2MkDkmvc/nNwEQNjMiEBRdi9AOHThP6IDQUBg0J4/MOjLP1SOAkCK+bk+/rYhP6ID2D8h9JM/goOaP+Zp4z7Ec/M/3PbgP/OmNEAU2ohA2isHQGSKN0Cmo5NAQhQhP5456D/T3+E/CuyOPzCOLUAr/vA/OJeKQOhHrUA6OQdA/gBcQId4zkBJcHpANALBQIChlkA9jJtAVOWIQNbZUkCTrldATXKuQOZGjUBJOK9ApEBMQBt+wECtRsBAdDQ8QARqqkBOB69Aj640QIdeUUBR04BAFI8yQOXLa0A5daBAi8jQPwbxBT9bLEq/PtJ5Pw0IKUDRqxm/ddjiP/mDhj/IAdQ+KHHFP8RVA78OAoM/SFq6P0oJDD/7T6o//Oe6PwOU9z/argc/y4WCv0ldD0BcRog/JE/+PfDx5j44Ctu/Eykgv+7Rnb+oOHi/QrHBP7jouL41zFs+/RaiPZK6yL+GXf4+dXwvPxG/ij70lug/NymKP2S0Cz//EO4/vHZXP3cxsT/oX7I/rxTSPM7LUTwHBck/XzGTv+ojgD1U+HQ/enykv2OFKL+KmXa/M5sfv9VtFD8lSVO/P3hBv99f0r7IPY0/</SharedString>
+    <SharedString md5="gKBNR58e1nwtIODFBi+A2w==">Q1NHUEhTBwAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAACAPxgAAAAEAAAAZmb4wgAAgL+amaDCZmb4wgAAgL+amaBCZmb4wgAAgD+amaDCZmb4wgAAgD+amaBCUrjGQQAAgL+amaDCUrjGQQAAgL+amaBCUrjGQQAAgD+amaDCUrjGQQAAgD+amaBCJAAAAAYAAAAAAAAAAgAAAAYAAAAEAAAAAAAAAAUAAAAAAAAABAAAAAUAAAABAAAAAAAAAAUAAAAEAAAABgAAAAUAAAAGAAAABwAAAAMAAAACAAAAAAAAAAMAAAAAAAAAAQAAAAMAAAAGAAAAAgAAAAMAAAAHAAAABgAAAAMAAAABAAAABQAAAAMAAAAFAAAABwAAABAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAgD8YAAAABAAAAFK4xkEAAIC/mpmgwlK4xkEAAIC/mpmgQlK4xkEAAIA/mpmgwlK4xkEAAIA/mpmgQmZm+EIAAIC/mpmgwmZm+EIAAIC/mpmgQmZm+EIAAIA/mpmgwmZm+EIAAIA/mpmgQiQAAAAGAAAAAAAAAAIAAAAGAAAABAAAAAAAAAAFAAAAAAAAAAQAAAAFAAAAAQAAAAAAAAAFAAAABAAAAAYAAAAFAAAABgAAAAcAAAADAAAAAgAAAAAAAAADAAAAAAAAAAEAAAADAAAABgAAAAIAAAADAAAABwAAAAYAAAADAAAAAQAAAAUAAAADAAAABQAAAAcAAAA=</SharedString>
+    <SharedString md5="iXVWJSIStQhN5QZpzAgN7g==">Q1NHUEhTCAAAAAMAKLUv/WCQA70iABpIIBE8IB5POgNfPNCrNZAfIcJ8OL4KiZmGDpCk6KHo4AcWSndCVPul/ypUhCpImyTtAFaIEwfq5o70s67X1doO/gACAf8AhysS43VTXJ/j0/UTRF69OXT5u6sC39pS+QpYaI6BDZFn81V/EFRzEVutU+GQdaWf7q07pu/DknWrnpP/SXh/VmezEwWUuBRlj3sBWl7whfqUS8OjWGH7XFLTqXcoPMNciVMrTTyMU6wZxxy+a1LHp8BgujRN8VNLeUx6Pi4kq8oVMaOOzURytC/H65gw51e+ogbb0/nqm56L6co92yb3vDAeTqhl7VXtJMZMPLpHUpTR7kXuiB6pmlFqaiH4NAQ22AXHCE/DNCKONzBTPEaN3OlyMZ9/78zDvOMeO9mLFJ1CqdWavyB+YSxtwhgvYQx9wkQY4wMYYykY4y+McYCQd8CVvBzKq3NZnHpemcSbCJPghlSonjtwnc8TyafMabdwntw0JBnch6gY5TdJ7igDZH1BQp9MXXFtsiShQ1Hw6yJExEeFsJ+wSeMMokH9difZhV1BOlMEno4sQ9JdFFO96DngADoTW69u+6px8OYHlHB0FBJ+r2gDj5GEttkxAv3mNlm1JSjwlSpC4xpa3r1PfQ1eRgYe3iVMHdwaULl226bpPTcJVVnTsLeTwEewUeUq8Qxzp/fvC6REWe5TT1sI1NRnmGTpLRUyrqaW70aAGw6AElOd3Gh8Cybus4F/d6thPV2ONF/bqnA1LeyFnAhxPSjBRy1Wn4FE9XRlPq8W1RALlLIUEzo5SISgrstWvmwApeRHDk0tNCSoE4PC8pKxOa1Y4Kgt69wyVRMADX3sNuOf1XZOlcEcB+n1joWQUii1WrmIhk0yE1zhnWEnmYn0jt6jNyhZ2zbNal3CzqeVeReagKeDAuTWRqJfcX54EMoMV5IJ/QzNpYMJxZ1tj5ujDVZ+S43PsZTKrl2yfJfZ9Xxnaz80GjoIMeqtYKE8tkDbL6gY8r20M7eGcf6EZ+PB7Nm5jTaK9+tBeLzLAbfqll2vBo9ziMu6Bxpr3gOab6am71kzbBf843yRE/R1aBpvlwb2zqI9bsD1WhjLTVCdOeebjw/Z4nA0DAremYd5bFZZyEuLG0MMSn/RA9eCVmrcJBFHHcUGXD9Q8vE+OWJdwFUltXBsqTuIPelJOQi4l30s3jyIa93GDJvlmsZ7A8+rr6C4yzCuRjJh22YjQUL1lfQHNyqjT1ay5rDjAvfy8xAbQaHfpWIv2oKCuQaBRKKtbLjTHxBU8xfEr+xFis7LiHn2XlIdNhaZo45kdHo/j+C1kyL3VYC6Lxox1wbxGP2TGo9xUGi8FS46Dplu82lhpD+p1Lg5BrO8T5HTtiuy68OvxmxFx9VUGdfmk3OU/QKdVbFJYWgIVzTzErmoHCMN23ZQMBlMjDEbJZ31n7q218ypk5CIAe2nTZL/wpqQ48oa85THUNViAwD8soCDM1xpAGE=</SharedString>
+    <SharedString md5="kk9wvLx3W7FUQUpqAKvfzA==">Q1NHUEhTCAAAAAMAKLUv/WBcAFUKABQTAQAAABcAAAAqUwAAAAwAAAAUAQAA98MuQNLr7z8Gry1AtkjGQLlB0EASUctApVBKFaV7Uyl/qQcAtSM8QC4EoEDqXUVA3yGFQGPXPECIsDdAf20IQOZhkUDOYDVAMPWEQF3JtECnPH5AAn0MQK8/ukDs6655W2VA/3qaQKK2nEAiKHinkYBAwipFQIt0w0DE6sRACB1PQGfslkDdt8BAhkhfQF7IgEA0D8JA2oV0QHZmnAValUAzNIVAHvTFQAQhsEDUMVNAtxyvQOiFu0DCckdAU8+c75SDQIBVn0DNK79AtaGiQJ33kUBV3plAI2q9QLCvaECCTYdAGcvNQPszfUBeB4xAX77OQOPzjUAtHotAIgHKQJufuEBQkXRAD6yqQKPhyEB6x5hAMojDQH0fmkAIAHuavH/MFWj3xqIbgxDkqwgQwoxyBA==</SharedString>
+    <SharedString md5="kufi/zQYZr5Y21KmWJo9kw==">Q1NHUEhTCAAAAAMAKLUv/WBUAyUgAEpDnA84MCRrDpP5FYxb2ypJCrpBXLCiGQRYTQWqFgchwNFsl+if8mOF7AAVYk+24P0ZfNusa2hf8LY0IwPqAOIA4wB3AVLmqSyXq0TlxktUudrb4HhwQe6KXh3F9ji7I7rc9MdXig9udDt0o4G529QsOtLM42fOFDkJXI4BZWT50MrOg0xa6/nBcuHWnxGtfLxnBM52E9q8WKTCa3/Z0QZlBzwD+wbi4Cdm2K9DdrWtro2iWNeIuk6Gh3ogkQ1XsRpzUo8MFuLc+awM0G9ZY08vw4zjCkXbtgNmTAN5NBEAjOxC+4J5xC+xjetMumCzMU4a5vUnipBGWh6jNr6tHSsPhxPp9yaApFfQcNDiAT03r6SCa9seYbZte6FtAVBooW3bPtu2rWvb1qttW6Q2BpHV+RKM7IJXfDfwy3ztLMGEEqgcNzidrsaN96xQftg05hwSeIwFOzYVxMIHlEk365L5FjxNl7Dxx20r0obU8Xab5tNhkGw70XIzlebceliSjwlS+wLY5HaFslZSgbZUEqOnsgymwETFLgRIr5JwnYaFvA8oCTzIl+FwTzZ8KGNyNqcnl7lymW6uzX1RL16TovOqHs6zWbj99vgcbZHgRGvYTG7UQ9JCXDhkc7AA1fPKGvxO6fEj2Nl7XVNLhTCawQg0j6lWd9Jn0030QedAqJGnZDb+QnkojDX+smreBQKHLIpEOUWeOXMhA5wOiZqvd7zMaIbPWvysRxFSZ6wJy/fKArxIlbFY2tSCPp7PJWK6DGICs6PoWKas7V4gGKoT6SchRWMh265epYtZTvjLo4gXJ5+7hrDXRcAasfp8wwIdL1VgMZ4j41C2pzU4ar3DacZYTrJM5SFvKDYdx7lpca2MLXmNh6DvjrAvRZLZjsSb974yd5MQjacA8LtJy/usGG6ku3OfnAJfwVF3Vgk7tmr2y+LwQwgPdvBU+nXrcxUwTYa6u7IXLrK3OLwYTETSWJeSbiI8qZkg8BrKwNAACN//AgUfIOscOmdLUTIPpNtCCeZIYwTcQm4dd7LJylRKjK608svtuzOxkSE37iMdM24YrzU3r/HPlRRD9IMrH/WLBRGvGpub+2FqSQXyl8YVe0JxFV6VmEM4OirliLOhR5iu2RpDt8KmonupxPhz+vSiQdlR2dRZUa9wGiomxu2hFkKSdBFxOlG1vEhdCmR1RkAHiOvCzhq1PTP2khOdy6SFHMWsIqWr6ASliz0x4ZVMc0kVEqPMdbT6vYWJS94qMdbXmsbpQt8E3Wla30uFpklMCS49KtMaGO9r+WYpbMBeTu69EJVnwZD6GrhoOCviZoMX3gprmkjf2FyD+A4HAPx3EXGrCMKfijDvl8lNwtRMviG0AwN2</SharedString>
+    <SharedString md5="lMo1AqetZaEz3KikbSYQrQ==">Q1NHUEhTCAAAAAMAKLUv/WBEAEUGAMQHAAAIAQCXx/U+useqP8psYD/6n1JAYuiCQCbZV0ACACQABAAAAAYHBwAAAAMHAAAABQcYAAAAFTMeQJxE1+QcFkADg8Y/CykqQLidOkByWhBA2B9LoLYTQGiQUUAc9BJAooBYQEJOO0DB+h1AZwWrPymYWj+l1HBAaLgrQCMggKJTZR4LiTwTYL7gW51/1tKQ5seDJ9u5MbqwFv6FywJzXRv/wmThhS/YeDgWhiyw63psfMHD3eKFwwP7FbY0LhDGOgwP5802</SharedString>
+    <SharedString md5="lT1xJFBJAFy1Kld1/MDlPA==">Q1NHUEhTCAAAAAMAKLUv/WC4BeUcAOYpnkNg3lVrigq5tFx8mwP+AIzDifVFgFRTYQXoXkI+amh8iMLgh5NL+4Gdy8CWZuN5MNab7P+gkwf0twS4Cs9SdMxBaVYGjACPAIsArZVrqbW6CbUhonSmnjF6h/Z2GZWSh5hJOwGCMPdwUFhLLu7pFLgOKLx2TAPUTF1qLRXo5N47du81ce+FGu50wSCROBzudj0h8fcDCn06Xk84FBQOBYMBLlHQD3jv1e2E7r28e+/v3uu7V7e79x6593a4AJZD5s5gLnY0z2obhfXVTh3TtFJXxO3VuDeLSSld5BsxjRNkv/nz/GjV4A0ZojepcFgKAbCNxJRWXqjOxcc2iSfLzYBfGxArHlYmORbXnja7h8NXHtRuGgB3hxbJh4S9tWwSIoyCzOvnGuNEGS7OytlY64ZwEkvZNhCfr5dfgT76geQzNeY8P11O4QDGVSXv6gwFv/jwp63Kg2GpL26tWZ3eyTh3DnsSEEsxz4ijGonMltGsx8ecxovXzVMx0ragrLI0Ca3NQolL8WQfYsJiHm2SfE27TrYBqYJX2T2u3B7DNDYRtReD7l4r6lnKnIuta85cpIn86mRpKxDsXLRCPpWu+KqF6KCX5k3UtrXKglo+VeYXgmB5RxOnWyyDZykJXoYNzFi4AtEh9WSJqqO6nC3VaA3r5pRLfwA6yxK5fxrAlsb9Ls4dzYWFvmWrxGFqnKfVaO6Bi9JbT11j35KOPqlmWqlZyNM4s02epyBl7AVi7eOC6lGqbYfwkWNoUZ+9ZAD77AzKQDFwxvBjMPYKkLOcjmY6jVxkCugoSFlft4oT2ai47QDcZjysnUihH8wxeipq+oQ1PwvTKCcLgLGo8TIpqF+F6VACUWqs6gEQgCJkiTKsAaclAHybpVztO6UVMkxixXskVzDeOHHWc6uP5Mdqz93hDSc+Tn5mw/C1xm3rwU45qfMYhiuqHz9lcYoI/iO85Rau+P27dhpBg8Z4y8fm/2qXlIu41+2OPh/h9tsrGsTexgP2hw+3jh/GCwzop4NJa7pBMd4e+O/hiYF6g85D/y24nPPAvOr4mhvwn26SYdvVKXvFgvTDnrBoN/zA018f7FiGHsl3+C+s/ZqogzodvwQcHuqQn7dfDx7/XnjA74j8nAd55OMVwP+fH3s+XksGPl5LNmz+7sW/rZ7vl+85IbjI9GOuLR3hcPpd1+Ma+oT40tRQrl/oZ4lPgNaOyvTSIfXFlIe/t5/KFA==</SharedString>
+    <SharedString md5="mPo+NFL4UrOPP7NeTCAB5Q==">Q1NHUEhTCAAAAAMAKLUv/WBoBeUeANYyvkFQ3E5rSx5gSyp9FxYzCiCZiwICA90sYJg5ke0dwK95/mOcHTHjZLC4oQheccX+nJdwKqA82gAOBoYaq6EhQk+IDKgArAC1AAeyVqCGt5Eej+eQN/ZB9WkF59KmE0vx293DJQOspEbwvMXsY3Y+k3F1GAidlwc57XltFqcwp2MzMau5LKNztWAbaMP6CRiW1b1Xw723gRKJRDKTR+RRqaOzXDKbSCbT2UzeneOShwfAvRd5791h3nuX997mvde5du/9uvc6XeVZ1ggfVMF2FycUn1eyKkpXk8Ne06Dy3ovl3qtz72W6V0kldO/1ufceA1UGu5C7tlKUEKeaSmy7bOE7CgrtZ6PWUT0/hzGSneGD4kG4AJcg1TntGplIVc4Isn8POOPgHR8vw8qOmXHcNpNKj7GG8CVDans4QUxbF6j2hjRxrhEU3ZoMa93C+B6DMhnDGC4rDGwN28gchZpNaVghfgQWuIcn135YqA0QgXnaJn3IFA57cVpH0cTBSIJRBuCkxmUW5rRr0rC2o9s6xAe9j3Npq2WAfpZYtlSKbpRJDfymV62uNglJ2gV+pN76wTYR02gUcIz2kcLesyWszWMyw+eVrGr7LCjbr8aj9kWZuJ1ERdMScES0ZnIML2i5GWqbC67aLQWLLRYkqakCnrRwYZTt0XVqWgKoylSAV62KN7dVQdUrBGlp75L0zYJMgWkLfbonhpXPwNCdVRXzkaexh2PchJvfX8my5Zh/7Y4WXb8VXd2jacBnIYReUVj0Uou9Q6DWPGbwHMTOzARenLgp90mFbMMNbSzY33GNhd9JiBvGHtA/niCmA+o6ugBtEFlU6yFmnzpmn9E0pqZMsgYoY557U3vICBxbbSTdxO3wrDXrq1Xoojq85cSc/oMDYxFUElcy5/DsFwErRaGm5vW85A5pGWycDOGZ9wS2pXMAGhnqtPdQ9ekrR5gsQdRMCLJMgvDrGw/QPMRIfdn387FR8R7JZ9sXp2SxE0UmwQU70yD0uiseci2Ah6jRuqwU1aMwHEACoxCV2QYQgCJ1yQP//9KKPSih4jdJkyXcH95QU2fvDb+pMwyv47BsT+7DfuAHljziMWvzwGzYjOYN+gAfgEZsgPPeCzz3u7UPMECHfnsFf/xw9/1jVxswjFVXxM1X58ZfAQbpZVFrPvJtPVb64Xh2xSEvHZQ3fZLDW+9PW9JkoPb0CxxvxPxClGn+FcSosmRCU2X+/a0fonDv5YW/5Wm3oGybqNDe7vjz9oA+fz3a/MUJnszKmDd/H3ncdObaAL1Z7N20mft+xcGRsYvl6dzji+KfDH4=</SharedString>
+    <SharedString md5="nOtnUpeSa/XdgzCdALTFEw==">Q1NHUEhTCAAAAAMAKLUv/WAQABUIAMQOAQAAABEAAAAeOwAAAAgAAADMAAAAasWxv1rbs78Rjbq/D8VNQOhBf0C4eztAaVVRFK97VgOwGfE/2qIkQBGNur+99xj+L9O+gETnPny31L11ExtALsEav+0Huj4yrD9A2yHmvtzhPj9UFy9AgZbQPxizzz/nArY/XJ4RQKrPGUDtixE/BUxiQFthqz/EfK498rNaQI7oTz8Icnu+pVDgP1oz3j4E7X4/Vzc5PwtURT6tLss/Z79Vv42nPj+dLqk+hCEiQJjpkz8/JTI/HVvcva4CvT+LmyRA2CaEv3ClzT+zjRlAsviOPyrG1T8HAIxNDAiKz0zEp4LsUAfAhhnlCA==</SharedString>
+    <SharedString md5="pBZUagvxluy2gdlhdtBVtw==">Q1NHUEhTCAAAAAMAKLUv/WB4AbUPAFQYAQAAABAAAAAcdAEAADcAAAAIAAAAwAAAAPy5Hr8Oub49kLE3vsJJjkCO+pJAtdmWQAIANgAAAAUAAAAGAAAACgAAAAQHBwMJAQYCIQAAAEfG9j/d+BRAr291QNaRqj93KYhAL9MhQL9qg0DbeX1AQU9tQGsygUBVh1hAbxCFQPIrPT+ZuiVAJvJ8QJSpKkAsldo/SGXnP6xUIj4FCYNAHWXyP/+nP3ERPkDPEFNAgsgQQNmD8j/NQTlA2TLfP8wqRECnPYdAflJ6QBJ01j91nVAF790iAHJ/vz9t9idYIro/Drm+PRow1D+xtnw+gHLmPsFdQEDWlN0/LfE1QIsoJUDi2DlAp0FOQK1bNUB+MDVAdqRCPyYIZD+Kf1ZAOwUZP4s8Oz4zBkg+ES/Lvl4Zjj+BwIQ/9fyTvO209z9rlxJA2D0sQMwZlz+2Rou+Fus4QP1QmT+IY2Q/j3peQF0jWj/15as/mexUQC3Jlj8Iai8/RPNXQIvvQT6Vg1S+OjsWQPcKOT40IDACQ2FVG3yQ8ehbAo5upFvcg21q29llvHCyQAuzhbMXaGG28HiBFuaFgwX7rRvHCw+y4IDfvzEXnoWPhbnwLNwL68L+hePCWPgWRgt74S48Fgz6rRvDwvqFqYWhBd+72/l92c7nso9uCXGZoeQ=</SharedString>
+    <SharedString md5="pngS0R6ZYvY/ljkqOgU+yw==">Q1NHUEhTCAAAAAMAKLUv/WAQAC0IACQPAgAAABEAAAAaAAAACAAAAAwAMswAAAA/OVK+B5ohv0DKUz4WAohAVQ+KQBDdSEAq3rMKd6sCAMWZuT8x8Yc/J5DJP/KEyD53Ro0/h5/2PkSzREDxG01AQMpTPueByz/CLrI/eBnsP81K4D+zHQZAzcg4QLidOQulPkClh6M/GQVTQMr7AEAjL90+YvXzP5m08j/5xHpApU7bP7I2FkC78MA/N3uxP4wjhD+cLx1AieFTQHVD3T8SwNA/cifjP6WZQj+v2Ik/FlQQPjuObz6NUg4+gzkKvhlgNkA/OVK+/fEMQDQsH0DOk4s9/DkFQAWcBUAGABDkYUF4R/w4hWtmZmEAYQ==</SharedString>
+    <SharedString md5="rzEDeLM7N3DJo0ZYOV3tJw==">Q1NHUEhTCAAAAAMAKLUv/WA4BLUeAGa20EVQFqN0Ag/EmaX6nLLyYre3RH5nUcgUKExgmq5AQ/aG8YkcuysagxPToILhi2+gjE06q7Sq1Tu2Pyce+c5UeWNP9NdvTAaxAMAAxwBiRX4OJAzcazBx+tsO3fe0AA7DCPM6EmLHkUV0Qh8/d4PUOxEwk09LinDDJtbdGNeu9uDufDZSVzoLOlwHFXaR2QtZ5PkXUppfuQfuVC59WuX4KrLu16JxbyMRdsItpO4usuml0kaAgAA5OQOYNjc3zu4G0FR2N053P7u7prtldHdTLx9FeuOIEdauBAMVSc9PNu5SacVapt7uGsju5unusm7lme6OdrdOd1e7e0J3LwNsgZmHi6sYit9S9mnCeAKJWGAwKIp4z4BTHrAEFF/rrJkJncuAUD3eMqOd7hqtoUaskAs2H4+DVXBE8DhhS/yoe+RCUXRv1vC5YIvsswgBfyGORZ7ELrjWyerTw2WGDFGYn8zuRSByOIQmRM7E3Dr8JeFuJ5pHYId3qMO4Y5lZO9+YozNNOu8VLXMdfNXTSSF6GhPBS6msv8t7fFqX7Y1cYZ+3VeWAL5AuxuS+zVDxcpEwfiSVEK26eh/WzwsZ4Qc50Cxnq6LfGYTdvYkFtpmNC+rviaeXC2JX3Jd2JQeZnsUNz71N2r8Yy0ojtqrIy2pRHmI2NRmxkLNBTtR7ymFoyviN6Plm4ZCTu7A9vohSgjcANfoHPavMQJHHraIUfyp7GSw6GN/MeeUfZNfsOCQtE7AmZTAtqbyI9gYrsKDhLbNhmCGnsKiPXzuv0VhbRswBlr30OLPUBhD8AVoEH26dZEk7MRkaw8ErSCH66VIyh1WH4gQ98DJXbplHDO6IwcgMxtwkf/lKB7xScqcZF75NAOXbxuepZIX/m8LxoWWK162QPBcPzXesULkZd8ybfIJOwY/q2GrgA6V473IsuoUKjNfSgPuzifYsIOUraGuu7fryvindcxEafomg2IcEyfASW8b+9Pp7uZ64ObGR6VnLlroEyidfp0+yHAidGOdsShUC7deKI5SVVmTjsg1ictNZUDasWmMgZlyYL+lJnnw7EIfQGctIVX63ptmDibLbX5WycmTXyIvERDNLSkW950H2CBahAl6oAXOS+lUaDkACAx0ZHRDAUq0BQ9O/mT6+MlewKpU6vclYeUP+P+R5n9PHSZRpcv933+Vk8twuS3rrz/5GzP+B1fDpaY9pwc2Mtz9rc+SwNHwXaWNe+BEWGGWWPBp5zQ3q/oBvBbfvbj99/vj+H8P04POB6F04u1pQ23eXa7DE05nEPv2XDjv78xRw0kY5Amo=</SharedString>
+    <SharedString md5="tsd67j195hDRiRL9LEW/CQ==">Q1NHUEhTBwAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAACAPxgAAAAEAAAAAIAwwwAAgMEAAEHDAIAwwwAAgMEAAEFDAIAwwwAAgEEAAEHDAIAwwwAAgEEAAEFDMzMNQgAAgMEAAEHDMzMNQgAAgMEAAEFDMzMNQgAAgEEAAEHDMzMNQgAAgEEAAEFDJAAAAAYAAAAAAAAAAgAAAAYAAAAEAAAAAAAAAAUAAAAAAAAABAAAAAUAAAABAAAAAAAAAAUAAAAEAAAABgAAAAUAAAAGAAAABwAAAAMAAAACAAAAAAAAAAMAAAAAAAAAAQAAAAMAAAAGAAAAAgAAAAMAAAAHAAAABgAAAAMAAAABAAAABQAAAAMAAAAFAAAABwAAABAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAgD8YAAAABAAAADMzDUIAAIDBAABBwzMzDUIAAIDBAABBQzMzDUIAAIBBAABBwzMzDUIAAIBBAABBQwCAMEMAAIDBAABBwwCAMEMAAIDBAABBQwCAMEMAAIBBAABBwwCAMEMAAIBBAABBQyQAAAAGAAAAAAAAAAIAAAAGAAAABAAAAAAAAAAFAAAAAAAAAAQAAAAFAAAAAQAAAAAAAAAFAAAABAAAAAYAAAAFAAAABgAAAAcAAAADAAAAAgAAAAAAAAADAAAAAAAAAAEAAAADAAAABgAAAAIAAAADAAAABwAAAAYAAAADAAAAAQAAAAUAAAADAAAABQAAAAcAAAA=</SharedString>
+    <SharedString md5="uOXI/9/vyHtN5nXrmHs+VA==">Q1NHUEhTCAAAAAMAKLUv/WDgBH0kAEpEBBA/MGBWY3MJekFU5Saw0XBvzXrfTUwBoqzMke6d8KuBZTgWEAFJhGRs2jM6XfTZiOS+7AM5niifLNxpqH3TbkIG4wDsAPsASeiseYUuWW5WaL3WHOW3AyxsQyjgP9OOFwcSfjtY52366Vom5u+c4qOVpT18CHnwgjfPGhI/gcvmbTOYnGzr+qcQDXd7IehfEMLexMHycQ/KPEWcQQ/rMz727+xqF4L8+9XxLtb5ZvQHslXk2CvPz8G5et1x60ba0vzKgNBRZAjxs7Be7iK+bkt2qdYBrTXTeDwWHQEQUBSQLCq10giptTaApLUmoLVGKqC1HqC1DqBjaOLRbP29T+7Q7WzYMjfhwJzZxlrzFDlba6Kh1lqB1hpQa6JWaz2ltWbSWtvQWm+tdTF0vqZndrIJX5diOP33C/oJhHacS4s4KYLqVxC9/1IQ+3Ww6wn0RP1DoPTeqPNTTSxeIkaFb5NcHOojx0konZe/dP9xpM1PfE98qc2cYwuLp8Iu+ZWK+StyP56Vx8efSc6/TdH9yQ10pi2x+wU4/vpUfJGvwKlc0QNJIL5REvZVGYgeltzbh8a8M03ZcKuSDlfB9Xsx+Z3OCeoSIAzSXoGF4z2C1ySXFBxclzm8GXyU4Ail4hACCCG1d64Z29G6Z3fKungRvKPD8e0zAzucChSut2n93e7q7CP0wkeT+vsx7/B8RJzc2AQ8jyNnHnxadMJmzrjZPMq23KrOymYDI95YYqSYuV/GQ/WAwtpD0r2yq89+EwLJPoBnbK9R9YEvFJ7NyKwnsxECQ8J3SBBlqNQJC5B3byM56W4PgvMG0aed37zGbBuDCs1KU7R5BY4ae04sbEdosGNbaYCZoWMEOxHYzWyEpwXL7Vp0Ax28zGZxU/nKK7azjEYwdQlsu22Tcwpx1a7CYWqPLbkLm1kAb6g05D5UQ/7IPdpmBo/II6zUjzmT+xDvu6OkGMHyIlv6W6DyJuQivAsFu1uT2JNIp3yQsOl0YCyutfP0NTa9t6DWOTjJiqd1HZ4qieZP1KJMxXh/1kd6MoYBd/HH+iKlKq/a4V1542jbJd+O1ETpWiuInYfC78ssgZcy7rqEuqof3cYc7Ev01bB0j7tDvrza2ZLA7wryIwsmQfxpC4RLAUEhTzXceNZruQ+pfHgWTGPrGdO3RcjarUJDcxdR4rTH1BR6moPoj4S43MqPjC+tiF/ltAZWsHT1B2yEfFrjaGdZZbECULWcea0hrzUZNat6dwdQZeJRT8g3mMs7BcATz9HNcVkPdDcwxOE24sTfdg9savPuekT10Q9xm6umjAzjjN3Leixv5AqGy6pWGfDpfZQf4SwgzI8sNza084zmyFZhrpp2GKDsbNGaHVSosa5JSlJWUVIYDkAC4iQy6hC4klkDxkgTVyQpYYakMlo+f3+lpka3Sumr5tvv4cNxqsN7tOpznduUzZs54jfAP35uny922PjkJezoN7V85meT2Xl7fNufekBtT959R5tev5//y4R7Joe6OF4fSz+OaTfZMdsfz4aHP5df7nDz4TxuSBAi79H9AQ==</SharedString>
+    <SharedString md5="uVDup7d0GUFvdi+/THRmIQ==">Q1NHUEhTCAAAAAMAKLUv/WAUAzUbANZxvT5AHktrVwqiRphPCdurCASv9fS5DY8wXWDqwjiUsMrH/m2lbRnEikeEcCReFrhZ0z/mydChJ5R2Nkx8pn4kA7QArwCnAIUsnOU6jXQ7aqMvjlY1q+e6w5JEqzZWNLWLU3RuRdlJocm1SlJupVTy1TpW89gzIrn1sE4btq65xRrwmbJ/f2ZsoZzE6RoWsJ2r8hKkCwNcpUYVVsinqIekQLVMQ4ctGha2pXCAcJX6m2OTEGBgy4w9sVG3EffeJSAfIQFAQUNMAPfeAPdeqvszI2SYq2KiZjPpbCE3ALVzW1PtXJXXvT8k9O71AXLvbd57i+69WvdeqXsvUD+uiqGYcIPQL8SW2Mchsb/2UJnuiOQ3zvi9guvJaWARDsvAdBABRp8tWp0izt9kM5zrcCN4UYaq15gkd2Li5q4Wx9AnZtZFxOgSVOCdYKnKUpuaRiJAY2Yg3WxXan4QwcJGWEm/ybCzEqc4tkrT1R6SqM4bvPLaFNRKThrsg0kCq8ekXPEk3157UC9QKYStsumZjcfhWUO+7vVhXeytT2QsLU8oTkhLEbiGacfMUhBVpbtOOP32w+IpRKgbgWJzkb++pTb4JoMs2+sNO3XA1lfAFkfyRvihkKutdJi+JMxsxhjN/ZoahypqPQaKdCCa11GW7C/Pn/eaWEsHQ0wl0uEaXpSWKo3dwk66I1TyMiapmyzQ8nOA4s4S7wWxbhNZ4NwGocqFfXc/n4Xz5cBzmLXH4S7knaQLmA3T9OYyAm8ojGUP0gW9ZxXJvin08JoFreel3HqNASca5r0O5zY9eGaXS05ydzdagTP7RWIdgijuOujlgC00nIZAkDWscC6FhsNOHLTt50bdwIznanMin9ZhLVU2ZhhcOla0c+cmH5o7s3JsZcHUZlLpQmdwpxni3acmCpsHCOJcTtHbHmBDGwQ9JVWaTs9PMVLJlrl8HK4xbBmCVDOhk/iFyiY2zZyjjYiog4hi8BhS1V2USMPZcHwL39gijrTc5SvBUgIyIDACQ+FRByPPkwz2KsVZP0mHZk32hhe59umQwfAtjAtr4bhwseDl922MhfWFn4WRBeeHxcJdmFo4C+8Lg11wv7MVS35TG7hwFwYWFlpgwexu/3gW/gu0YOb3V4z7vY31gh3YdYezkRUlnHsW8A==</SharedString>
+    <SharedString md5="ujH2c1I5wz2tRqgo2YdBxA==">Q1NHUEhTCAAAAAMAKLUv/WCsAWEVAAQAAAAyAAAAVAAAAAwAAAAUAAAAAAAAAKQAAAAYAAAAWAIAAKLO67/EyI2/jVaXvyTqm0D42Z1A+7qTQLPlxAVSWgp+X55+oorXLcWfbWlRBwAAABuchr5P+zE/dJBwv6LO678c+ha/8kStP9DTGL9zswlAzFpYv4/Omj8avcc9tMyIvwqjJkA7ILc/u2B1PuVOL0D6/Wg/81INQBhfoz4YGq0/G7amPxmbqb8oqg0/B0ANP2XoXT8nfLq9EgUEQNP6pz+JwiC/xkuDP63R5D9Y+ga+6J4sP7eDP0CfQF4/OlMVP1fvlz/m8Jw//XRhQENU2z7u21tAyCz+P4Lf7j/jem8827LkPyVxHkD42AlAeaaNQMp+NEAWIDY/2fH6PwYPVUAvFwNA8gymP7/W2z+ud6I/7k3FP7wYpT9onAZA8m/AP1XYqD9nVo1Ami3qP/xoej/8jVFADjdxQOLTQkA97HJANNJ8QKGVQEAFJBFA/kl+QFSOcUDUvxVA1SJMQJ5NjEDEv2NAdsUoQLqfWUCURntAS4DmP3QE8z9xRA5AXpq5P1hbM0CrDoRAXeACQMI0Vz8cUCJAwYG0P0LmlL+7w7m+rEdaPpiT+T+WFM0+IrEcQCgJDj82brE/uUGavgxgjD+hMUU75lUlPpGHxj7EyI2/G9M/Pk4Euz01naQ96hJzv+ZVNr9wdjE/jVaXv/i1yD/Sy3lAAqYjQD4xlUD42Z1AzS81QF5dWUCDA4RA7jRRP1dhuD+x6RtAwcfgP/8+FkCiM6Q/eHuuP+ZBlUD6RwRAGVsjQCTqm0BiBhZAVh1NQC7Cj0BA55ZA82+NQEH4NUBven5AshmLQNz3GUDuajhA+7qTQDB3Rj9f8+g/3M5FQCgGCkDmz7I/ZBiEQG0DdECtjl8/WaNuQA==</SharedString>
+    <SharedString md5="vXzBGk066tJyr5FrATe5Cw==">Q1NHUEhTCAAAAAMAKLUv/WBkATURAMQeAwAAAB0AAAAuAAAABwAAAAoAAADAAAAAWQAAAAwAAABcAQAAlAyhv5xqCMAgkHu/Ry3LQHqrtUDMhrJAAgAYAAAAAQAAAAMAAAAFBAQAEgAAAN3QsEAFdoFA2VykQFcqd0At8ExAvhOYQNSmWkC4Ep5AaQiyQBcVnk4HcECYrI9A7WyLQEhEckAQ1J9AXwqQQC7qZxW4qijcb9tqAdInPD+I8sw+yNwBQJQMob9Rxuc+ExD3P0OA7L5EK9S+GQhZPkwZcD9nHUQ/cojSPkw2nT9xXgZAVfMEvyW6c79py7U/kHYkP816UD/mr4Y/IzvaP1I0j0ALFH9AKjVFQCBqUUAjox1AeKGnQBS7iBQumkCx7pRAvYeLQLKppkDeQJhAAsVhQNAKrEBCPJNARVkqQEKql0AUaY5AVMkYQKSlhkDp0lI/nhy3PwP6R0DrrDFAvElCP197A0AH0gU/+lJUvNFNrD7Qo1m/vHFsvhozKz8WXf4//lkcQHjspL+S2BhADDpHQMC0Bj+y8f0/nZgxQBELTUCB5ds/g/sKQE2XSUBE1Z0/R68QPwJTQUCT9G4+To8cv2x6L0CWhmU/+XhQv72VvD8EjIM/N8A4P5LguD87Zy5AsUvZPy96gT+U62tAj9H+Pyb4XkDLRTpAFwBONxY/bsDJ0ToJPbCyVW88O8LHzoWrFm4uOCruheOpBcDvqBVL+Q21sbKAW5i5YMXvzZUcA1A=</SharedString>
+    <SharedString md5="veUkKdE42DhahR94++gYXg==">Q1NHUEhTCAAAAAMAKLUv/WA0Ag0YAIaxukBQHM8ciRHymhUUDR+1Q59xuITi85QlGz35RTOpajdyU6UY/qnIyN1yS/0fAKtumSWqwUzoN6Tz34PEDg7QgcjJtACqAKMAL5qCnDcHJIqT2KquFKAzb59P4EJz1ZmF71lpyldQ62cEPZg3EJri7pAre7mg8RupxeuBqQzr7GCtdFN0SSjduE7CorxoamFenwFWXEQw6rsFhXNONsWrF8izCidag1EISlxCuQjvIwZo21r3hv7cQsEEd1NwTWKe1IjqyVvi52Ulh6eJ7iUxaLwIxPxwKr1axYFdy0I4uVQnsba9kdK2rYO2bRPbB23b7rRt66JtWw5t2wYIf+gytIzs9a8nBoYCIn2DGR8vd7KMx1ZgqTQza6BmJ0RKzkXFeZSP0pm7dNiNdTwlaiNqyVorQdrQZ3JFHMbvKjD+4cWOlQoaLCrJWZFCTqRQetpWdR0Z5DhQ9B4hgsbRJGkO+rryNhkjNjOK4WUq5f2TdQJr1fdREWkJFI7cMlAbb1C2yltYBfhS8ZC517i/d4yN8gZbia9RGeH7yNjmOkL6uGHL7AGosAIdvMYhIMpucm2wnaGty8WrsEQ+o2jBgtUMT39Ub+KC5L4rBme9IQ2AS9TUJJrlokQ7FXJtxFdl7Fl2p8GyZ+xNGU7N41bM5oJQRlZbw2MrMEcP5hBtlt0wkRex3y8Yj6kxfNtYVYcygXt6xbRS0LnbW5Ctdnq7W4br0MHyEba2+YKI+HAq3YXblruOHh80YeSk59ZXRSJcrUv6CsnJsG3mWzoM3zCk+6zH6Kid21w15sZynJoatfBaDMR3KM2Os5oYxxKRfRCOWPr0PI9F135Puuu+vC2ky2tDx7NfNKIN9SR3jz+qnRwEvGT8mGb7abwFXs86DEpcnXC2FpXQTI4hTiwcW87D9Tk1Er5jHDJhJNZWRhBP+9AspV64Cogd0UJyp5vde3DNpXjQm++Ki4ggbgbUcxMbOYilipEAnzsDO1z0c70ZBgD/WSnTw17AR7PzhCU1BHsMwA4=</SharedString>
+    <SharedString md5="wxfo0KYQbMsk5NdcB6scFw==">Q1NHUEhTCAAAAAMAKLUv/WDoAy0kAIpMqBEyIKDTHLMBvwp7bglbBZzvWQl1Jkh9YzxrKDpOX8ywYBZKhmyyo8kb08J1RgfgYKjaJgMMAQ4BEQFuIjOg7oXlusmYyjf3Pk8zJOfBqLbHQAnxOgnl2/Ow9UAhYoOm3vhvjIETYKOGS32z24XtKli83QQ1nW3DMSDh00Y+FL+6UORBL1/X8Q0573RrSUJWOzaZ/Ze3ZLspP0MPzo5q3N6j8+floLjQMG4alqEvBc26sQEmP7Mwt1kp5k4u3VSo2lUI+qVCJeHrUdKRlFNfT81cQI+eGeUWjPa24slEdwN6Lr547A6PkxtzXbdIjQxIINQ0Uc01F1ZKIFKQwEMrGuZjJ5ZbFLQ1PtCyJLXU6HlSMzN6VM3OeofQft4ojAYA3ZbzTcz2NCsOFapArese9bmue8F1i0K4T67rFnBdN4nrui9c100KE2ZKDgbMbwuDCY4sRFor9vioIMX1Gt1mULT0FCfaBbO+Pvqy+R2b7NgqZFuNYd6hyuFSdkSXnKB1Vx69d9Gray8Lm1c+afJY3PbHHJSbwhG+dh7smZKO5puQc1e5JDJUNrRQ+grSgPVdY0i23ZoDG2nL8ipmVezdXNt6ZTAGbidfqdcLApPX/SK9HnI5XeesXl0VAHrzpu7xbSts+nnh+BW6ZoLaXXtw0l29XHeqkYP1EGBvHFF0Ek6/1WAhcOKAosNIIX2LGSKLnrkYcrTMX8ayQ1kSO1EB6FIMsVxqZ8+VTEaP3OK25RO9j/CyExlRNolFXe/O3VxO076UwWIsLJ9LUWgnfVG0lN+h94oCam0v4RvUXnVw7x8MsNeswedVpCSugK5EXyBanN4vCYOekIbvExH2phRqLT2AE6PXdK5vMy+k/+Ya3zmSlVe1HW0jCNMrMs+8mGhILNiluR1UlzHIQdx6JpE96JniISbkvtCH7LFTrs/IVN8nUVxeRdU//3Ew9GbPoM2gg5U3tcjl9m2LhJnU8GYKkraTlDr/YRB7XQGGbrIyvUWeES+UGatzALLkVX3y8B7K0PeXl7W3DBDCaW3uRnMyfZkcYHvzbuBthFDLZ2ESPbhKuZXp4oMbCExIerYHvyhvNkeZoaDSOLRJhnOoIjlzDm7sVtOPkyjOgnU5nQOtu/SwC+atDonH4gaDEC9R1jRqWOtOjk8Ch+1BHFES9d23/cC4bWQUaq3KpHdIsW44BWYGWlaDQHD1jyxqi7gT6KjSqdeSFI9b2nv1OCoNKSW3lsf1Kgp/983ZsxKt1S2MhA34gO2tG+onLD/v3CqwVnHtPyUCd+ZZGu1Q65MdGh+E6nvbUK7etedmMC0Nl7FQvIrLzhsoy5oH19xYBJ+j4aI+7ETP3bFGlOXGXsxJhX0IKNiLhZ93WiFxJtePE40SH7Cl60suBAtmOUfKSvSRTMbfQGPMtAbj0NLI6wrpmJE1znt5pt4vS/gcOKpmR6q5t9CVqevoelwL6WRutAPGG9ljOwZtn2UIEPE2eQp7WenkXkF0bK4CsJQuY8t+DQcAfG84djecudwwQxt0K3vkx8FqEwbC</SharedString>
+    <SharedString md5="zE8Z0QmtxKR5QGfwTSMfkg==">Q1NHUEhTCAAAAAMAKLUv/WBkAiEbAAUAAABBAAAAbgAAABEAAAAeAAAAAAAAANcAAAAcAAAADAMAAMxA9b/S/La/06Kav47c0kASNI9A302tQKqWggvhrZvVuMvbcltaLiisUueJFYryu/fZHgCxCQw/0vy2v7Sgkj/z6zNA45Ejv9i2Bj/nUAI/LATOPlmBSEDO7lK/3tkXvY0HvT9iV2q+iI99P4n3HECFHSJAhsAzQJFe2D93dx1A2Y5YPhjQsj/GPBhA0o/zP11C8jtdPfA/71SpPzVXfb9XHsE/PfQ/P9Oimr+6MvE/pxCAv4JzIz5W+7g/kdM4vxG9Lb27ZMm/YZsPPvJMyb2KHou+Ei35P3yT0T/tVxE/GgYnQKURPzyjyY69FNjxPznIqr61QOa9R/kJQPokWT9/4t0/+WPEvlA0Bj8ZhSxATftiPmfgoD9vijA/QIKXvtZxAUCNLKE/Du0yPw4uKz/RvAo/K8AaQAk7uT+EItU/APdHQALM0j/En6c/Ys3QPmJq7z9T4qs/9XhTQITonj+Vf6hA4C1wQBKvo0CrUZNA8gZoQAHvRUCO3NJAdhZnQOgvQkCbFpRAEjSPQN9NrUBYiqdAG6+HQGple0AGstc/0IJHPwOjWEDYU1RAfjziP1Az2T9VOjdARiM6QN3jDECMZAk/vMq1P3ApWkA9r6k+UykuQIPENkCx1Ec/KXQ7QHFb6T90gro/iERHQJgWPrzaajdAZIw5QJXEwD9yDjpAT3MFQO+25j7H4VFAQrHXP55Dtz+tPzlAXh9GP6K4BT+yPAFABo/hvl2eyj9HzChAk0pDP5EBBkAJCLm+mbWOPtJNHECLarK/T0wXQLeolj3w1TG9PcA7QKhLBT+92Vw/PLnAP4en2L71CiVAeaa2P0t5jL5eqAlAZrKavjNUVb3RhJs/yHHMvcy19Lwc9VA/lR0cvmHnrT/SPju9HWi4PjHJiT+3Dem/+SrdP2VHmz/MQPW/ydEyv3crkz+0dx4/+1OdP9MSMkAZVxJAT+XuP38bGkA824o/KuZcP4lmBkB0zdA/95bgPsqWoD+4tfw/94fYPvk6gT7j+po+9z0iP6Sw/72iyoc+//bZPyUDmDvb2YQ/O+MZQGTys77jkoU/qg8bQGcfXL2T6C1A/Z4zQIMMTzzKqEtAHG7KPyQ5Gz0=</SharedString>
+    <SharedString md5="ztOmD3jLPZK/hBHlmzKSIg==">Q1NHUEhTBwAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAACAPxgAAAAEAAAAMzNbwTMzM78AAMDAMzNbwTMzM78AAMBAMzNbwTMzMz8AAMDAMzNbwTMzMz8AAMBAKVwvQDMzM78AAMDAKVwvQDMzM78AAMBAKVwvQDMzMz8AAMDAKVwvQDMzMz8AAMBAJAAAAAYAAAAAAAAAAgAAAAYAAAAEAAAAAAAAAAUAAAAAAAAABAAAAAUAAAABAAAAAAAAAAUAAAAEAAAABgAAAAUAAAAGAAAABwAAAAMAAAACAAAAAAAAAAMAAAAAAAAAAQAAAAMAAAAGAAAAAgAAAAMAAAAHAAAABgAAAAMAAAABAAAABQAAAAMAAAAFAAAABwAAABAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAgD8YAAAABAAAAClcL0AzMzO/AADAwClcL0AzMzO/AADAQClcL0AzMzM/AADAwClcL0AzMzM/AADAQDMzW0EzMzO/AADAwDMzW0EzMzO/AADAQDMzW0EzMzM/AADAwDMzW0EzMzM/AADAQCQAAAAGAAAAAAAAAAIAAAAGAAAABAAAAAAAAAAFAAAAAAAAAAQAAAAFAAAAAQAAAAAAAAAFAAAABAAAAAYAAAAFAAAABgAAAAcAAAADAAAAAgAAAAAAAAADAAAAAAAAAAEAAAADAAAABgAAAAIAAAADAAAABwAAAAYAAAADAAAAAQAAAAUAAAADAAAABQAAAAcAAAA=</SharedString>
+    <SharedString md5="zxcD6TXhgzf3M2rmIsBkMQ==">Q1NHUEhTCAAAAAMAKLUv/WCoAEENAAIAAAAdAAAAMgAAAA4AAAAYAAAAAAAAAGIAAAAQAAAAXAEAAAN6FL12AA0/txtUPxR2ykDh/tdAz/nqQFvFhQtVKe5Wz2rLSQMAAAB1S4xA6nhjQCf8vUBJl3BAljC1QM/56kDLD0pAXTWGQFJZhUAf34pAsaNaQB/nZkAQv4BAZDS4QPyjb0CT6IlA4f7XQMbEfEBxRnVAWXW4QI6JukAPCcNAITGWQGQ6qUA4q8JA1XV4QHj/sEC1oJtAU3uNQAejyEA2FsVAQ6JBQDzZe0AFDKtAD2BKQBMbckDfI79AzVafQEAPYkAUdspAzdN9QN/vh0BhM0E/TFFKQK0XGkADehS9H3K+P4seBEDO6co/VXb5PwA9kUD9XhVAT+I5QETjhkAsYQ1AegpRPytFfkCZUc0/h6unP0HWgECo1jc/dgANP41D+D9WSMI/9AUsQLcbVD+6MaA/J19OQN4mGkAQK4tA68cuQCtdH0D/FoxAbZcIQC4+CEAZNxBA36YPP3HdHEB/mU1AP47FPzQHAUATGhJAq4EsQInpXT8wyHJAVFQTQGen2D8=</SharedString>
+    <SharedString md5="zyyt5i5fphJZ13IZWpz5Ew==">Q1NHUEhTCAAAAAMAKLUv/WAEBP0WALQgAADIBABCU9u/0vj0v6L1kr8FlZ9AWy2uQBIUo0AFACQAAAA8AAAAhAAAALQAAAAHAAAAAQACAwYDAwAJDQgKCgQGDA0MCwsLCgMJBAgYAAAAKgAAAFQAAAByAAAAt4nqPm8L3T/FoQpAjG0WQLmbIb/gevw/2HCnvqdLtL57Y4q++TiMP0SKAUBHMtK7HL4TP6wk1NoOVL/6+Yg/ljpQvzPJjzy3SM8/WG2gPzZahD+x9E9AYGeGQLdEg0CaBm9A/1NCQDHd/T/yrTBAk/dyQFB6mkDqmmM/Etk2QJf9iUAF/VBAV22ZQCDaiUB1YS5A+z7DP30VfkBc0O8/Qn5bQN8AjT/2QnNAr3COQHuqj0CvHCI/7tRoQKvtXUCvWMQ/D2tBQFGAgj/CV0RAmfCbQPzLekCvklpAKsLMP1VqN0D0U0dATaN1QO+JqkAjpjFAM3yCQE9pj94MlEAMunBAtLP/P2zDGkDlgatAxLqNQL+0OkCS301AON2ZQOyKa0DhoARAR1coQC8/fkBg/h5AIY6XQEc3BEACQU9AjtWDQDwTkUCiQhFAAoNLQFjlY0BZomxAtIseQIESxz+/QRZAgj9fQJwQ4j+7tpZAypY5QG4xMkBWWT9AIw3lPxsWeUChSHNAEQa2P++ElUCqhEFAnA/tP9S2MEAucaI/J3YwQL5/OkDjzStAIuiSQHyo4TYp/0qGMUAColCV1QMQgCJkiTKsAdMFWSHDlwp7CdSr0sdSonJS4IkN/r2wwz71ClkCb2dzzzvUB9GEfYUxCD+VCfuUnDB48vfIvsPA4VT5YJ1cfM5Q76uf+IqX5QEE7TdLaHB0iD/R8b9CpvKskIH+HOxp+2AD1a7Vj0/Y6APDwx/G78/+p9OF6zeP81xxnfe6zULjfekK/3qU/7G9k51u/3/e/JvXB7ucQy8/r3r6xD3Ua6F8HIWv/ycu3jiMeP5qYJWOAwRgqiF1209gCg==</SharedString>
+    <SharedString md5="z5fy5J8dE1baaiPWrLl67Q==">Q1NHUEhTCAAAAAMAKLUv/WAcAd0JAMQMAADgAQCJnMw+WBFfP45kwj8o0KlAl26sQDQReUACAEgAAAAJAAwAAAALBAoIAAAABQMBBwYGDQwIKgAAANqfRkDoPBlAbUdMQC0IXUCRv8g/goCtP4IUg0APYek/h8EgQK8NoUCPuwhAS1BnQJ94PUBiH6xACrEhQE/9TkABHF9AgJR4QCREkUBieU1ARsAsQHm+fEA3D4CAjQNA2eENQCqlVkDn0XJAmAy0PxZjCUD1zhdA7vhmQKNFLECjMU5AJ5yaQIzGTkBv1lZAQqjRLklSUH8KB1ACobC4ARCoMqYybAa4TvJ/mtxlwmCupnLlT8cbi8tH7UmXTieH63Nw+/+gpnO6+UzMj6f1ktMvmyPeApy9o1dvX/Wq55Ltdjk4mn9XhyfOhwODOL57hsKilaAYXwwKsk9ACg==</SharedString>
+    <SharedString md5="0PDNAZOE9MUtdHF9k3tfLg==">Q1NHUEhTCAAAAAMAKLUv/WCIAx0aAAQrAgAAABsAAAAuAAAACwAAABIAAAD8AgAAWgAAAAwAAABEAQAA1Zzbv5WVhL82dRjA3u2iQJw1hUAca6NAAwByAAAAAgAAAA8FDAcQCA0NBgQJAQEOCAoFBAUEMwAAAEUAAABJqEFAQaKXP/rZM7tsfDC+yM70P4LAA0A2ZQ1A1VoMQEJGEkBao+a+4U4/QAEuiz9KxrE//HwdvtYTDb1GPK4/2xJDQDlSCz+z52c/bIMyPsKo2D9y0BhAvS8eP2TdeL/jBks+srquP/VJQb83cxO/Zmzovb3Lcr/xPSk+hdmovDN9Vr8BzQhAoS4NQDNsSb89E0dAWp+VPy7OG0BSmB5ASVkvPgC4SL6N1Bs+SsxBQBgjUD+yiZi+dVAjP8A5RkDmBhi/2X2bP1W9I75/zQJAVir5P8L73j6egw9AEmgKQFneGkCOmw5AYdwXQINMBkDdK7E/PF0DQPtSGEAyjsM/mDfHP7RoakD8KKw+CkmQP2+JD0CtXaUUUnaB4n95ngIGPjxALPl5Pih0P1hXJUAHAktAMJSwP5cIwT7NnkxA7oUfQHlKpz8SBWBAksgUQLPhKj85TdI/Lc7WPzrf9z70zNc/fQiwPyNWE0AC9dA/biICQH0od0BzDQhAHzeIFYVlPxUWcUBq4QBA/J11QH9iBEB3XRFAOYYbQLVVIUDVnNu/pU1+PwaUgb7IbrI/d3kEvIoqWEBCZII9Z+DBP8KFVkAtSgdAMeqFv811G0C6BgVAR9zBvzBXAEAflThAYlQjv9/FSr9OqNA/WxcHP1kLID2HvA9AYzPiPxZ0RD0u8oQ/aSsyQL8lGL+PQzU/Igf1PxFsDL/KssQ+APSpP7Qx6z/sPHM/m39XQETIqj/F+u4/NL9cQANRKkBYQAdA7O10P2iL5j9LIzBAWDCbP2Co8bakjPpRagwwAkIdXR0QuJJZ5vxOFKcTanAK/nU3afXlYtLb8oV8jv1xz5Wn2swc6Lup/BH/L/ru91f3a57ts+N9ZtLD5t+4ysZ3vb644uFyfN4X6U0TF96D4df80D8x8g3avs3Erv/jNdr7/slbgyv+X3pLl372893hsg879N7+6Kjxe33IRW37x9TwCP4=</SharedString>
+    <SharedString md5="0n+vMCfSOGH1JiptWcQ7jA==">Q1NHUEhTCAAAAAMAKLUv/WDoA50kABpN+BE3INyT4aNYouKO8Y27sBA9S15sPWwztB5YCS3szZ23w0I82w0jfmgBK8lySMPPn5hREGOczY3dARABFwERAb24AexlWrH7ebeXsSn2Hn1vrve9R6LZ/aoMi6P4EuN3TXnPQs18N2jAB6lYn5Zl45qcE87d2l2rp+yKXdCPMb29BQcu7xamB9vSupJPy7Mhtt2NS+hlzcGjQYL9TzTtjlNTzo36OeSj0ecau/yKwNG92abnxUp+xM/tM4YCfyHk4o0Xhr7IqPe5z61rgdX+w9v4OsIh/8ZqnxkodUqvuItyVfyR6EXhYNeRzkKfp6DCI/3KwDC8s51RNun2Fbri2lJMXcGjw6ziONSqEWWLkFPAk5cGX6DMIZPXMChAgZHEXbWtb10scVNDVu9TVJNZjqSV2VJtDAzzvMEw3ATDOx/gIhiGEcAwjASG4TAYhn0CS++6ktigPmxegEmpszAX9JENlTGSvycX0JrakYNmYrEtnEvFCKM95ytGJkOk8/LMGG7LEZucn6A45zAhbm8aKZNfMT/jJ1k1HmyyYubkUZK/qRzaE81LbtM0nfFqxLURmMbY7gvB3ARwRjwn9BY/tj3Oj0KvzRemTs87LOVJQqSuIriVg5B++M42ra3Q4naNItU6doDiNcugOcrIrHm+jl0qCP9rRGAT6oFpskAcbzU9HiQiw9Wy0E50pO3IMyGuNcnYZjAT78AM72sDfBwI9rDnlKiM5YSStSjVgrOYhF8EtPkiIfPVKMFaFY/xb3mx1/qt9heS8USOmjpJnIMeFSF1ub+hN2DrOYYmydcxYXnhj++1JqoCTq4fC23zG3Cr/fkg6hZOr26WxNmwEuK6q6n4tKS/09mIzyTI4m4X2Lo0dO1RrKW/aqx4iRVsux5d+RwVlMYjw2rKOED+gUjDrVi3tJEoyIZkEPsTQMZi1exeF6pqPqvJ+QyvsPHfTOBMomvtRsVjw6Bs+wDCA/dAYbXZkoQ6cIjKt4xwvyDmf7zOjiiJ4UtlI6bsmOR4BQldDctGlrGITM/AKOhjpwRaAU9qm8lYPaBi6oG4ofGazNgGdEJqQCdiZm3XS3eOLZgPwHIH0Uo463lJvmoUVM46nelvj578mQZ6ni7XnXwkxpUW5DqSEs6FQL+oPEd/LtUpp8MEEbsOXNtPfPE1kXfvUB0MvwN39u1rV8t8fVwMelND1hPpYnuV9+qRW0FOA43Uwa4YOJcM1hcnkDgXTdz7qty9DZSY1x36/BCGz8OYyd1uDN2/navXy4744hLUiy5pXsnI8YlvInyIUopzyV3vm+ryLTftl7E5vodk9Q2JZGcE9H4yC+q5HFfvqm19YFyGU616XjQOjEuBrbxyZv2fBS/fAiTvQSIbnA6K7puGSy+LEV9HB+tZFIie78GJPiX9KywO/i5Nje52+XEEX68v0oVwsKm25pMl/EmSiuvIHvkWF8HnvRj6lRTsfXjB/K6L+u3ZjtNQlXvPZdgBIBnyp760J0CF0ElKi+6AMvssVIAeLUL6Hy7PT51qX1VF2oUBBQDYAxERgqB63ZjvCPcYgB0=</SharedString>
+    <SharedString md5="1mWJ6zFhgr3KVrtKGblpyQ==">Q1NHUEhTCAAAAAMAKLUv/WBgBN0oAFpUABQ4INqbDqKKJwBQyIpkyAK6vDyaKmd5yZh2s/QRI9MAAeimNrdoJ23TetWbUrxV77vUkMixFiwTjx02AS8BMAH/X5/n0SThM77e7EU+ni12p+VN3ip1lOqqa5dqOJgeik4Cb6sttNR8KBuEDiVQanuFQ7cVSyGOIYWlc4mY+l+QjPcqFeOjeha+iVDLPUlZbBpqafksM0I/feIcL1Ep+yoW09cCQmopW16+ZzHLQ6jUH+Ja9ifl1n+6YvgS6hI8Nw7HlilKb7yAU/PBkhSNA/fOaCIg1eBi00udXXvbBFDkiod3un5AIhLvO/zqtwydzwTYw78YAm27SOQxhU+xOyI421ETnvaMLCrXMqXTw4p5484cPy/U5jr2gdXTiOolgZmWBUsGXnrZOLlGhk11M4OgnQgtt7ki2C4JVAN7uXM0lHrJ1ym28Ddeqb7lGvETEfNuTgE8NuqCvr2qBnWeA6TO8wxhnnfiZqN5nofmeaac59lunmeg2CywF8KOvpfpS1/qAHwjP6ovm9Ty3Dmhznrlqz3NfFwGIJ6LsnF4LyWeh4OM8oR4J76BmfALEDp8wirP7xIFdcqzoT8sXPJiID8fI+l9trsB/0PM9Vlspf5XnBLvQ5Wyi/j1foTrIaPCj1TY9o1Xqh/kOWsji5gvwLOs0zbpL106uRbUlM+zEvGaTY1zdgl1gTeCmxyuVjexHMnbBsf0KRSccR3jpMZyBrrFSja9J+nnB9w4Grdws33RjOwLjEDa3cTQXzpyxAlklrqBq9lfWXU1CkYhnsOI9YecVDcfSyO8gh6mGpSOhG2XVuaie3xe7ivxaNo673nksQVUu7fKSnpk6terUOJ4KzScW8YT38c6kHqqKtqLuGjPkyDsvR/oOKqfi1cStHMPN6Rebodba05nL8kjoaXRllcMNBfxFBcFS25FIrAHuajcHJJ25a1Ef2/llPW6Mh+P0gXIeEmY1l0jwKGXTXxxOm463EZrmsfieuktMTnexIPiG4hG+QCYKPSnBkQHewj8NQCP3rga5qekUR7uyw4HktV7BzLonrtBfweRyXMlYH110MQvYVL5CG9TXIujgh+DtHymqUTtpqjMO8ka32nEFp2iCtULnahwyCLat9KuORu5Jyfigc4BWyWfgpjVy4QifferPy+M5rU+sX93o8s/SHDpafjU/m/H+LU/MX+kdfFxl50+qkjhuVIrvyqEFWcc/PAEMH/+q2SO7yL/IJ+nt5Fo4Y8qSDnrX4d3c/L1ZEyGPIwJ3/vMYXi9Ruppi5BfNFfhYYwZeQxzmP+h6/oukYJvy1DmA/+Kc44mEY57YVrxTa1kLzvKuTgp7JhmWG+7c/pr6Kgr2W0/A+fR9/SCOLjI93fyqHzsy/YwnFCfxGXNty5geSYNHQ9Hdfb/ePQb2Mg8lwuZ4zF+vlyWK7811LrgmK2nyzR9JLz3NZVnnyWi9CeAcfrtU95jkXhqN8vUv9CV541ZxlxtyNQ3mfBqioGRPRx563BymDobP1bXCvL+XFz2k7YMX4UcuA+T6vLCSLWfQuL4ZpNYdt8p1zgSjMf4+4JJr5k0sAmhaOydNE906zjMs1yom0zu1OQUfPFAaEK7g5bjoFCqDo5k24DYJ/f0TupHKPKuU8JzwzdWHYeIaYMgHdpYpoPb0fDp5rG3ZbtgC1gnMSqxg3zW8TLEv7FjY5ut15N1JgeENIEHVe+gQgYA8EEOCO9FQGCzRUxaIgI68UDcZAB2</SharedString>
+    <SharedString md5="2RT0acDD24mKFfZcrzpdzw==">Q1NHUEhTCAAAAAMAKLUv/WAIA90eAJb+7z4woNJw0Z6N7+eanLMDZ3QI8438enikk9My8QAzGGJanc+OcMFrJKPSWgt9f02SOifiZmvnwdHp9QBvTm6B7OAA3QDhANQtryuRdyiy6bHiZjwMB99pCAnxpiQAnl30+hEPL/5EcecJCOx9GwfJkRhj/IoE/BU3v9MwtOdG7sRciZre6ZrcnZvn4DxkrP3IlV/vbVUvVm38tqvtKT+4/G3qR8MK+orE5pUspZ1Zw807INJdiafhUHthPsSOgA/xgfei6YYTYfphhSTlbMkPT+ZFwfAxsc4CCy5PQS8akyx6goaLJBqT2icdT4gs6JhRMljkxIKTfj4BGAbjYe83lzeTQeBl5gBGyqxtsQXDSCkwDDdh+JiElzAML8EwnAOG4TMYhosCbTpMzpHDaMxL0GHtprRsXGOQ6s25q9hr5ktqpBrX00It3YU1AEalg2EfmTWpw9IsdhcsOqPJ3O4SmXYRvq8uBPd4BizinONvQmN9qboMXeGRgU5P2mhy6F2zA9u0vrTOeBYSS0fnsj9jXNJy+piegJl1GC7c2g7h/Kmj46cGfeNk1am9L+RfDxj2mNNe20HhGk2XpQ578tVzVL7eIVfVK6BQ++9BYNxnR0MDiYP3KBY2neYMoRyIa3sPEP7cKuTGu6Zx91qc04Zngteanvj26eAYmGzvxOjKQcCIu1ltF2Wu6zQGipWNVX1oB1w/RbjQ1Sq5H71gWi/w2H9s1j70Rz2z8apbIGs0Dm6AR3El+03EgmYs23BnDm0MZQ+qkWyd7VQ1ZNaLQNRKRKoY1sr1D+iAnrIsMT+5Lk71B3cGh4lSQGOQekuDaswGqyjnESU1ISNdl/oe++4G15qKXNmPQSjIftyeDYCoeyU6TlkKT1XOklXRTS2rDGNJlZnIxIMP4GPWJo6HM5SfW395GtR4mo5ixD3THhRkzb0EqS3INfY2L4pdR6joSHyATbi8cyexa+thI3fXt3ml0sAZUAMd52urvxAkyX1kpGd62+RkNusB1Gj0GaYGMncMGkeBEOqtFQtxniCF0h1i2q77jmhCsjGyYtb7JTItenEQTaxGDuwVkoizM40ZN1zV07QcxnRQL90keuYV/BS+aKn4J6BC/U0zamkT+SkmhBYj4UtfPVE+Kmo0qyHf9LXXXsB7FCvbdK+MWpF+2zj7DjCxHHnFcSi3zF8cFXmcyPikVZ8WcvXerBltQ0Xo+pBtLQas8m27tWQLwnNiOFRk/UbJqt/62IiRFAz2oSljZqO6ZUsNpnjSLqqV/nRlK2xZBwDANxGRe0lCQvndGOBg4nx1DprKRgMIAw==</SharedString>
+    <SharedString md5="2ld8FlWqOLUsILvtlp7x5w==">Q1NHUEhTCAAAAAMAKLUv/WCgAWUUAOannEZgkmsYA9KlUHgh4Goknuki4jBxdvW3iQUlCv6e1zjt4lD5YUOrAQlHEYOA0sQfFejaiTAWi8/2Cb4HvYeDFRjL2iTYf23IjACLAIYAW60Jwjn3knWCWQF85af6okqaUy0b3n9XAmd5Qm2nDUm7w9bgo8/v/rGkQsYqpG4sqig07XHHLQk9EsyFlGHbPkpb5Bbdk525r1HrESxRlPuDQoylUQy7u8ObMRYc8TlrvQZZ3MddLa8rVMLVLEmRyUwkMhSnqHVRqrVm0VqjaRetNVJrfaS1XmqtSQL/SjN50VZ5b9nmKQ/onh2QYR8WKf0nbMSNvvaWP+WpEgC3Cp3MbhvTIScBl1vvFGcKSG5xWN9mimHcfT0M/lIt29ot2E4z6vHlFOKGK9rtA9TwlXyBZ6pxd1OTw49+g0dpXm8km44TeRj3Wa/AHhKrIpv5mTeOlW0MpOQ73oHI/NJsbEzC3ZK1UyUBPoa2187AI1QpGCXwPluj93HZ2T8MmblVGeh4Rajuoef5spanx70wuRnh3+lSCN9dM56apLncUcanKm78BtDwMGpO/gYWOs8V++6gjq/hsF5psnegC18Xf7VuvdodAt/0WyLNm4j+N0ch11pz/gblvigEzK9cosBH/sis4SSgzAdhuLoWexh/2gCfaq+63c4uNuFL0hWY3Y5kfnoxT8TO4RQ/SKv8BXLVV9B2HYys7UR9bY9mQd3LCeleK8NPECr/Zkz6q5kTZ6qTPkBWg9s00bzKMGiLAQXuc1jfiyZvJ1pwsHUSpfYWCcxegSzxHCnM7sagfJoTcyLpmVMQQfgrPG878Rrkyzi+zRU4dxYBBwCD3xW5s+cZL2tCrczOEtpcvhLRAMI=</SharedString>
+    <SharedString md5="2lhhyt5/HZxSmz295i40VA==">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</SharedString>
+    <SharedString md5="4QjUhAx2QpUv5RwVX7Y4dw==">Q1NHUEhTCAAAAAMAKLUv/WDoA9UkAIpM/BE5IF6b4Qc7/vGAXwxMZx42exEgSoxiHNbSPui2K/TrFXGAt107a2Yyv/kpNunpbSlVF8fIoi+ofI0dEwEMARIBULw87J06W50FD6TCvReQM5fkwryODViOTUx7kce4/4VufjqnHQip4rfgps9Bfh1Oz+xWZOxOZMnHBw09D+OSxzsR0Z73IOt5nHJ+ZlHy1y2ct/Jt/Jcr6fmmUOjhJ/otYhD8ccLfEevSfmmgyKsQoDukA7NXybTvK1M8O6yerXLJ7Cen1eAcLZ6UQmm+UumjuTG++po5mpOKSDddkTNrUl726FbZA2g5m0qkX6/YAs5jI5TaagSJLMs/YloZpV7NyC7p2FOELcUwKNsYGCLmkvo8R/sSGzchfAXXXKMkjkATKOOgnIvvLAS7Gg9mxHGIPcRsQDnEUUlasgwEJ8vyBFn+sZKFZFkOkmVZUJblMlmWBQRdiSX8NSRdp8pc8VdNro90wPMFmkwe/xwMzZ/YvUNFobuUJmVr56i6zFeQ7Niq1E3KKGgA2cy7YCLztRb60R3Zd0hheheQ910lbHyEo1gTWqh+DMi4+dBB01hd6g7mRt6OMK4Zgz7b0EnY7cCWviVu627Q35eqTB+Ey92XlNpOnQw9ePJ7utAxRwCG8NfL0utV63RmBsdj/WRcB2dRwzVA0iHcuP8yKfAjsMuOnFK2XoEz9ypK6Sl2WDrB6OY9sGn71RuD3oor6qMxgQc4MqTHrI22mtjB/e7c/NtE7vBX7TTyDl8A0O1jmAOup+bC1b5kf4JT+TjBoQsBanASfQa/ZA3F4bJPrjWH4FwCRW6+7QObjUgVL8DKtksnw62BCr7VkXFWjlSobZA9tahg3U3UPXgFpjKtZCv+laRf86FKercPUVtPWH6qAq3poF3n2clLs0k+OdZwco5CK+3AKmhbaUCcM61jWAWiRlqEI+SjBDcJWb8hzOx0crLPKqlVnpU0+kdLVh96ymUJEflaT/jp3wpX7STKUk/VgHMXcE19IMlOfBQCRNu5hg90h9VQHrjE1EWxf/e6WA4RZmQFvTCcyg07ERy05ut7PIQxqQPhaPKp0fROUKZ6z1POMZAitWYbx657S3GspxX/qULR26LttZ/Yg8BuitMcjZpOTMmthEBpbhWGLFx42+PP67lXsk4ixUKHyRN5MCu5XiLlDVnJQLwmwnWWFfWybEPLG58a/8hCmQDsK4odfyvr7D4mvDt9je+dY+1rlgz3Ijo6ldBzpozr/uuMsf+0Ye0j0rJF3dbMVarexz0xFlkkvMGeC+r8g6gB4gOHo6/qi2svjxeyCbYQvqrgwJnA4KZkvNDYrBefSwPYOkIb5wxD4Au5mhO4M5vHS6AdhITTu5Vz+k4NqiMt5p3tTuOjiLR6tBDrf0iWt2GBzEkUQj1QU8+1V1xeZTV6oxRfj39g33ZC9GaOaL2nG+ZtSRgvZ2I+7U3j33AkPYGVyYc1JZ7B6Ny7PmSdToT1n4F5ozyFx5ug4no8FvvO4OGF8pid0cCJF1GM8x5UY4fjCtOQXsGmEwcAZohYJ0QQZBsk5pNde5ilyR2ahIEw</SharedString>
+    <SharedString md5="41TENz+2QJQGJP54x7aA5A==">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</SharedString>
+    <SharedString md5="5zFNG8QrqgZOZ+ejLozTSA==">Q1NHUEhTCAAAAAMAKLUv/WAIA3UeAIa+7DwwmpvhASLHeqJeUhitH5hjo3EuvwADp2sUfptAX2c4jtf99qOr+EnYOODAglN0kmhpAcRZ5pAnEd25xXbcANcA4QDX22GNLt5SO/cy6o9UDC8lk+eHX3JfvKT7vDX5LGpaJ4zznvCrwTO5Dr4X5vUgkgLCVqMfKzr7oBR8KluADoYU5G5NWk7kR9c5iGZ9BKj0LKZg14Fm+rMt06tAqLiSRKE7mhBzpiUqzogH4YBRvE4FPfO36eK/Bwb/N8bJqVWoVype3W7p51UUimRZ1hEDJZGISHbEp+swSzBx7fIxReSWI9faZJcio6BFPmNF4XdC4fy4h9PJhCFnvL6yue9uci6DGUeWdQxlWW6S5RwAcpIsy0KyLNuQZVlLluWd3d38udXZhiwYHl/LCf1ks5hJ0OIx0wYHSbNDIty6iwnbQBQkns2z85eecV8EZ3hk1uIdKzvfGKp3xSS6g6uQr5y2ne8M6FBUNleM8XQnapO3EGr0sTXvWn4sPhHIgA+Bo/6RbPODXnjOoCvtjl/AW0otDwca9K4XC9/yLTyLnb9nyNJ0TCZv75qFPsUJ7/9eTD9GRsK3RP6+xEl7sk443+qydxycnO9pcOPfcc7RmmivF0V947jvOYrjH0boa7AieS4j+Xt7Xr6jzyMZoX6JZfiEWLTv8CRxrPQXKoGvrpD20NRDBe8QXD+OqJqRwAGBbYqCoK1cxNgFN7zmHUdw60kx0GiUzMxSO75NIkzXkA8os5miTicK4+ZVUJi6BgQhnXf09Cm+qZjJD4nJqBqrX9FIEBt6cfuHaDDbg8vbjIfDQRaQwGdjfZrNUYLj+aczqOfmCk9S6rlYY35OSO0D3tlcwgYaXInkblV6jqT5oM0EtX4va91G8yp7hld9AMPPd9buVsY21+HKfQuHfVjeVH9R8HwKBebVLzSwUt+n5gJ5HipOLBvAB7CftGzNZrTEqSRFZ80kJQKNyHPXVDnGvcbqyonGCntKKPcXvG69LfvwJTaja3jDI5vm8MyBMGC1GIpke1oTYLU+/F5tkdSYkYi3HqX9hFnlo6KU3cWEcNedudKSgQtac27rQ4czGoy3rvXGaA8xo6fHV7CrZWJ+rW7q/xK9O62ezup0OK4Cx365eJuZq+8Ia8xGghm+ezd3at5mdzsoRnJuKb8HRvt2qUgz2aRsrggyjgVoI5umy4b5QlKaC0mZaBiBe2LttUn7UAZd+sHbbYVKv/b53YpNssVf18uoompHxrQXsITRonJYuisHAPRjEvJ6g0CWNwR42TjL2S6+JqZJGAgD</SharedString>
+    <SharedString md5="595HOULT2fXHY0DaK7G9Yg==">Q1NHUEhTCAAAAAMAKLUv/WBUA/UgACpDABA9IGJWY6N9WhVICU1/A+llJg6Zj/fASn+s2g5mfafzuL8u3L00gKK/HvkmlOmfktRDl64cVFYa5iADrfyRAe8A+wDsAFtlXvvvSbf9kH9fSjLtMz2odp1Y1NaOPdhqTlMP6xLKfkUIbEEn4kvEKZO/HFY/JkRwg3H6exSVHm+xvNpycsrjMKv7DwxubzEWfA4XHV6lavAJzeWhh+4ehQmaFxdJ/Qwb9abTyHEcFp7sGt7bQ27eRc34Ulo0uYoffcfiPDyahKx7idLlXHmBNxYyX2Zq+ijf1j6E0vyUwZrWWkB2C14ZREVkKMi67bVJDJOSaEq/ul58MFiTzNzQcEJjCKAi8sl1QRiELi4iOd8gMLonJXZmR1qG8x8pcFoDENRaY9Aa6UlL0Fovaa3NtNZaWuti+wXWgtlLaHATGgrKWXKG+cIcHxexqcesx7c3M4ndUxgg+ZNVoRnAeMpcYBBYLmSDyg2Oy7mOsWsOIDYmvxETYAPi4DG72LpxFGXKuWWWme3nj8UhjCGw2xJJ3LhjyE6cQtpwcbw/GBVZiXhLVvH2d2RfkOXfDe9WERMymeoVbyoeLbcO7brVGrEjyzAMNDP7fsxQ4wxbCndhc1UiPjOUwByunaQzXLAFN24JIGzLvbyvHyhSYAm90nQXThTtMTegdtIYdDnDWOHILMIXgLOb+/Sd+cpp4iHeonJelDlXKnQkO2I7sE9UGW08KQg3clCWOwf1F0gJsv00Oj63tjm0ZIzmU2b1dEW9T3HTvqoLfBVSpYfVQDwIIiOPkexyOEM+TqYN72g2IJzNOfg8V7LXdfvcDLXCvW9HLm5CcDIn4LMvvterYXWmEutYqpXH0RleeQbl2S3iqxET8StpaJfC6j4H3NyvMxK9TU74UA74jg08MbdpMPeKg4GdVmhqn9Xhziiw3x8JETwp77jVjHtjtaa7DEDcli6Nr6GkuHgM/BzJwXgXt0tm7hnTTuP3tO3AYDx0fHAfMRNnMCCEL7nkFmAnnrtg0v0oOXimIYi4YQEsPiAM3o9Rd/uqTCFbATLafn+qXEnEXftRo/GlotLrqALb4hjNOxFDexJG43/oW/sOZPRhqI7sQEFc1+LJ/UhSfCsRD/72DeeB7dpe+qh9zQTXncDc/InV5y+ic/aer4OT+I5PQQ+84RzoehgT1V47DP8MccGdEq04UjXHze4EvipqxLWUpjcjhvimnujnvk68yqXpXpA8+RWbtK8hAHHqkqWnefi+Cmjvb5R+B8Mk7AmeWi43hXEnmweHGvl87O3PvsZ5Pa7q61YhfQ+wRvupqIYTskO6lSroVHvWd5/N003InsiRw5/esNVKhG+f2OeREX3WqvavDq9/v8QFBwCvFDLeg+IC3CTs7BBtTi9EIvLtFaYBhAE=</SharedString>
+    <SharedString md5="6KVT5cP1lCaYZoAYOHUDHA==">Q1NHUEhTCAAAAAMAKLUv/WCsBOUqAMpY+BQ4IJ6bMVMMaI7GPedm8kbwJvL+WR83vy/p17bLimm/KVf7j/BvQTPXW1KKNfUeEuz+cbAqq0SpVQZAAUABQgFaagJmrPeZ0Pth2etW2in1MSSQ+OMog1fDS/y9zkUXo9Ec7a3Hu12zPAjqxxFU555FHSZOxCnSQ4hPnxCs6kne0n6DNszPRX0+EaX2vWIOuAska15lC/a9RM7ORgmfa8ubz5WjysmHmL7gzcEPqIz8rJejHaW46ZROdl7+8sAzaAvJXihRvNE3OZQ9Jxc1bHoPYa4HLCP6lFXJbUygb5vAdTKIFJzAlon3Wjt/tsWfJ4pGPluEpX/fu5MEnfwMVJIncrP7KkgbT116soG4WLhgGcbPinn9K0TM9kHlwDvrjmi0MzR1ppAEdhCTXJuc1JJ5Olfa3eEGriwSm0dmpqv+iKbwRpZiAA3yjeM7U/XgBb8TsJsnG4DwmSgm73CR0e3jw1VmD5YkNP3zNE1X0fTOHt1E07QBmqYzaZquo2laKN9NYHtXZVk9euU+HN23djRXXczeg48TanJJKrD3ioL6YVlwPPEIDU8UwPcuDs8+DVzoCD45P2rJlZeCA8TLaAMfbI607uKW6m9jl/5kJs/m83Jq123W3mfvjMGsKdddGlGdylsdB5qVc+nIbpYy80AzTWe6g9o+saRi25nScAtCTmo8bdP9deL0oDOZ+prDqq5ycbvJrvYcL/Or/iGA0Vbk8rv/PEHtAB1Gb61q6GsZitmMVpZ1kKusS4aA9PAYrEsSdt0cCnx519ZkTWrq9TI6DK4YR8MXXb++tSu4neTjb43Z1z7XC63ODoa75G4o+LmnGMr/6gKA/GjF6otYSh8gVM8FyVLcO0HOXgpE+2NRqfUVCcJ6jln01a50vBKWp4uZ8t7AaNmDKPF1xg+ad09i3POIkOJ0Ire1URXW9yAFhx9eo/pKL9tbUwD9kZ1dS82Nr8FF/GBgxj78VX4IfdsvslqfR6STX+kifh1o3L+JZP2g1/HFdniPyef5lnqhn/gGSIUX41dlLfygpdVPgArwP+/9REAE7wMs9NfHtXoNnVr3hTGxaVD5+8oMx8VsttShBEzvQ6k1LwGpzRVYn9zdU/upuppOVuK4nZNmxLddlzj4/MaHlA3fDI6qrjJ+4JjVqocgZcPOAjb2MR6gbiSUzA0uMsXBTTZvuZ+dekiSjTxihRW70muLVwkquuuGyj44OuWHXpywx1zOcdIf5scuGZPnbMx4LFLfa6VZOoymKw93B+eJENVcjibRp9FpPkuH6WTeol4Fl52P+XT6Izd63uZxq5Y7GvwkOSPfMnmj5sBi6wfkyLMbQC75ARdhP9/l3Y2DbdxGYAdvrLRSlzljEr/hyfOTsMye0Kv7WS7UI2Vm+UI3RTdX6W5/AP0+jNTvRVQZ+njp9I9MbzwINe5rkKPzGpDS3qwn/FjfGK/3yXVxt8JzR8sex7fosaRhr+hXwVM5mf4KBMB5zEFz89PWp+qQfVNL09UYxrkYH8jH+gG3fQTtfDtMJRdFLfIxZOiDIb290FyRWkbU+ZuUsF5kPHlbcV66YJlPxxbgYdM7yMYtKIO+i47JlYCVeg0qzufzYudadsL812LS17HtOGmTJK+TZcTfTbE9gzLUM12i+KwNj//VyfVQF5o8T8/Yc4UMPtwVFX5EbftMUfD+zyeG83Rq8SlhK7fBFN1rqEn1h64p2YtPA7+CHT/CH6j9Qs3TXwDhvZ0Ay+tQ64eRVX+VmQkexcz8aESIbyF06KW4Hl58Kfc4eLzft5j5gG0BBwDskMO5IMf6/+Kg49vSk7a/K0EdrTVhIAw=</SharedString>
+    <SharedString md5="6dFwdr9Fw/mbz7wsXHqp4A==">Q1NHUEhTCAAAAAMAKLUv/WDIApUcABb73z8wmpvGUUicJFAh+NMnxT9wqor8T1jBNyzrIaLAfJ5qKCbU3HxZsxoekA2ShDkQoL41sHvOyQpVuIjes5XXiQzTAMkA1AAIACuPVGW6lKXgoXQEOQGeClcgXvKspOgt3OxdR2Y5Dm+ZzWV6eKE7sB9IUaUKSwrYVLZsPgiI9dJAGbLNeLrH/PHtGZLUzQUzyohogvvHTOi+yWG2lSZtdiZSdk/JajZjJtEODSSzs+CEmGuipO0tINbWSpJgV0o1ymA2O7cjZtAZsG33VyiG1jk3pFnYPzO+QU4ReNTZcoc0wwQwJmCi0gcIUjItYKdUIX0VyurDVjmzFPHnHPmoOU/TSGuaMa31Aq01pyagta7RWq9prbG01gMCB0fq/Edb3feCDn8nT/4OSet6TgD+k9O9W5jJ12WS+JjO5R0F9a1aYH2Lreh5QHCHWsP7lSt0ryT2aJ4KPpSW9R5aJpcbc3oRg8JLVaR4n7XvZ5iN7wl18urR0ws1gS71VXLvU9UPE1j/tfR4ssfpwTm+j4uC3o7w6oBbzyPZ6vC8qq4DgaJ1q5GB83HIO90W0C+BKV3bSHk6wqlNJlH7FZDjs83FbVCkJi8s0PevMDEvSwM9nU3PPkOFdhBGU/6lt/goZoATfQcfWK5nAnvDMgMutrj3F2GlE13tHkXSO4dK+UmLkVRXmOzeNPj2Hs3KX8c4t+nuzDdJNU4E+SMrij8RQ4347S7aBrvKj2vO0zSSrV6yvafl2j8/fnvIy+TVo5sdQomP7DhlzGmatp5TlZXbknBtLmAapw6pbQRa3F5DKfkGZRAfVuX0IqKv02Q7v+MFnnl4sran4+anfDxns2gi1RiJd97hojFXwNJGFWaFdZYi/pQrobb7apjdciyirjHNZBxCCbtLM/coL6DZRp2YVKKGxi9x5643owXn6iBuzi9m/laE8W4Xrsdyivrf2OsYxOPjdL8n0rZkGz4p+6b6fKsd3J3fnsN1EZ7H0eT2DIddzU3zamfWT6+EfHpFxiUUWq+IDdtiL9sb4TB9x5iAl3V1Xli1cisyIx4YvvzdCayXzTjyQ0ixY7tCcHyPp2QS+hvXcotNdPkZn3wiXW6PQC1xNsTrPgr6ugOr9HE4/o5GIXsXeJfXRqBwuSzYuXKSHwJj/toeiPvY8OA9FC+3pYfD4yntDeWqxA5PRTmKJuqxTwEEADMLpSbwe0NCmVhhGkAY</SharedString>
+    <SharedString md5="9vsjmz5JjvXACfdfUim2dA==">Q1NHUEhTCAAAAAMAKLUv/WAcAf0JAPQMAADgAQDqYyLAbWrivy0w5L8wR0FAyg9DQJVbVkACAEgAAAAIAAAABwAAAAUECQAAAAwAAAAGAwwKDQsqAAAAb9VNPrz33T959ThASKUjP1bAuT/e+Tq/AsGfv8ctmb9USzRAz8oHQDNE0b/2Kh8/01+pP0Omsz8GHkQ+LjEEQIsopz//BjRAqP52PnhxOUAapBo+nscWQJ2yCL9/p+8+eA5VQAT8eT//2J6/WXjnP0HRUz+LEai/o9rcP/0UBUAg+SA+KTiOP372L0Cm2ki/RagBm4iUR0k5azACgtkYDxDIQVQZNgM0njrd3mamwZW4S8XUgi957verj96XP3mzlu3tz/WD9/7Z16XOw59x+TBhBe8W5vkyeDwqbm/wuZdXF/u3jpN+GHUfvtDf5nd2iDXQ/3L7b15AP8gzAT4=</SharedString>
+    <SharedString md5="+Pji7N/a+lC5eb8Vjg2+nw==">Q1NHUEhTBwAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAACAPxgAAAAEAAAAzcxcwTMzM7+amZnAzcxcwTMzM7+amZlAzcxcwTMzMz+amZnAzcxcwTMzMz+amZlA16MwQDMzM7+amZnA16MwQDMzM7+amZlA16MwQDMzMz+amZnA16MwQDMzMz+amZlAJAAAAAYAAAAAAAAAAgAAAAYAAAAEAAAAAAAAAAUAAAAAAAAABAAAAAUAAAABAAAAAAAAAAUAAAAEAAAABgAAAAUAAAAGAAAABwAAAAMAAAACAAAAAAAAAAMAAAAAAAAAAQAAAAMAAAAGAAAAAgAAAAMAAAAHAAAABgAAAAMAAAABAAAABQAAAAMAAAAFAAAABwAAABAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAgD8YAAAABAAAANejMEAzMzO/mpmZwNejMEAzMzO/mpmZQNejMEAzMzM/mpmZwNejMEAzMzM/mpmZQM3MXEEzMzO/mpmZwM3MXEEzMzO/mpmZQM3MXEEzMzM/mpmZwM3MXEEzMzM/mpmZQCQAAAAGAAAAAAAAAAIAAAAGAAAABAAAAAAAAAAFAAAAAAAAAAQAAAAFAAAAAQAAAAAAAAAFAAAABAAAAAYAAAAFAAAABgAAAAcAAAADAAAAAgAAAAAAAAADAAAAAAAAAAEAAAADAAAABgAAAAIAAAADAAAABwAAAAYAAAADAAAAAQAAAAUAAAADAAAABQAAAAcAAAA=</SharedString>
+    <SharedString md5="+3tlYUoNOna53+v3WTkMcg==">Q1NHUEhTCAAAAAMAKLUv/WBMAnUZALbyxEFAnlJjWTtMPqctyoMOSMacENiWOSC97BkLI7BZva/THhYkwQRXF7rEAA8UwFykvZtclh+gwb1HxwY4Cug9hkaADLAAsgC5AIOX6iLgctUQB0JC/YQj21+byjf1GDwXItelGKm9KNZ6FCrLJ3kiOIo5wCsxUjrRgK6vaV14mRCc7kK1r2YTz8zC04FA8d2osHnYW+GFMN2+JWKnK8BlL+Vi/RkBRO3GDoz/kNU5G1iHrOeeOo5IiEg8oeJZlQJwy7BAgO0MJDh2xSFVVZdjYO6BYnTnQ/3ZeFVScYQ51Y1HsDDnYjfn7CDnzM1FOWdkzvlGzlnnnAEE8HYs76u/5AZBQ4GGwMWxoeIouMGD5I1GHF697KsLkzaOpKU67o4SvtHFaj1RrIbybd2XFdSIQM5sqUqLe4xY80szPd6pElztNXh3EUthNBpCMTort+ktZP0DGNgnv4R0Nxl/CZhDix2J/3T1cqrDqd7SoHwQKh+vwQSoQYAtPUkT8U0j2M6ExORpdzKcwFjik/7S3MPQlFarZt3qK9Z04ro01k6Kk8jhRFfIQt1r2v1bDWeMbjaW3LSlJBk8XalXNp1ehJcLy2T+QPPsqWdW+zlZ22hKJu3hl6Edwzr9BzI+GiqIMDbqkXWogvZ1adiYdu4heoA6H3tKndPHQ+f7lna3pV5M6CodJroubgNbSMvTb5AHXqArgyZMIjqWV9SRL+RcQZ2hDjLLgtHasHrwx/VEe3tviylLNFcJg/7it2I7n5DRQpDc3ei0ZusaTO0yUItuYaVsO5kAYKRaEb5ulXaRGdbbbbPdcE5rl5vKOBs6uG/VFLkXobao9DO+49fsOHqZtuj7nne2J3E3TKJ63luT79Ho8jJHGdfGObrfDKebhVF4lGHgxdhY8bLogK85FR9NAHStoeenoFQHkuTwbHfOXagQO5gRqW8ofd682vCzPdZvAVduYgH0YBYsL8fd+gWsEecBJ+9YqtXxmse/fRSiUVi8yIGtp78nQb0UFvQjLB7wj6EsG1oW1XZ9bnhxyEDZfFmstoSrF3AHAOtBMZGbRDzgKtcII/wdYijTz7LTAMI=</SharedString>
+    <SharedString md5="/hTNd9N8InN9IgwRs2R7EA==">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</SharedString>
+    <SharedString md5="/+axA9DtXyBbyBqTaFiG5Q==">Q1NHUEhTCAAAAAMAKLUv/WAEAM0DAHJEEBvApzHQ1/sMjX9S3w7TvAqP2aaodwu3WwNISAGYrKldXNRFoKb4g1GWyMFkTa1P0t0ma896TXe/Ggt/8BP/8AMBGAAgkxcEXxEcFQAkgBYAB5A3lY0dAje2AyFAdi8ovuZNwQZI2KrBzgfAvac6w82sZ2ZhAGE=</SharedString>
+  </SharedStrings>
+</roblox>

@@ -1,0 +1,163 @@
+{
+ "id": "1798403939281",
+ "name": "Spider",
+ "hive": 0,
+ "made": "2026-12-27T14:38:59.2814418-06:00",
+ "ms": 11158,
+ "events": [
+  {
+   "ms": 200,
+   "key": "space",
+   "down": true
+  },
+  {
+   "ms": 359,
+   "key": "space",
+   "down": false
+  },
+  {
+   "ms": 448,
+   "key": "d",
+   "down": true
+  },
+  {
+   "ms": 907,
+   "key": "d",
+   "down": false
+  },
+  {
+   "ms": 1099,
+   "key": "w",
+   "down": true
+  },
+  {
+   "ms": 1356,
+   "key": "d",
+   "down": true
+  },
+  {
+   "ms": 1361,
+   "key": "w",
+   "down": false
+  },
+  {
+   "ms": 2261,
+   "key": "d",
+   "down": false
+  },
+  {
+   "ms": 2562,
+   "key": "e",
+   "down": true
+  },
+  {
+   "ms": 2646,
+   "key": "e",
+   "down": false
+  },
+  {
+   "ms": 3470,
+   "key": "space",
+   "down": true
+  },
+  {
+   "ms": 3567,
+   "key": "space",
+   "down": false
+  },
+  {
+   "ms": 3619,
+   "key": "space",
+   "down": true
+  },
+  {
+   "ms": 3686,
+   "key": "space",
+   "down": false
+  },
+  {
+   "ms": 4168,
+   "key": "space",
+   "down": true
+  },
+  {
+   "ms": 4233,
+   "key": "space",
+   "down": false
+  },
+  {
+   "ms": 5880,
+   "key": "d",
+   "down": true
+  },
+  {
+   "ms": 6265,
+   "key": "d",
+   "down": false
+  },
+  {
+   "ms": 8417,
+   "key": ".",
+   "down": true
+  },
+  {
+   "ms": 8503,
+   "key": ".",
+   "down": false
+  },
+  {
+   "ms": 8773,
+   "key": ".",
+   "down": true
+  },
+  {
+   "ms": 8848,
+   "key": ".",
+   "down": false
+  },
+  {
+   "ms": 9116,
+   "key": ".",
+   "down": true
+  },
+  {
+   "ms": 9208,
+   "key": ".",
+   "down": false
+  },
+  {
+   "ms": 9486,
+   "key": ".",
+   "down": true
+  },
+  {
+   "ms": 9573,
+   "key": ".",
+   "down": false
+  }
+ ],
+ "haste": [
+  {
+   "ms": 0,
+   "haste": 1,
+   "speed": 31.9
+  },
+  {
+   "ms": 1533,
+   "haste": 0,
+   "speed": 31.9
+  },
+  {
+   "ms": 2937,
+   "haste": 1,
+   "speed": 31.9
+  },
+  {
+   "ms": 7155,
+   "haste": 0,
+   "speed": 31.9
+  }
+ ],
+ "watched": true,
+ "cannon": 1
+}
