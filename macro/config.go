@@ -54,6 +54,7 @@ type Config struct {
 	SavePoints bool                `json:"savePoints"` // поправляться по земле на ходу, см. recall.go
 	Trail      bool                `json:"trail"`      // рисовать маршрут поверх игры
 	Discord    bool                `json:"discord"`    // показывать в профиле Discord, что делает макрос, см. presence.go
+	Rejoin     bool                `json:"rejoin"`     // заходить в игру снова и занимать улей, если выкинуло, см. rejoin.go
 	Update     bool                `json:"update"`     // ставить новые версии самому, см. update.go
 	Balloon    string              `json:"balloon"`    // когда сдавать шар у улья: timer, always, never
 	BalloonMin int                 `json:"balloonMin"` // раз во сколько минут
@@ -69,7 +70,7 @@ type Config struct {
 }
 
 func defaults() Config {
-	c := Config{Built: true, Pattern: "natro", Size: 0, Speed: 28, BagFull: 95, MaxMin: 10, Sprinkler: 1, SprCount: 1, UseTool: true, Dodge: true, Share: true, Trail: true, Discord: true, Update: true, SavePoints: true, Balloon: "timer", BalloonMin: 10, Respawn: 8, Routes: []string{}, Tokens: true, TokenCam: true, Planters: planterDefaults(), Collect: collectDefaults(), Quests: questDefaults()}
+	c := Config{Built: true, Pattern: "natro", Size: 0, Speed: 28, BagFull: 95, MaxMin: 10, Sprinkler: 1, SprCount: 1, UseTool: true, Dodge: true, Share: true, Trail: true, Discord: true, Update: true, Rejoin: true, SavePoints: true, Balloon: "timer", BalloonMin: 10, Respawn: 8, Routes: []string{}, Tokens: true, TokenCam: true, Planters: planterDefaults(), Collect: collectDefaults(), Quests: questDefaults()}
 	for i := range c.Slots {
 		c.Slots[i].Sec = 60
 	}

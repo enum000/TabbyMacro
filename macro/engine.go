@@ -203,6 +203,7 @@ type Engine struct {
 	swung    swing                // на сколько камеру повернул человек
 	righting bool                 // макрос как раз возвращает её
 	hands    int                  // сколько раз возвращал
+	joins    int                  // сколько раз подряд заходил в игру снова, см. rejoin.go
 	numb     bool                 // чужие движения мыши от своих не отличить
 	turnedAt time.Time            // когда поворачивалась камера
 
@@ -688,19 +689,9 @@ func (e *Engine) reset(cfg Config) error {
 	e.set(func(s *State) {
 		s.Move, s.stoodAt = "Жду, пока персонаж появится у улья", time.Time{}
 	})
-	was := e.hiveHint() != noHint
-	for _, k := range []Key{KeyEsc, KeyR, KeyEnter} {
-		if err := e.tap(k); err != nil {
-			return err
-		}
-		if err := e.sleep(350 * time.Millisecond); err != nil {
-			return err
-		}
-	}
-	if err := e.comeBack(was, time.Duration(cfg.Respawn)*time.Second); err != nil {
+	if err := e.respawn(cfg); err != nil {
 		return err
 	}
-	e.forgetSwing()
 	found := e.want("hint")
 	defer found()
 	for i := 0; e.hint() == noHint && !e.trading(); i++ { // у улья вверху синяя подсказка или красная, если он уже делает мёд
@@ -727,6 +718,24 @@ func (e *Engine) reset(cfg Config) error {
 	}
 	found()
 	return e.settle()
+}
+
+// respawn — сам ресет: меню Roblox и ожидание, пока персонаж появится.
+func (e *Engine) respawn(cfg Config) error {
+	was := e.hiveHint() != noHint
+	for _, k := range []Key{KeyEsc, KeyR, KeyEnter} {
+		if err := e.tap(k); err != nil {
+			return err
+		}
+		if err := e.sleep(350 * time.Millisecond); err != nil {
+			return err
+		}
+	}
+	if err := e.comeBack(was, time.Duration(cfg.Respawn)*time.Second); err != nil {
+		return err
+	}
+	e.forgetSwing()
+	return nil
 }
 
 // settle: персонаж только что появился у улья после ресета. Ставит камеру и открывает меню со скоростью.
@@ -1919,7 +1928,7 @@ func (e *Engine) Start() error {
 			}
 			switch {
 			case err == nil:
-				badHive, badField, lost = 0, 0, 0
+				badHive, badField, lost, e.joins = 0, 0, 0, 0
 				if r == queued { // поле по желанию квеста очередь не двигает
 					n++
 				}
@@ -1945,6 +1954,16 @@ func (e *Engine) Start() error {
 				e.keep("после ресета.png")
 				if badHive == 1 || badHive == maxBad-1 {
 					e.mishap("nohome", false, e.scene())
+				}
+				if cfg.Rejoin {
+					if err := e.regain(cfg, badHive > 1); errors.Is(err, errFocus) || errors.Is(err, errMoved) {
+						e.releaseAll()
+						if err := e.awaitGame(); err != nil {
+							return err
+						}
+					} else if err != nil {
+						return err
+					}
 				}
 				e.say("Ресет не сработал, пробую ещё раз")
 			case errors.Is(err, errOff):
@@ -1975,7 +1994,9 @@ func (e *Engine) Start() error {
 				e.keep("пыльца не прибавляется.png")
 				e.say("Пыльца не прибавляется, начинаю круг заново")
 			default:
-				return err
+				if back := e.cameBack(cfg, err); back != nil {
+					return back
+				}
 			}
 		}
 	})

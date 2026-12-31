@@ -36,19 +36,20 @@ type trod struct {
 }
 
 type onMap struct {
-	s      *sim
-	w      *bss.World
-	b      *bss.Body
-	hive   bss.Vec
-	corner bss.Vec
-	last   time.Time
-	space  bool
-	e      bool
-	dead   bool
-	path   []trod  // где был, раз в 100 мс
-	fast   float64 // во сколько раз скорость не та, что в меню; 0 — та
-	kicks  []kick  // толчки: сдвигают персонажа, когда он стоит на земле
-	drops  int     // сколько раз падал с высоты больше прыжка
+	s        *sim
+	w        *bss.World
+	b        *bss.Body
+	hive     bss.Vec
+	corner   bss.Vec
+	last     time.Time
+	space    bool
+	e        bool
+	dead     bool
+	spawnYaw float64 // куда смотрит тот, кто появился без улья
+	path     []trod  // где был, раз в 100 мс
+	fast     float64 // во сколько раз скорость не та, что в меню; 0 — та
+	kicks    []kick  // толчки: сдвигают персонажа, когда он стоит на земле
+	drops    int     // сколько раз падал с высоты больше прыжка
 }
 
 func bssWorld(t testing.TB) *bss.World {
@@ -145,7 +146,10 @@ func (m *onMap) step() {
 	}
 	if m.dead {
 		m.dead = false
-		b.Put(m.hive.R, m.hive.A, m.hive.H+1)
+		if b.Put(m.hive.R, m.hive.A, m.hive.H+1); s.homeless {
+			b.Put(-87, -82, 1.5)
+			s.yaw = m.spawnYaw
+		}
 	}
 	if !s.flying.IsZero() && !b.Flying() && !b.Fire() { // E сработала у пушки
 		s.flying = time.Time{}

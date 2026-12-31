@@ -43,6 +43,12 @@ type meadow struct {
 	rings   []*lying      // зелёные круги; что в них упало, поймает тот, кто внутри
 	sky     time.Duration // как часто падают
 	skyAt   time.Duration
+	aims    []*lying      // мишени Precise Bee: по ним надо пробежать
+	hunt    time.Duration // как часто пчела их кладёт
+	huntAt  time.Duration
+	mark    lying // где стоит Precise Mark
+	markOn  time.Duration
+	markBy  time.Duration // сколько из этого времени персонаж был рядом
 	took    time.Duration // сколько макрос думает над снимком
 	dull    float64       // какая доля находок слабая
 	rest    time.Duration // и сколько отдыхает
@@ -158,6 +164,29 @@ func (m *meadow) Sleep(d time.Duration) {
 				m.rings = append(m.rings, &lying{kind: k, x: x, z: z, until: m.now.Add(time.Duration(i)*400*time.Millisecond + tokenKinds[k].life)})
 			}
 		}
+		if m.hunt > 0 && m.at >= m.huntAt { // две ближе, фиолетовая дальше всех
+			m.huntAt = m.at + m.hunt
+			for i, far := range []float64{12 + m.rnd.Float64()*8, 18 + m.rnd.Float64()*8, 28 + m.rnd.Float64()*8} {
+				s, c := math.Sincos(m.rnd.Float64() * 2 * math.Pi)
+				k := kindTarget - btoi(i == 2)
+				m.born[k]++
+				m.aims = append(m.aims, &lying{kind: k, x: clamp(m.x+far*s, m.fx-40, m.fx+40), z: clamp(m.z+far*c, m.fz-30, m.fz+30), until: m.now.Add(4500 * time.Millisecond)})
+			}
+		}
+		m.aims = slices.DeleteFunc(m.aims, func(l *lying) bool {
+			if !l.fixed && math.Hypot(l.x-m.x, l.z-m.z) < targetOut {
+				if m.got[l.kind]++; l.kind == kindPrecise {
+					m.mark = lying{x: l.x, z: l.z, until: m.now.Add(preciseLong)}
+				}
+				return true
+			}
+			return !l.fixed && !m.now.Before(l.until)
+		})
+		if m.now.Before(m.mark.until) {
+			if m.markOn += q; math.Hypot(m.mark.x-m.x, m.mark.z-m.z) < preciseWide {
+				m.markBy += q
+			}
+		}
 		up := m.rings[:0]
 		for _, l := range m.rings {
 			if l.fixed || m.now.Before(l.until) {
@@ -210,6 +239,14 @@ func (m *meadow) find(p snap) ([]token, error) {
 		}
 		c := &ring{r + m.rnd.NormFloat64()*.5, a + m.rnd.NormFloat64()*.5, starRing, q.kind, .8}
 		out = append(out, token{q.kind, .8, c.box(l), c})
+	}
+	for _, q := range m.aims {
+		r, a := spinBy(q.x-m.x, q.z-m.z, -m.yaw)
+		if x, y := l.screen(r, a, 0); m.rnd.Float64() < .3 || !image.Pt(int(x), int(y)).In(p.at) || covered(l.size, x, y) || a < -28 {
+			continue
+		}
+		c := &ring{r + m.rnd.NormFloat64()*.3, a + m.rnd.NormFloat64()*.3, targetOut, q.kind, .6}
+		out = append(out, token{q.kind, .6, c.box(l), c})
 	}
 	return out, nil
 }
@@ -377,7 +414,7 @@ func TestTokenList(t *testing.T) {
 	c := defaults()
 	c.TokenLevel = map[string]int{"balloon": 3, "coconut": 0, "нет такого": 2}
 	c.fix()
-	if got := strings.Join(c.TokenOrder[:5], " "); got != "tokenlink inspire starshower balloon babylove" || len(c.TokenOrder) != len(tokenKinds) {
+	if got := strings.Join(c.TokenOrder[:8], " "); got != "tokenlink inspire precise starshower bullseye target balloon babylove" || len(c.TokenOrder) != len(tokenKinds) {
 		t.Errorf("%d: %s", len(c.TokenOrder), got)
 	}
 	if len(c.TokenLevel) != 1 || c.tokenLevel("coconut") != tokNever || c.tokenLevel("balloon") != tokTake {
@@ -426,6 +463,51 @@ func TestGatherRings(t *testing.T) {
 	t.Logf("без кругов: звёзд %.0f%%, кокосов %.0f%%, токенов %d; с кругами: %.0f%%, %.0f%%, %d", s0*100, n0*100, t0, s1*100, n1*100, t1)
 	if s1 < .25 || s1 < s0*3 || n1 < n0*1.3 || t1*10 < t0*7 {
 		t.Error("круги не ловит или из-за них забыл про токены")
+	}
+}
+
+// Пробегает по мишеням Precise Bee, потом держится у метки, а токены при этом собирает почти как раньше.
+func TestGatherTargets(t *testing.T) {
+	t.Parallel()
+	count := func(on bool, pattern string) (purple, orange, by float64, tokens int) {
+		var a, b, c, d int
+		var x, y time.Duration
+		for seed := range int64(2) {
+			m := newMeadow(70 + seed)
+			m.hunt = 9 * time.Second
+			m.farm(t, 2*time.Minute, func(c *Config) {
+				c.Pattern = pattern
+				if !on {
+					c.TokenLevel["precise"], c.TokenLevel["bullseye"] = tokNever, tokNever
+				}
+			})
+			a, b, c, d = a+m.got[kindPrecise], b+m.born[kindPrecise], c+m.got[kindTarget], d+m.born[kindTarget]
+			x, y = x+m.markBy, y+m.markOn
+			got, _ := m.total()
+			tokens += got - m.got[kindPrecise] - m.got[kindTarget]
+		}
+		return float64(a) / float64(b), float64(c) / float64(d), x.Seconds() / max(1, y.Seconds()), tokens
+	}
+	for _, pattern := range []string{"snake", "smart"} {
+		p0, o0, b0, t0 := count(false, pattern)
+		p1, o1, b1, t1 := count(true, pattern)
+		t.Logf("%s. Не бегает: фиолетовых %.0f%%, оранжевых %.0f%%, у метки %.0f%%, токенов %d; бегает: %.0f%%, %.0f%%, %.0f%%, %d", pattern, p0*100, o0*100, b0*100, t0, p1*100, o1*100, b1*100, t1)
+		if p1 < .55 || o1 < .75 || b1 < b0+.15 || t1*10 < t0*7 {
+			t.Error("мишени не собирает или из-за них забыл про токены")
+		}
+	}
+}
+
+// Мишень, которая не гаснет, это что-то другое: пробежал пару раз и бросил.
+func TestGatherTargetStuck(t *testing.T) {
+	t.Parallel()
+	m := newMeadow(8)
+	m.aims = []*lying{{kind: kindPrecise, x: m.fx + 8, z: m.fz + 8, fixed: true}, {kind: kindTarget, x: m.fx - 9, z: m.fz + 2, fixed: true}}
+	m.farm(t, 2*time.Minute, nil)
+	got, born := m.total()
+	t.Logf("собрал %d из %d", got, born)
+	if got*4 < born {
+		t.Error("застрял на мишени")
 	}
 }
 
@@ -644,6 +726,36 @@ func TestRingsReal(t *testing.T) {
 		}
 		if seen < (len(c.at)+1)/2 || len(list) > len(c.at)+1 || c.at == nil && len(list) > 0 {
 			t.Errorf("%s: нашёл %d из %d, всего %d", c.name, seen, len(c.at), len(list))
+		}
+	}
+}
+
+// Мишени Precise Bee на настоящем снимке: две фиолетовые, они заходят друг на друга, и четыре оранжевые.
+// На снимках без них ничего похожего нет.
+func TestTargetsReal(t *testing.T) {
+	t.Parallel()
+	for name, want := range map[string]map[int][][2]float64{
+		"targets":  {kindPrecise: {{45, 25}, {51, 26}}, kindTarget: {{48, 8}, {23, 3}, {30, 0}, {5, 2}}},
+		"stars":    {},
+		"coconuts": {},
+		"tokens":   {},
+		"mantis":   {},
+	} {
+		img := shotOf(t, "testdata/"+name+".jpg")
+		pitch := camPitch
+		if name == "targets" { // у этого игрока другая чувствительность мыши
+			pitch = 66
+		}
+		list, all, seen := targets(img, lens{img.Rect.Size(), pitch}), 0, 0
+		for _, at := range want {
+			all += len(at)
+		}
+		for _, q := range list {
+			t.Logf("%s: %s в %.0f, %.0f, %.2f", name, shortToken(q.kind), q.ring.right, q.ring.ahead, q.sure)
+			seen += btoi(slices.ContainsFunc(want[q.kind], func(a [2]float64) bool { return math.Hypot(q.ring.right-a[0], q.ring.ahead-a[1]) < 1.5 }))
+		}
+		if seen < all-1 || len(list) > all { // одну, под пчёлами, видно еле-еле
+			t.Errorf("%s: нашёл %d из %d, всего %d", name, seen, all, len(list))
 		}
 	}
 }

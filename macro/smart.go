@@ -3,6 +3,7 @@ package main
 import (
 	"math"
 	"slices"
+	"time"
 )
 
 // Умный рисунок. Готовых углов у него нет: каждый раз макрос выбирает, куда идти дальше. Он помнит, где на поле давно
@@ -23,16 +24,18 @@ func wiseRound(size int) float64 { return min(wiseMost, 8+4*float64(size)) }
 
 // wise — что макрос помнит о поле. Середина в спринклере, координаты те же, что у gatherer.
 type wise struct {
-	r    float64 // дальше этого от спринклера не ходить
-	n    int     // клеток от середины до края
-	been []float64
-	warm []float64
-	at   []float64 // когда считалось warm
-	ok   func(x, y float64) bool
+	mx, my float64 // пока стоит Precise Mark, ходит вокруг неё, а не вокруг спринклера
+	mr     float64
+	r      float64 // дальше этого от спринклера не ходить
+	n      int     // клеток от середины до края
+	been   []float64
+	warm   []float64
+	at     []float64 // когда считалось warm
+	ok     func(x, y float64) bool
 }
 
 func newWise(r float64, ok func(x, y float64) bool) *wise {
-	w := &wise{r: r, n: int(math.Ceil((r + tokMargin) / wiseCell)), ok: ok}
+	w := &wise{r: r, n: int(math.Ceil((r + tokMargin + targetFar) / wiseCell)), ok: ok}
 	all := (2*w.n + 1) * (2*w.n + 1)
 	w.been, w.warm, w.at = make([]float64, all), make([]float64, all), make([]float64, all)
 	for i := range w.been {
@@ -84,10 +87,18 @@ func (w *wise) heat(i int, now float64) float64 {
 	return w.warm[i] * math.Exp((w.at[i]-now)/wiseWarm)
 }
 
+// off — насколько место далеко от середины круга, в котором макрос ходит: 1 на самом его краю.
+func (w *wise) off(x, y float64) float64 {
+	if w.mr > 0 {
+		return math.Hypot(x-w.mx, y-w.my) / w.mr
+	}
+	return math.Hypot(x, y) / w.r
+}
+
 // worth — сколько пользы в клетке: отросшая пыльца, которой у спринклера больше, и токены.
 func (w *wise) worth(i int, been, now, most float64) float64 {
 	x, y := w.spot(i)
-	k := math.Hypot(x, y) / w.r
+	k := w.off(x, y)
 	if k > 1.3 {
 		return 0
 	}
@@ -113,7 +124,7 @@ func (w *wise) plan(x, y, dx, dy, pace, now float64) []stop {
 		for i := range been {
 			u, v := w.spot(i)
 			far := math.Hypot(u-x, v-y)
-			if math.Hypot(u, v) > w.r || far < 7 || far > 30 || !w.ok(u, v) {
+			if w.off(u, v) > 1 || far < 7 || far > 30 || !w.ok(u, v) {
 				continue
 			}
 			mark++
@@ -135,7 +146,10 @@ func (w *wise) plan(x, y, dx, dy, pace, now float64) []stop {
 				best, bx, by = q, u, v
 			}
 		}
-		if math.IsInf(best, -1) { // со всех сторон зоны: вернуться к спринклеру
+		if math.IsInf(best, -1) { // со всех сторон зоны: вернуться к спринклеру или к метке
+			if w.mr > 0 {
+				return append(out, stop{w.mx, w.my, 0})
+			}
 			return append(out, stop{0, 0, 0})
 		}
 		far := math.Hypot(bx-x, by-y)
@@ -200,7 +214,15 @@ func (h *gatherer) clock() float64 { return h.last.Sub(h.born).Seconds() }
 
 // ahead — путь умного рисунка: откуда вышел, а дальше следующие углы.
 func (h *gatherer) ahead() []stop {
-	return append([]stop{{h.x, h.y, 0}}, h.wise.plan(h.x, h.y, h.dx, h.dy, h.e.pace(), h.clock())...)
+	h.wise.mx, h.wise.my, h.wise.mr = h.mark.x, h.mark.y, 0
+	if h.e.g.Now().Before(h.mark.until) {
+		h.wise.mr = preciseWide - 3
+	}
+	path := append([]stop{{h.x, h.y, 0}}, h.wise.plan(h.x, h.y, h.dx, h.dy, h.e.pace(), h.clock())...)
+	if math.Hypot(path[1].x-h.x, path[1].y-h.y) < 4.5 { // идти некуда: постоять и посмотреть снова
+		path[1].wait = 200 * time.Millisecond
+	}
+	return path
 }
 
 // --- в каком порядке собирать ---

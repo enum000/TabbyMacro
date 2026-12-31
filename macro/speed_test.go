@@ -438,3 +438,50 @@ func TestStatsAgain(t *testing.T) {
 		t.Errorf("скорость %v %v: %q", v, ok, e.State().Log)
 	}
 }
+
+// Скорость видна и там, где слова в списке другие: Roblox перевёл игру или шрифт поменяли. На обычных снимках строка та же самая.
+func TestPlayerRow(t *testing.T) {
+	seen := 0
+	for _, name := range []string{"stats.png", "stats2.png", "sent.png", "white.png", "fast1.png", "fast2.png", "quests.png", "quests-light.png"} {
+		img := menuShot(t, name)
+		v, top := readSpeed(img)
+		row := playerRow(img)
+		if row >= 0 && row != top {
+			t.Errorf("%s: по устройству списка строка %d, а по слову %d", name, row, top)
+		}
+		if row < 0 {
+			t.Logf("%s: раздел виден не целиком, по слову %d", name, top)
+			continue
+		}
+		seen++
+		other := crop(img, img.Bounds()) // то же меню с другими словами
+		for _, y := range statRows(other) {
+			for x := 4; x < 262; x++ {
+				for dy := range rowH {
+					c := color.RGBA{203, 219, 242, 255}
+					if dy > 8 && dy < 24 && (x*7+y*3+x*x/9)%11 < 3 && x < 150 {
+						c = color.RGBA{10, 10, 14, 255}
+					}
+					other.SetRGBA(other.Rect.Min.X+x, y+dy, c)
+				}
+			}
+		}
+		if _, y := readSpeed(other); y >= 0 {
+			t.Fatal(name, "слово не закрасилось")
+		}
+		y := playerRow(other)
+		if y != top || rowNumber(other, y) != v {
+			t.Errorf("%s: с другими словами строка %d, а надо %d", name, y, top)
+			continue
+		}
+		learnLabel(other, y)
+		one := other.SubImage(image.Rect(other.Rect.Min.X, y-3, other.Rect.Max.X, y+rowH+3)).(*image.RGBA)
+		if got, at := readSpeed(one); got != v || at != y {
+			t.Errorf("%s: одну строку не узнал: %v %d", name, got, at)
+		}
+		ownLabel.Store(nil)
+	}
+	if seen < 3 {
+		t.Error("проверено снимков всего", seen)
+	}
+}

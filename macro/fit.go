@@ -231,6 +231,15 @@ func (g *fitGame) Send(k Key, down bool) { g.raw.Send(k, down) }
 func (g *fitGame) Pressed(k Key) bool    { return g.raw.Pressed(k) }
 func (g *fitGame) Wheel(n int)           { g.raw.Wheel(n) }
 func (g *fitGame) MoveMouse(dx, dy int)  { g.raw.MoveMouse(dx, dy) }
+
+// Relaunch закрывает игру и открывает её по ссылке.
+func (g *fitGame) Relaunch(link string) error {
+	if r, ok := g.raw.(interface{ Relaunch(string) error }); ok {
+		return r.Relaunch(link)
+	}
+	return errors.New("здесь игру не открыть")
+}
+
 func (g *fitGame) Swung() (s swing) {
 	if r, ok := g.raw.(interface{ Swung() swing }); ok {
 		s = r.Swung()

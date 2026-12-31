@@ -87,6 +87,10 @@ type sim struct {
 	drag          time.Time               // до этого времени персонаж еле идёт
 	other         func(x, z float64) bool // где земля не такая, как раньше
 	wild          bool                    // земля нигде не повторяется, как в игре
+	homeless      bool                    // своего улья нет: появляется не у него
+	free1         func() bool             // стоит у свободного улья
+	claim         func()                  // занимает его
+	cut           *lostLink               // связь с игрой потеряна
 	dull          bool                    // земля гладкая, по ней ничего не понять
 }
 
@@ -185,6 +189,22 @@ func tintGround(img *image.RGBA, l lens, px, pz, yaw float64, tint func(x, z flo
 	}
 }
 
+// lostLink: игра потеряла связь. Клавиши не работают, на экране ничего не движется, посреди него окно с кнопкой.
+type lostLink struct {
+	alone, dead bool // кнопка одна; она не помогает
+	btn         image.Rectangle
+	back        time.Time // когда игра загрузится
+	in          func()    // человек появился в игре
+	clicks, new int
+}
+
+func (s *sim) Relaunch(string) error {
+	defer s.lock()()
+	s.cut.new++
+	s.cut.back = s.now.Add(40 * time.Second)
+	return nil
+}
+
 func newSim() *sim {
 	return &sim{now: time.Unix(1e9, 0), down: map[Key]bool{}, fx: 60, fz: 90, sellSec: 20, cx: 40, cz: 8, reach: 9, slick: 1, air: 600 * time.Millisecond}
 }
@@ -203,6 +223,13 @@ func (s *sim) step(d time.Duration) {
 		s.now = s.now.Add(q)
 		if s.spy != nil {
 			s.spy()
+		}
+		if s.cut != nil {
+			if !s.cut.back.IsZero() && s.now.After(s.cut.back) {
+				s.cut.in()
+				s.cut = nil
+			}
+			continue
 		}
 		if !s.dead.IsZero() {
 			if s.now.After(s.dead) {
@@ -355,6 +382,14 @@ func (s *sim) Send(k Key, d bool) {
 	if !d {
 		return
 	}
+	if s.cut != nil {
+		if k == MouseL && s.mouse.In(s.cut.btn) && s.cut.back.IsZero() {
+			if s.cut.clicks++; !s.cut.dead && !s.cut.alone {
+				s.cut.back = s.now.Add(25 * time.Second)
+			}
+		}
+		return
+	}
 	if k == MouseL && s.mouse.In(image.Rect(545, 390, 735, 430)) {
 		s.notice = nil
 	}
@@ -380,6 +415,12 @@ func (s *sim) Send(k Key, d bool) {
 			return
 		}
 		s.launch()
+		if s.homeless {
+			if s.free1 != nil && s.free1() {
+				s.claim()
+			}
+			return
+		}
 		if math.Hypot(s.x-s.hx, s.z) < 5 && !s.hiveOff {
 			s.making = !s.making
 			s.hivePress++
@@ -485,6 +526,18 @@ func (s *sim) Capture(r image.Rectangle) (*image.RGBA, error) {
 		}
 	}
 	defer func() { s.step(s.late(true)) }()
+	if s.cut != nil { // снимок любого места: замершая игра, а поверх неё окно; пока грузится, экран пустой
+		if !s.cut.back.IsZero() {
+			return img, nil
+		}
+		all := image.NewRGBA(image.Rect(0, 0, 1280, 720))
+		for i := range all.Pix {
+			all.Pix[i] = uint8(90 + i/4%1280/9 + i/5120/6)
+		}
+		s.cut.btn = drawnDialog(all, 500, 300, color.RGBA{57, 59, 61, 255}, s.cut.alone)
+		draw.Draw(img, r, all, r.Min, draw.Src)
+		return img, nil
+	}
 	if s.notice != nil { // всё, кроме окна, темнеет
 		defer func() {
 			for i := range img.Pix {
@@ -529,8 +582,8 @@ func (s *sim) Capture(r image.Rectangle) (*image.RGBA, error) {
 		return img, nil
 	}
 	x0, x1 := 704, 947
-	own := s.dead.IsZero() && math.Hypot(s.x-s.hx, s.z) < 5 && !(s.shy && s.bag > 0)
-	hint := own || s.atCannon() && !s.mute || s.now.Before(s.pot)
+	own := !s.homeless && s.dead.IsZero() && math.Hypot(s.x-s.hx, s.z) < 5 && !(s.shy && s.bag > 0)
+	hint := own || s.atCannon() && !s.mute || s.now.Before(s.pot) || s.homeless && s.dead.IsZero() && s.free1 != nil && s.free1()
 	row := make([]uint8, 4*r.Dx())
 	far := 0.0
 	if s.sight != nil {

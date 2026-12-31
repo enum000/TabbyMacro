@@ -70,13 +70,22 @@ var tokenKinds = []tokenKind{
 	{"digital", "Digital Bee: Glitch, Mind Hack, Smile", tokTake, 4 * time.Second},
 	{"trinket", "Редкие: Snowglobe, Festive Mark", tokTake, 4 * time.Second},
 	{"other", "Все остальные", tokNear, 4 * time.Second},
-	// дальше не токены и не нейросеть, см. tokens_rings.go
+	// дальше не токены и не нейросеть, см. tokens_rings.go и tokens_targets.go
 	{"starshower", "Star Shower: встаёт в зелёный круг", tokTake, starFall},
 	{"coconut", "Кокосы: большие зелёные круги", tokTake, nutFall},
+	{"precise", "Precise Mark: фиолетовый круг Precise Bee", tokTake, 5 * time.Second},
+	{"bullseye", "Мишени Precise Bee: оранжевые круги", tokTake, 5 * time.Second},
 }
 
 // Порядок важности, пока человек его не поменял.
-var tokenOrder = strings.Fields(`tokenlink inspire starshower
+var tokenOrder = strings.Fields(`tokenlink inspire precise starshower bullseye target
+	babylove puppylove tabbylove melody focus haste blueboost redboost whiteboost rage marksurge pulse
+	bombsync bluebomb redbomb buzzbomb fuzz haze balloon party festive glob frog triangulate beamstorm
+	flame scratch fetch impale windy digital trinket coconut loot
+	honeymark pollenmark honey other`)
+
+// orderBefore — порядок до мишеней Precise Bee. Кто его не менял, получает новый.
+var orderBefore = strings.Fields(`tokenlink inspire starshower
 	babylove puppylove tabbylove melody focus haste blueboost redboost whiteboost rage marksurge pulse
 	bombsync bluebomb redbomb buzzbomb fuzz haze balloon party festive glob frog target triangulate beamstorm
 	flame scratch fetch impale windy digital trinket coconut loot
@@ -96,8 +105,11 @@ func fixTokens(order []string, levels map[string]int) ([]string, map[string]int)
 			kept[id] = v
 		}
 	}
+	if slices.Equal(order, orderBefore) {
+		order = nil
+	}
 	if len(order) == 0 { // Token Link и другие главные остаются выше того, что добавил человек
-		order = slices.Concat(tokenOrder[:3], first, tokenOrder)
+		order = slices.Concat(tokenOrder[:6], first, tokenOrder)
 	}
 	var out []string
 	for _, id := range order {
@@ -225,6 +237,7 @@ func (y *tokenEye) find(s snap) ([]token, error) {
 	list := y.net.boxes(out, part.Min, float64(size.X)/float64(full.X), float64(size.Y)/float64(full.Y))
 	y.net.free(out)
 	list = append(list, rings(s.img, s.eye)...)
+	list = append(list, targets(s.img, s.eye)...)
 	y.mu.Lock()
 	defer y.mu.Unlock()
 	list = slices.DeleteFunc(list, func(t token) bool {

@@ -523,3 +523,16 @@ func (g *winGame) Thumb(width int) (*image.RGBA, error) {
 	}
 	return img, nil
 }
+
+// Relaunch закрывает окно Roblox и открывает игру по ссылке. Связь уже потеряна, терять в этом окне нечего.
+func (g *winGame) Relaunch(link string) error {
+	if h := g.find(); h != 0 {
+		pPostMessage.Call(h, 0x0010, 0, 0) // WM_CLOSE
+		for end := time.Now().Add(10 * time.Second); time.Now().Before(end); time.Sleep(200 * time.Millisecond) {
+			if ok, _, _ := pIsWindow.Call(h); ok == 0 {
+				break
+			}
+		}
+	}
+	return exec.Command("rundll32.exe", "url.dll,FileProtocolHandler", link).Start()
+}

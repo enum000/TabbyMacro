@@ -13,6 +13,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 )
 
@@ -165,12 +166,53 @@ func likeInk(img *image.RGBA, top int, m *labelInk) float64 {
 
 // readSpeed ищет строку Movespeed и читает число. top — где строка, -1 — её не видно.
 func readSpeed(img *image.RGBA) (v float64, top int) {
+	own := ownLabel.Load()
 	for _, y := range statRows(img) {
-		if likeLabel(img, y) > labelLike() {
+		if likeLabel(img, y) > labelLike() || own != nil && likeInk(img, y, own) > .93 {
 			return rowNumber(img, y), y
 		}
 	}
 	return 0, -1
+}
+
+// ownLabel — как эта строка подписана у человека, если не «Movespeed:»: Roblox умеет переводить игру, а шрифт можно поменять.
+var ownLabel atomic.Pointer[labelInk]
+
+const (
+	rowStep = 45 // от строки до строки в одном разделе
+	partGap = 90 // между разделами стоит заголовок
+)
+
+// playerRow ищет ту же строку по устройству списка, не читая слов: в разделе Player ровно четыре строки, в первых двух числа без
+// процентов (Movespeed и Jump Power), в двух других проценты (Defense и Loot Luck). Таких разделов больше нет. -1 — не видно.
+func playerRow(img *image.RGBA) int {
+	rows := statRows(img)
+	near := func(a, b, want int) bool { return a >= 0 && b < len(rows) && abs(rows[b]-rows[a]-want) <= 3 }
+	for i := range rows {
+		if near(i-1, i, partGap) && near(i, i+1, rowStep) && near(i+1, i+2, rowStep) && near(i+2, i+3, rowStep) && near(i+3, i+4, partGap) &&
+			rowNumber(img, rows[i]) > 0 && rowNumber(img, rows[i+1]) > 0 && rowPercent(img, rows[i+2]) && rowPercent(img, rows[i+3]) {
+			return rows[i]
+		}
+	}
+	return -1
+}
+
+// rowPercent: в строке стоят проценты, то есть за понятными цифрами идёт один непонятный знак. Он бывает вырезан двумя кусками.
+func rowPercent(img *image.RGBA, top int) bool {
+	text := rowText(img, top)
+	digits := strings.TrimRight(text, "?")
+	return digits != "" && !strings.Contains(digits, "?") && len(text)-len(digits) >= 1 && len(text)-len(digits) <= 4
+}
+
+// learnLabel запоминает подпись строки, найденной по устройству списка.
+func learnLabel(img *image.RGBA, top int) {
+	m := new(labelInk)
+	for y := range m {
+		for x := range m[y] {
+			m[y][x] = 1 - float64(at(img, img.Bounds().Min.X+x, top+y).g)/255
+		}
+	}
+	ownLabel.Store(m)
 }
 
 // rowGlyphs вырезает знаки числа. Они чёрные на голубом, поэтому строка сначала выворачивается.
@@ -189,12 +231,21 @@ func rowGlyphs(img *image.RGBA, top int) []glyph {
 
 // rowNumber возвращает 0, если хоть один знак непонятен.
 func rowNumber(img *image.RGBA, top int) float64 {
+	v, err := strconv.ParseFloat(rowText(img, top), 64)
+	if err != nil || v < 8 || v > 250 {
+		return 0
+	}
+	return v
+}
+
+// rowText — что стоит в строке справа. Непонятный знак — «?».
+func rowText(img *image.RGBA, top int) string {
 	list, tall := rowGlyphs(img, top), 0
 	for _, g := range list {
 		tall = max(tall, g.box.Dy())
 	}
 	if tall < 12 {
-		return 0
+		return ""
 	}
 	samples := rowSamples()
 	if resized.Load() {
@@ -222,15 +273,11 @@ func rowNumber(img *image.RGBA, top int) float64 {
 			}
 		}
 		if best > .15 || next < best*1.2 {
-			return 0
+			char = '?'
 		}
 		text = append(text, char)
 	}
-	v, err := strconv.ParseFloat(string(text), 64)
-	if err != nil || v < 8 || v > 250 {
-		return 0
-	}
-	return v
+	return string(text)
 }
 
 // bareSpeed — Movespeed со снимка всей игры без прибавки от Haste. 0, если меню закрыто или уровень Haste не прочитался.
@@ -274,7 +321,11 @@ func (e *Engine) movespeed() (float64, bool) {
 	}
 	v, top := readSpeed(img)
 	if top < 0 {
-		return 0, false
+		if top = playerRow(img); top < 0 {
+			return 0, false
+		}
+		learnLabel(img, top)
+		v = rowNumber(img, top)
 	}
 	e.rowAt = top
 	return v, v > 0
@@ -458,7 +509,15 @@ func (e *Engine) openStats() error {
 			if err != nil {
 				return e.noStats("не вижу меню")
 			}
-			if v, top := readSpeed(img); v > 0 {
+			v, top := readSpeed(img)
+			if top < 0 {
+				if top = playerRow(img); top >= 0 {
+					learnLabel(img, top)
+					v = rowNumber(img, top)
+					e.note("Строку скорости узнал по месту в списке, а не по слову Movespeed")
+				}
+			}
+			if v > 0 {
 				e.rowAt, e.menuAt, e.noMenu = top, e.g.Now(), 0
 				e.note("Movespeed в статистике: " + strconv.FormatFloat(v, 'f', -1, 64))
 				return nil

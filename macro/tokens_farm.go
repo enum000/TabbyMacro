@@ -31,7 +31,18 @@ type prey struct {
 }
 
 // ring: это зелёный круг, в нём надо стоять, пока сверху не упадёт звезда или кокос.
-func (p *prey) ring() bool { return p.kind() >= kindStar }
+func (p *prey) ring() bool { return kindGroup(p.kind()) == 1 }
+
+// kindGroup: 0 токены, 1 зелёные круги, 2 мишени Precise Bee. Одно за другое макрос принять не может.
+func kindGroup(kind int) int {
+	switch {
+	case kind < kindStar:
+		return 0
+	case kind < kindPrecise:
+		return 1
+	}
+	return 2
+}
 
 // sure: видел его не один раз и не одно мгновение.
 func (p *prey) sure() bool { return p.n >= 2 && p.seen.Sub(p.since) >= tokTrust }
@@ -97,6 +108,7 @@ type gatherer struct {
 	left, top  float64 // дальше этого от середины не отходить
 	list       []*prey
 	bad        []spot // здесь лежит то, что не собирается
+	mark       spot   // где стоит Precise Mark
 	aim        *prey  // что выбрал
 	goal       *prey  // куда идёт прямо сейчас: туда же или за токеном по пути
 	busy       bool
@@ -160,6 +172,8 @@ func (e *Engine) gather(cfg Config, field string, tick func() (bool, error)) (er
 	h.style = cfg.style(field)
 	path := h.clip(plan)
 	i, chased := 0, false
+	var turned time.Time // когда перешёл к этому углу
+	idle := 0            // сколько углов подряд прошёл, не сделав ни шага
 	if cfg.smart(field) {
 		h.ponder(cfg.size(field))
 		path, i = h.ahead(), 1
@@ -218,7 +232,7 @@ func (e *Engine) gather(cfg Config, field string, tick func() (bool, error)) (er
 				}
 				chased = h.goal != nil
 			}
-			gx, gy := to.x, to.y
+			gx, gy := h.nearMark(to.x, to.y)
 			if h.goal != nil {
 				gx, gy = h.goal.x, h.goal.y
 			}
@@ -250,6 +264,13 @@ func (e *Engine) gather(cfg Config, field string, tick func() (bool, error)) (er
 			}
 		}
 	next:
+		if idle++; !turned.Equal(e.g.Now()) {
+			turned, idle = e.g.Now(), 0
+		} else if idle > len(path) { // все углы уже здесь: идти некуда, просто смотреть дальше
+			if err := h.nap(25 * time.Millisecond); err != nil {
+				return err
+			}
+		}
 	}
 }
 
@@ -661,7 +682,7 @@ func (h *gatherer) learn(g glance) {
 		best := tokMatch
 		for _, p := range h.list {
 			d := math.Hypot(p.x-f.x, p.y-f.y)
-			if p.ring() != (f.ring != nil) {
+			if kindGroup(p.kind()) != kindGroup(f.kind) {
 				continue
 			}
 			if p.kind() != f.kind {
@@ -696,7 +717,7 @@ func (h *gatherer) learn(g glance) {
 		p.x, p.y = p.x+(f.x-p.x)*k, p.y+(f.y-p.y)*k
 		p.votes[f.kind] += f.sure
 		p.n, p.miss, p.gone, p.seen = p.n+1, 0, 0, g.at
-		if p.n == 2 && h.wise != nil && !p.ring() {
+		if p.n == 2 && h.wise != nil && kindGroup(p.kind()) == 0 {
 			h.wise.spawn(p.x, p.y, h.clock())
 		}
 	}
@@ -722,6 +743,9 @@ func (h *gatherer) learn(g glance) {
 			switch {
 			case near:
 				h.collected(p.kind())
+				if p.kind() == kindPrecise {
+					h.mark = spot{p.x, p.y, p.near.Add(preciseLong)}
+				}
 			case p == h.aim:
 				h.late++
 			}
@@ -785,7 +809,11 @@ func (h *gatherer) reach(p *prey) (float64, bool) {
 	if lvl == tokNever || !p.near.IsZero() || !p.sure() && slices.Max(p.votes) < .75 {
 		return 0, false
 	}
-	if math.Abs(p.x) > h.left || math.Abs(p.y) > h.top || h.barred(p) {
+	more := 0.0
+	if kindGroup(k) == 2 {
+		more = targetFar
+	}
+	if math.Abs(p.x) > h.left+more || math.Abs(p.y) > h.top+more || h.barred(p) {
 		return 0, false
 	}
 	far := math.Hypot(p.x-h.x, p.y-h.y)
@@ -885,8 +913,12 @@ func (h *gatherer) choose() {
 			}
 			continue
 		}
-		if p.near.IsZero() && math.Hypot(p.x-h.x, p.y-h.y) < tokReach {
+		flat := kindGroup(p.kind()) == 2
+		if reach := []float64{tokReach, targetReach}[btoi(flat)]; p.near.IsZero() && math.Hypot(p.x-h.x, p.y-h.y) < reach {
 			p.near = now
+		}
+		if flat && p.seen.Sub(p.since) > 2*tokenKinds[p.kind()].life && !h.barred(p) { // мишени так долго не лежат
+			h.bar(p, time.Minute)
 		}
 		if p.near.IsZero() || p.seen.Sub(p.near) < 600*time.Millisecond {
 			continue
@@ -897,7 +929,7 @@ func (h *gatherer) choose() {
 		}
 		// и во второй раз тоже: значит, это не токен
 		long := 15 * time.Second
-		if strings.Contains(marksKinds, tokenKinds[p.kind()].ID) {
+		if flat || strings.Contains(marksKinds, tokenKinds[p.kind()].ID) {
 			long = time.Minute // метка на палке, она тут надолго
 		}
 		h.bar(p, long)
