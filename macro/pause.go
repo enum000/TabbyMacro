@@ -48,6 +48,9 @@ func (e *Engine) awayFor(most time.Duration) (time.Duration, error) {
 	start := e.g.Now()
 	if e.g.Focused() {
 		err := e.adapt()
+		if err == nil {
+			err = e.handed()
+		}
 		return e.g.Now().Sub(start), err
 	}
 	e.phase("wait")

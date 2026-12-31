@@ -61,17 +61,22 @@ func popupOK(img *image.RGBA, pct int) (image.Point, bool) {
 	return image.Pt(mid, y), true
 }
 
-// dismiss закрывает такое окно, если оно висит. true — закрыл, и на экран стоит посмотреть ещё раз.
-func (e *Engine) dismiss() (bool, error) {
+// covering — где кнопка OK такого окна, если оно сейчас закрывает экран.
+func (e *Engine) covering() (image.Point, bool) {
 	size, ok := e.g.Window()
 	if !ok {
-		return false, nil
+		return image.Point{}, false
 	}
 	img, err := e.g.Capture(popupArea(size, e.uiScale()))
 	if err != nil {
-		return false, nil
+		return image.Point{}, false
 	}
-	p, ok := popupOK(img, e.uiScale())
+	return popupOK(img, e.uiScale())
+}
+
+// dismiss закрывает такое окно, если оно висит. true — закрыл, и на экран стоит посмотреть ещё раз.
+func (e *Engine) dismiss() (bool, error) {
+	p, ok := e.covering()
 	if !ok {
 		return false, nil
 	}

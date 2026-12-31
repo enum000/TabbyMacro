@@ -82,6 +82,7 @@ type gatherer struct {
 	yaw        int // на сколько шагов вправо повёрнута камера
 	low        bool
 	moved      bool    // камеру хоть раз опускали
+	hands      int     // сколько раз её возвращал после человека
 	pitch      float64 // какой наклон, когда камера опущена
 	view       int
 	viewAt     time.Time // когда камера двигалась
@@ -141,7 +142,7 @@ const (
 	tokGone    = 300 * time.Millisecond  // а если макрос по нему только что прошёл, хватит и этого
 	viewEvery  = 9 * time.Second         // не чаще, пока токенов хватает
 	viewIdle   = 2500 * time.Millisecond // столько без токенов, и пора посмотреть с другой стороны
-	lowTilt    = 80                      // на сколько точек мыши опускать камеру
+	lowTilt    = 9.5                     // на сколько градусов опускать камеру
 	marksKinds = "honeymark pollenmark"
 )
 
@@ -149,7 +150,7 @@ func (e *Engine) canGather(cfg Config) bool { return e.finder != nil && cfg.Toke
 
 // gather фармит поле field, собирая токены. tick — всё остальное, за чем надо следить на поле.
 func (e *Engine) gather(cfg Config, field string, tick func() (bool, error)) (err error) {
-	h := &gatherer{e: e, field: field, cfg: cfg, last: e.g.Now(), viewAt: e.g.Now(), goodAt: e.g.Now(), back: make(chan glance, 1), got: map[int]int{}, left: 14, top: 14, ranks: cfg.tokenRanks(), was: e.Config(), eyes: e.feeler(), born: e.g.Now(), yaw0: e.yaw, noTurn: e.noTurn}
+	h := &gatherer{e: e, field: field, cfg: cfg, last: e.g.Now(), viewAt: e.g.Now(), goodAt: e.g.Now(), back: make(chan glance, 1), got: map[int]int{}, left: 14, top: 14, ranks: cfg.tokenRanks(), was: e.Config(), eyes: e.feeler(), born: e.g.Now(), yaw0: e.yaw, noTurn: e.noTurn, hands: e.hands}
 	if !e.canGather(cfg) { // токены выключены, а обходить зоны надо
 		h.firstError, h.cfg.TokenCam = errNoFinder, false
 	}
@@ -174,6 +175,10 @@ func (e *Engine) gather(cfg Config, field string, tick func() (bool, error)) (er
 		for {
 			done, err := tick()
 			h.last = h.last.Add(e.rested())
+			if h.hands != e.hands { // камеру крутил человек, и макрос вернул её на место с обычным наклоном: старые снимки не годятся
+				h.hands, h.low, h.moved, h.viewAt = e.hands, false, true, e.g.Now()
+				h.view++
+			}
 			if err != nil || done {
 				return err
 			}
@@ -1038,15 +1043,12 @@ func (h *gatherer) tilt(low bool) error {
 	}
 	defer e.press(MouseR, false)
 	h.moved = true
-	dy := 10
+	dy := e.mouse.points(lowTilt)
 	if low {
-		dy = -10
+		dy = -dy
 	}
-	for range lowTilt / 10 {
-		e.g.MoveMouse(0, dy)
-		if err := e.sleep(12 * time.Millisecond); err != nil {
-			return err
-		}
+	if err := e.tug(dy, 10); err != nil {
+		return err
 	}
 	h.low = low
 	h.view++

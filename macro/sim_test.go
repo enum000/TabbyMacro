@@ -57,6 +57,8 @@ type sim struct {
 	popup         image.Rectangle          // окно посреди экрана: над ним колесо не отдаляет камеру, и земли не видно
 	mouse         image.Point
 	haste         func(time.Duration) int // какой Haste в какое время
+	hand          swing                   // на сколько камеру повернул человек
+	rounds        bool                    // поворот клавишей округляется до 45°, как в Roblox
 	from          time.Time
 	cx, cz, reach float64       // где пушка и с какого расстояния она видна
 	slick         float64       // ускорение, которого на экране не видно
@@ -357,10 +359,10 @@ func (s *sim) Send(k Key, d bool) {
 		s.notice = nil
 	}
 	switch k {
-	case KeyLeft:
-		s.yaw -= math.Pi / 4
-	case KeyRight:
-		s.yaw += math.Pi / 4
+	case KeyLeft, KeyRight:
+		if s.yaw += math.Pi / 4 * float64(btoi(k == KeyRight)*2-1); s.rounds {
+			s.yaw = math.Round(s.yaw/math.Pi*4) * math.Pi / 4
+		}
 	case KeyEsc:
 		s.menu = 1
 	case KeyR:

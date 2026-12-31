@@ -76,7 +76,7 @@ func away(s *sim, d time.Duration) {
 func TestAwayAnywhere(t *testing.T) {
 	t.Parallel()
 	w := bssWorld(t)
-	for _, first := range []int{3, 11, 17, 24} {
+	for _, first := range []int{3, 7, 11, 13, 17, 24} {
 		t.Run(fmt.Sprint(first), func(t *testing.T) {
 			t.Parallel()
 			n := 0

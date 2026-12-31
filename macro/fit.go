@@ -231,6 +231,12 @@ func (g *fitGame) Send(k Key, down bool) { g.raw.Send(k, down) }
 func (g *fitGame) Pressed(k Key) bool    { return g.raw.Pressed(k) }
 func (g *fitGame) Wheel(n int)           { g.raw.Wheel(n) }
 func (g *fitGame) MoveMouse(dx, dy int)  { g.raw.MoveMouse(dx, dy) }
+func (g *fitGame) Swung() (s swing) {
+	if r, ok := g.raw.(interface{ Swung() swing }); ok {
+		s = r.Swung()
+	}
+	return
+}
 func (g *fitGame) CenterMouse()          { g.raw.CenterMouse() }
 func (g *fitGame) Beep(ok bool)          { g.raw.Beep(ok) }
 func (g *fitGame) Now() time.Time        { return g.raw.Now() }

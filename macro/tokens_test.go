@@ -39,6 +39,7 @@ type meadow struct {
 	turns   int
 	mouse   float64 // на сколько градусов наклоняет одна точка мыши
 	blank   *image.RGBA
+	walls   bool          // вокруг стоят столбы, по ним видно наклон
 	rings   []*lying      // зелёные круги; что в них упало, поймает тот, кто внутри
 	sky     time.Duration // как часто падают
 	skyAt   time.Duration
@@ -97,6 +98,9 @@ func (m *meadow) Capture(r image.Rectangle) (*image.RGBA, error) {
 					}
 				}
 			}
+		}
+		if m.walls {
+			poles(img, l)
 		}
 	}
 	return img, nil

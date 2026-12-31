@@ -50,7 +50,7 @@ func TestPopupSeen(t *testing.T) {
 // Окно выскочило у улья посреди сдачи или на дороге домой: макрос закрывает его сам и сдаёт пыльцу без лишнего ресета.
 func TestPopupClosed(t *testing.T) {
 	w := drawnWorld(t)
-	for name, at := range map[string]time.Duration{"до запуска": 0, "на поле": 100 * time.Second, "у улья": -1} {
+	for name, at := range map[string]time.Duration{"до запуска": 0, "на поле": 88 * time.Second, "на поле позже": 97 * time.Second, "перед уходом": 100 * time.Second, "у улья": -1} {
 		s := newSim()
 		s.from, s.sellSec = s.now, 12
 		settle(t, s, w, 5)

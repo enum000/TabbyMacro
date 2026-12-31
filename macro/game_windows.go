@@ -71,7 +71,9 @@ func newGame() Game {
 		pDpiContext.Call(^uintptr(3)) // размеры в настоящих точках экрана на любом мониторе
 	}
 	pTimeBegin.Call(1)
-	return &winGame{}
+	g := &winGame{}
+	g.watchHand()
+	return g
 }
 
 func winText(p *syscall.LazyProc, h uintptr) string {
@@ -336,7 +338,7 @@ func sendKey(scan uint16, ext, down bool) {
 func sendMouse(dx, dy int, data int32, flags uint32) {
 	in := input{}
 	m := (*mouseInput)(unsafe.Pointer(&in.union))
-	m.dx, m.dy, m.data, m.flags = int32(dx), int32(dy), uint32(data), flags
+	m.dx, m.dy, m.data, m.flags, m.extra = int32(dx), int32(dy), uint32(data), flags, ownMark
 	pSendInput.Call(1, uintptr(unsafe.Pointer(&in)), unsafe.Sizeof(in))
 }
 

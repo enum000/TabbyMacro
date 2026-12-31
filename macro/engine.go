@@ -103,6 +103,7 @@ type Engine struct {
 	planter     planterEye      // плантеры, см. planter.go
 	slips       map[string]slip // какие дела не вышли, см. errand.go
 	boost       boostOn         // какое поле усилил бустер, см. collect.go
+	mouse       mouseLook       // на сколько наклоняет камеру одна точка мыши, см. level.go
 	trod        *[]natroStep    // последняя пройденная дорога Natro
 	ink         *inkWalk        // какой линией на карте показать следующую дорогу
 	quest       questEye        // квесты, см. quest.go
@@ -199,6 +200,10 @@ type Engine struct {
 	passed   []passed             // дороги, про которые ещё не ясно, туда ли они привели
 	fails    map[string]int       // сколько раз подряд дорога привела не туда
 	jumped   time.Time            // когда был прыжок
+	swung    swing                // на сколько камеру повернул человек
+	righting bool                 // макрос как раз возвращает её
+	hands    int                  // сколько раз возвращал
+	numb     bool                 // чужие движения мыши от своих не отличить
 	turnedAt time.Time            // когда поворачивалась камера
 
 	finder                 tokenFinder                      // кто находит токены; nil — фармить просто рисунком
@@ -695,6 +700,7 @@ func (e *Engine) reset(cfg Config) error {
 	if err := e.comeBack(was, time.Duration(cfg.Respawn)*time.Second); err != nil {
 		return err
 	}
+	e.forgetSwing()
 	found := e.want("hint")
 	defer found()
 	for i := 0; e.hint() == noHint && !e.trading(); i++ { // у улья вверху синяя подсказка или красная, если он уже делает мёд
@@ -726,7 +732,9 @@ func (e *Engine) reset(cfg Config) error {
 // settle: персонаж только что появился у улья после ресета. Ставит камеру и открывает меню со скоростью.
 func (e *Engine) settle() error {
 	e.atHive()
-	if err := e.camera(); err != nil {
+	e.mouse.calm = true
+	err := e.camera()
+	if e.mouse.calm = false; err != nil {
 		return err
 	}
 	return e.steady(true)
@@ -764,7 +772,7 @@ func (e *Engine) home() bool {
 	return err == nil && hasHint(img) && !isTrade(img)
 }
 
-// camera: отдалить до упора, наклонить до упора и вернуть на одну и ту же высоту.
+// camera: отдалить до упора, наклонить до упора и вернуть на одну и ту же высоту, см. level.go.
 // По сторонам не крутит: после ресета игра сама ставит камеру ровно напротив улья.
 func (e *Engine) camera() error { return e.cameraAt(0) }
 
@@ -784,23 +792,8 @@ func (e *Engine) cameraAt(side float64) error {
 			return err
 		}
 	}
-	if err := e.press(MouseR, true); err != nil {
-		return err
-	}
-	defer e.press(MouseR, false)
-	for i := 0; i < 60; i++ {
-		dy := 40
-		if i >= 40 {
-			dy = -10
-		}
-		e.g.MoveMouse(0, dy)
-		if err := e.sleep(12 * time.Millisecond); err != nil {
-			return err
-		}
-	}
-	e.press(MouseR, false)
-	e.vigil.last = nil // теперь та же земля выглядит иначе
-	return e.sleep(300 * time.Millisecond)
+	defer func() { e.vigil.last = nil }() // теперь та же земля выглядит иначе
+	return e.incline()
 }
 
 // play повторяет дорогу. Время шагов подгоняется под скорость: если Haste сейчас не такой, как был при записи,
@@ -840,7 +833,7 @@ func (e *Engine) playFrom(r *Route, start float64) error {
 		for {
 			e.vigil.flies(flying(air, pos) || r.Name != "" && float64(r.Ms)-pos < deadFar)
 			now := e.g.Now()
-			if !flying(air, pos) && !e.g.Focused() {
+			if !flying(air, pos) && (!e.g.Focused() || e.swayed()) {
 				if err := e.away(); err != nil {
 					return err
 				}
@@ -1581,7 +1574,7 @@ func (e *Engine) farm(cfg Config, field string) error {
 			return err
 		}
 	}
-	lastLook, full, seenAt := time.Time{}, 0, e.g.Now()
+	lastLook, coverAt, full, seenAt := time.Time{}, time.Time{}, 0, e.g.Now()
 	var honey hiveWatch
 	e.textAt = e.g.Now()
 	roomy, roomNow, same := int64(0), int64(0), 0 // самый большой рюкзак, который здесь видел
@@ -1651,6 +1644,14 @@ func (e *Engine) farm(cfg Config, field string) error {
 		}
 		v, ok := e.look()
 		if !ok {
+			if now.Sub(seenAt) > 700*time.Millisecond && now.Sub(coverAt) > 3*time.Second { // рюкзака не видно, когда экран закрыло окно игры
+				if coverAt = now; func() bool { _, ok := e.covering(); return ok }() {
+					return false, e.stand("Экран закрыло окно игры, закрываю его", "Закрыл окно, фармлю дальше", func() error {
+						_, err := e.dismiss()
+						return err
+					})
+				}
+			}
 			if now.Sub(seenAt) > 25*time.Second {
 				return false, errors.New("полоска Pollen пропала. Похоже, игра вылетела или открыто меню")
 			}
