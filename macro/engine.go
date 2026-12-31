@@ -1942,6 +1942,9 @@ func (e *Engine) Start() error {
 					return err
 				}
 				e.keep("после ресета.png")
+				if badHive == 1 || badHive == maxBad-1 {
+					e.mishap("nohome", false, e.scene())
+				}
 				e.say("Ресет не сработал, пробую ещё раз")
 			case errors.Is(err, errOff):
 				e.say("Пришёл не в тот угол, начинаю круг заново")
@@ -2030,7 +2033,7 @@ func (e *Engine) circle(cfg Config, at **Route) error {
 	e.vigil = vigil{}
 	if !here {
 		if e.full {
-			e.mishap("nohome", false, "")
+			e.mishap("nohome", false, e.gait())
 			e.say("До улья не дошёл. Возвращаюсь ресетом, рюкзак при этом опустеет")
 		} else {
 			e.say("Возвращаюсь к улью")

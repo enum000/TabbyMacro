@@ -333,7 +333,7 @@ func (n *natroWalk) launched() error {
 			return nil
 		}
 		if try == 3 {
-			e.mishap("nocannon", false, "")
+			e.mishap("nocannon", false, e.gait())
 			return errCannon
 		}
 		e.note("Пушка не выстрелила, жму E ещё раз")
@@ -423,8 +423,8 @@ func (n *natroWalk) ramp() error {
 	if err := n.go1(KeyW, 5*natroTile); err != nil {
 		return err
 	}
-	// с запасом: Haste меняется на ходу, а в углу всё равно стенка
-	return n.go1(KeyD, (9.2*natroHive(n.e.Config().Hive)-4)*natroTile*1.08+2*natroTile)
+	// с запасом: если персонаж идёт медленнее, чем кажется, от дальних ульев он не доходил, а в углу всё равно стенка
+	return n.go1(KeyD, (9.2*natroHive(n.e.Config().Hive)-4)*natroTile*1.3+2*natroTile)
 }
 
 // natroHive: у Natro первый улей стоит у пушки, а у нас там шестой.
@@ -467,14 +467,14 @@ func (n *natroWalk) cannon() error {
 			return err
 		} else if found {
 			if try > 0 {
-				e.mishap("nocannon", true, "")
+				e.mishap("nocannon", true, e.gait())
 			}
 			e.stage(stField)
 			n.at = e.g.Now()
 			return nil
 		}
 	}
-	e.mishap("nocannon", false, "")
+	e.mishap("nocannon", false, e.gait())
 	return errCannon
 }
 
@@ -896,7 +896,7 @@ func (e *Engine) natroFind() (found bool, err error) {
 	defer e.hitch("Улей не нашёл, ищу ещё раз")()
 	defer func() {
 		if err == nil {
-			e.mishap("nohive", found, "")
+			e.mishap("nohive", found, e.gait())
 		}
 	}()
 	if err := n.go1(KeyS, 1.5*natroTile); err != nil {

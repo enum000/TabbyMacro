@@ -450,7 +450,7 @@ func (e *Engine) openStats() error {
 		return err
 	}
 	shot := func() (*image.RGBA, error) { return e.g.Capture(area) }
-	blurred, like := false, 0.0
+	blurred, like, most := false, 0.0, 0
 	for _, way := range []int{-1, 1} { // сначала вниз до конца, потом вверх
 		var old *image.RGBA
 		img, err := shot()
@@ -465,8 +465,10 @@ func (e *Engine) openStats() error {
 			} else if top >= 0 && !blurred { // строка есть, а число не разобрать: по снимку видно почему
 				blurred = true
 				e.shot("строка Movespeed.png", img.SubImage(image.Rect(area.Min.X, top-4, area.Max.X, top+rowH+4)))
-			} else if !blurred && resized.Load() {
-				for _, y := range statRows(img) {
+			} else if !blurred {
+				rows := statRows(img)
+				most = max(most, len(rows))
+				for _, y := range rows {
 					like = max(like, likeLabel(img, y))
 				}
 			}
@@ -496,7 +498,7 @@ func (e *Engine) openStats() error {
 	if like > 0 {
 		e.note(fmt.Sprintf("Самая похожая на Movespeed строка: %.2f, а надо %.2f", like, labelLike()))
 	}
-	return e.noStats("не нашёл строку Movespeed")
+	return e.noStats(fmt.Sprintf("не нашёл строку Movespeed, строк %d, похожа на %.0f%%", most, like*100))
 }
 
 func (e *Engine) noStats(why string) error {

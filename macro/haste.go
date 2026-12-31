@@ -348,3 +348,8 @@ func flying(list []span, ms float64) bool {
 	}
 	return false
 }
+
+// gait — с какой скоростью макрос считал шаги: по ней видно, почему персонаж куда-то не дошёл.
+func (e *Engine) gait() string {
+	return fmt.Sprintf("Скорость %.1f, в меню %.1f, Haste %d", e.speed, e.meter.menu, e.haste)
+}

@@ -2,7 +2,7 @@
 send "{" RotLeft " 4}"
 nm_Walk(45, FwdKey)
 nm_Walk(50, LeftKey)
-nm_Walk(49, FwdKey)
+nm_Walk(50.5, FwdKey) ; [2026-12-31/Tabby Macro] was 49: when Haste changed on the way it stopped short of the hives and climbed the ramp
 send "{" RotRight " 2}"
 nm_Walk(13.5, FwdKey)
 nm_Walk(1.5, BackKey) ;walk backwards to avoid thicker hives

@@ -334,7 +334,7 @@ const gates = {
 
 const unfresh = new Set() // на эти сообщения об обновлении уже ответили
 // news — что нового в этой версии, коротко. Меняется с каждым выпуском.
-const news = ['0.23.2', 'Макрос реже теряет улей по дороге с Pine Tree', 'Настройки больше не теряются с новой версией']
+const news = ['0.23.3', 'С дальних ульев макрос надёжнее доходит до пушки', 'Дороги домой с Pepper и Rose поправлены']
 const freshPage = () => button('freshpage', 'Что нового', () => post('update/page').then(v => v.error && toast(upper(v.error), true)))
 const freshGo = () => button('freshgo', 'Обновить', () => post('update').then(v => v.error && toast(upper(v.error), true)), false, 'main')
 // freshNow — что сказать об обновлении: ключ, слова, плохо ли это и кнопки.

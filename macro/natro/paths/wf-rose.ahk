@@ -4,7 +4,7 @@ nm_Walk(8, RightKey)
 send "{" RotLeft " 2}"
 nm_Walk(35, LeftKey)
 nm_Walk(41, FwdKey)
-nm_Walk(9, LeftKey)
+nm_Walk(23, LeftKey) ; [2026-12-31/Tabby Macro] was 9: passes the black bear cave corner and the Beesmas box
 nm_Walk(28, FwdKey)
 nm_Walk(8, LeftKey)
 nm_Walk(6, FwdKey, LeftKey)
