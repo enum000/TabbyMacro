@@ -335,7 +335,7 @@ const gates = {
 
 const unfresh = new Set() // на эти сообщения об обновлении уже ответили
 // news — что нового в этой версии, коротко. Меняется с каждым выпуском.
-const news = ['0.23.5', 'Если игра выкинула с сервера, макрос сам зайдёт снова и займёт улей', 'Если повернуть камеру мышкой, макрос вернёт её на место']
+const news = ['0.23.6', 'Токены на красном улье макрос узнаёт заметно лучше', 'Target Practice он теперь реже путает с Blue Bomb']
 const freshPage = () => button('freshpage', 'Что нового', () => post('update/page').then(v => v.error && toast(upper(v.error), true)))
 const freshGo = () => button('freshgo', 'Обновить', () => post('update').then(v => v.error && toast(upper(v.error), true)), false, 'main')
 // freshNow — что сказать об обновлении: ключ, слова, плохо ли это и кнопки.

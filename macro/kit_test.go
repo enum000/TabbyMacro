@@ -15,7 +15,7 @@ func TestKitVersion(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	const known = "0.15.28 0b4f595cbda9dc4b5dfe5296148a2fd0ac34935ac9a04f9a9617de8c7a36116b"
+	const known = "0.23.6 73366bf7e65b42f258772046c8d8b4c0b4ed29d39cca7fb5c7ab21f5b5715f63"
 	if got := fmt.Sprintf("%s %x", kitVersion, sha256.Sum256(kit)); got != known {
 		t.Fatalf("набор другой: %s, а был %s", got, known)
 	}
