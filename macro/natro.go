@@ -201,6 +201,7 @@ type natroWalk struct {
 	jumped time.Time    // когда нажал пробел
 	saw    int          // сколько подсказок встретил у ульев
 	alien  int          // и сколько из них не свои
+	calm   bool         // ищет подсказку с остановками
 }
 
 // natroStep — кусок дороги: с какими клавишами, как стояла камера и сколько прошёл.
@@ -506,6 +507,7 @@ func (n *natroWalk) leap() error {
 // prompt идёт в сторону k, пока не появится синяя подсказка. Если она мелькнула и пропала, возвращается по шагу: мог проскочить.
 func (n *natroWalk) prompt(k Key, most time.Duration, kind natroPrompt) (bool, error) {
 	e := n.e
+	since := 0. // сколько прошёл без остановки
 	for left := most.Seconds() * baseSpeed; left > 0; {
 		if !e.held[k] {
 			if err := n.key(k, true); err != nil {
@@ -517,9 +519,17 @@ func (n *natroWalk) prompt(k Key, most time.Duration, kind natroPrompt) (bool, e
 			return false, err
 		}
 		left -= e.pace() * .05
+		if since += e.pace() * .05; !saw && n.calm && since >= calmStep { // на бегу подсказка может не успеть показаться
+			n.key(k, false)
+			if saw, err = e.hinted(calmWait); err != nil {
+				return false, err
+			}
+			n.at, since = e.g.Now(), 0
+		}
 		if !saw {
 			continue
 		}
+		since = 0
 		n.saw++
 		// подсказка обмена с игроком узнаётся по тексту, а пока она выезжает, его не прочесть
 		n.key(k, false)
@@ -904,24 +914,31 @@ func (e *Engine) natroFind() (found bool, err error) {
 			e.mishap("nohive", found, fmt.Sprintf("%s; %s; в конце %d и %d", e.gait(), first, n.saw, n.alien))
 		}
 	}()
-	if err := n.go1(KeyS, 1.5*natroTile); err != nil {
+	// Стенка за ульями почти ровная, и отсчёт от неё ставит его на середину площадок. Ищет с остановками: с Haste и при
+	// лагах на бегу подсказка не успевает показаться, а то и вся площадка остаётся позади между двумя снимками. Слева от ульев стенки
+	// может и не быть, поэтому там вперёд идёт немного.
+	n.calm = true
+	if err := n.steps(natroStride{KeyD, 11}, natroStride{KeyW, 8}, natroStride{KeyS, midPad}); err != nil {
 		return false, err
 	}
-	if ok, err := n.prompt(KeyD, 10*time.Second, kind); ok || err != nil {
+	if ok, err := n.prompt(KeyD, 8*time.Second, kind); ok || err != nil {
 		return ok, err
 	}
-	// Дорога могла оборваться далеко от ульев, а они всегда впереди: вперёд идёт с запасом, пока не упрётся.
-	if err := n.steps(natroStride{KeyA, 14}, natroStride{KeyW, 45}, natroStride{KeyS, 1.5}); err != nil {
+	// Дорога могла оборваться и далеко от ульев, а они всегда впереди: теперь вперёд идёт с запасом, пока не упрётся.
+	if err := n.steps(natroStride{KeyA, 10}, natroStride{KeyW, 45}, natroStride{KeyS, midPad}); err != nil {
 		return false, err
 	}
-	if ok, err := n.prompt(KeyD, 9*time.Second, kind); ok || err != nil {
+	if ok, err := n.prompt(KeyD, 2200*time.Millisecond, kind); ok || err != nil { // ближние к пушке, если вышел левее них
 		return ok, err
-	}
-	if err := n.steps(natroStride{KeyS, 2.7}); err != nil {
-		return false, err
 	}
 	return n.prompt(KeyA, 9*time.Second, anyPrompt)
 }
+
+const (
+	midPad   = 5.4 // клеток от стенки за ульями до середины площадок. Между ульями стенка дальше на две клетки, и это посередине
+	calmStep = 5.  // студов между остановками: площадка шире
+	calmWait = 250 * time.Millisecond
+)
 
 // ownSoon: за это время на подсказке прочиталось, что улей свой. Пока она выезжает, текст не разобрать.
 func (e *Engine) ownSoon(d time.Duration) (bool, error) {

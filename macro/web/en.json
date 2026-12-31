@@ -199,7 +199,7 @@
   "Игра отключилась": "The game disconnected",
   "Вернуться не получилось. Зайди в Bee Swarm, займи улей и нажми «Старт».": "Rejoining didn't work. Open Bee Swarm, claim a hive and press Start.",
   "Токены на красном улье макрос узнаёт заметно лучше": "The macro recognises red hive tokens much better",
-  "Target Practice он теперь реже путает с Blue Bomb": "It mixes up Target Practice and Blue Bomb less often",
+  "Если макрос пробежал мимо улья, он теперь возвращается и находит его": "If the macro runs past your hive, it now comes back and finds it",
   "Своего улья не вижу, ищу свободный": "Can't see my hive, looking for a free one",
   "Свободный улей не нашёл": "Couldn't find a free hive",
   "игра отключила от сервера, и вернуться не получилось. Зайди в Bee Swarm, займи улей и нажми старт": "the game disconnected and rejoining didn't work. Open Bee Swarm, claim a hive and press start",
