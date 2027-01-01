@@ -6,7 +6,10 @@ import (
 	"fmt"
 	"image"
 	"image/color"
+	"image/draw"
+	"image/png"
 	"math"
+	"os"
 	"strings"
 	"testing"
 )
@@ -95,6 +98,81 @@ func TestWrongWay(t *testing.T) {
 					}
 				})
 			}
+		}
+	}
+}
+
+// Снимки игроков у улья, сильно уменьшенные: красная и розовая площадка, камера на улей, от улья и вплотную.
+func TestVista(t *testing.T) {
+	for name, want := range map[string]int{"на-1": 1, "на-2": 1, "от-1": -1, "от-2": -1, "близко": 0} {
+		f, err := os.Open("testdata/vista/" + name + ".png")
+		if err != nil {
+			t.Fatal(err)
+		}
+		m, err := png.Decode(f)
+		f.Close()
+		if err != nil {
+			t.Fatal(err)
+		}
+		img := image.NewRGBA(m.Bounds())
+		draw.Draw(img, img.Rect, m, m.Bounds().Min, draw.Src)
+		if way, up, low := vista(img); way != want {
+			t.Errorf("%s: %d, пола вверху %.2f, внизу %.2f", name, way, up, low)
+		} else {
+			t.Logf("%s: вверху %.2f, внизу %.2f", name, up, low)
+		}
+		for y, h := 0, img.Rect.Dy(); y < h/2; y++ { // та же картинка вверх ногами говорит обратное
+			for x := range img.Rect.Dx() {
+				a, b := img.RGBAAt(x, y), img.RGBAAt(x, h-1-y)
+				img.SetRGBA(x, y, b)
+				img.SetRGBA(x, h-1-y, a)
+			}
+		}
+		if way, up, low := vista(img); way != -want {
+			t.Errorf("%s, наоборот: %d, пола вверху %.2f, внизу %.2f", name, way, up, low)
+		}
+	}
+}
+
+// TestFaceHivePad: площадка улья большая и цветная, пола вокруг персонажа не видно, и раньше макрос уходил к магазину, пока не замечал,
+// что стенки впереди нет. Теперь он видит это по всему экрану ещё у улья и не уходит совсем. Так каждый ресет, а не только первый.
+func TestFaceHivePad(t *testing.T) {
+	w := bssWorld(t)
+	for hive := 1; hive <= 6; hive++ {
+		for name, yaw := range map[string]func(int) float64{
+			"ровно": func(int) float64 { return 0 }, "от улья": func(int) float64 { return math.Pi },
+			"через раз": func(n int) float64 { return float64(n%2) * math.Pi },
+		} {
+			t.Run(fmt.Sprint(hive, name), func(t *testing.T) {
+				t.Parallel()
+				s := newSim()
+				s.from, s.sellSec = s.now, 5
+				settle(t, s, w, hive)
+				s.askew = yaw
+				floor := func(pad float64) func(x, z float64) (color.RGBA, bool) {
+					return func(x, z float64) (color.RGBA, bool) { // улей в z = 0
+						if z > -pad || z < -70 {
+							return color.RGBA{240, 130, 200, 255}, z <= 0 && z > -70
+						}
+						return color.RGBA{190, 220, 238, 255}, true
+					}
+				}
+				s.tint, s.vista = floor(28), floor(12)
+				e := newEngine(s, Store{t.TempDir()})
+				cfg := e.Config()
+				cfg.Learn, cfg.Hive, cfg.Field, cfg.MaxMin = "off", hive, "Mountain Top", 1
+				if err := e.SetConfig(cfg); err != nil {
+					t.Fatal(err)
+				}
+				st := run(t, s, e, func(x State) bool {
+					return strings.Count(strings.Join(x.Log, ""), "Фармлю") >= 3 || s.resets >= 5
+				})
+				log := strings.Join(st.Log, "\n")
+				if strings.Count(log, "Фармлю") < 3 || strings.Contains(log, "Пушку не нашёл") || strings.Contains(log, "Пошёл не к улью") ||
+					strings.Contains(log, "повернул её обратно") != (name != "ровно") {
+					t.Errorf("кругов %d, ресетов %d\n%s", st.Cycles, s.resets, log)
+				}
+			})
 		}
 	}
 }

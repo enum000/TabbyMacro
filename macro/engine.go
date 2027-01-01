@@ -185,6 +185,8 @@ type Engine struct {
 	slowTried  bool          // медленные нажатия не помогли, больше не пробовать
 	blinked    bool          // подсказка своего улья пропадала после клавиш ресета
 	noBlink    bool          // она не пропадает никогда, и по ней не понять, был ли ресет
+	swings     int           // сколько раз возвращал камеру, которую повернули мышкой
+	respites   int           // сколько раз подряд передохнул вместо остановки
 	stood      int           // сколько раз вставал на паузу
 	farmed     bool          // после прошлой сдачи был фарм
 
@@ -264,6 +266,7 @@ func newEngine(g Game, s Store) *Engine {
 	e.st.Collect = s.collected()
 	e.trail.here = &e.here
 	e.zones.path = s.zonesPath()
+	e.overran = s.ranPastLately()
 	return e
 }
 
@@ -1982,7 +1985,7 @@ func (e *Engine) Start() error {
 			}
 			switch {
 			case err == nil:
-				badHive, badField, lost, e.joins = 0, 0, 0, 0
+				badHive, badField, lost, e.joins, e.respites = 0, 0, 0, 0, 0
 				if r == queued { // поле по желанию квеста очередь не двигает
 					n++
 				}
@@ -2033,12 +2036,20 @@ func (e *Engine) Start() error {
 				e.say("Пришёл не в тот угол, начинаю круг заново")
 			case errors.Is(err, errCannon):
 				if badField++; badField >= maxBad {
-					return err
+					if err := e.respite(err); err != nil {
+						return err
+					}
+					badField = maxBad - 2
+					break
 				}
 				e.say("Пушку не нашёл, начинаю круг заново")
 			case errors.Is(err, errStuck):
 				if badField++; badField >= maxBad {
-					return err
+					if err := e.respite(err); err != nil {
+						return err
+					}
+					badField = maxBad - 2
+					break
 				}
 				e.say("Не смог обойти препятствие, начинаю круг заново")
 			case errors.Is(err, errKnocked): // дорога ни при чём: раз пыльца собиралась, работать можно дальше
@@ -2052,7 +2063,11 @@ func (e *Engine) Start() error {
 				e.say("Не уверен, куда смотрит камера. Начинаю круг с ресета")
 			case errors.Is(err, errLost):
 				if badField++; badField >= maxBad {
-					return errors.New("пыльца на поле «" + r.Name + "» не прибавляется. Проверь путь кнопкой «Проверить»")
+					if err := e.respite(errors.New("пыльца на поле «" + r.Name + "» не прибавляется. Проверь путь кнопкой «Проверить»")); err != nil {
+						return err
+					}
+					badField = maxBad - 2
+					break
 				}
 				e.keep("пыльца не прибавляется.png")
 				e.say("Пыльца не прибавляется, начинаю круг заново")
@@ -2079,6 +2094,26 @@ func (e *Engine) awaitGame() error {
 	}
 	e.phase("macro")
 	return e.adapt()
+}
+
+const (
+	respiteMost = 12 // это почти два часа. Если и тогда не вышло, нужен человек
+	respiteLong = 10 * time.Minute
+)
+
+// respite: поле раз за разом не выходит. Если в этом запуске круги уже удавались, путь верный, а мешает что-то временное: моб, который
+// убивает персонажа, или другой игрок. Тогда макрос ждёт и пробует снова, а не стоит до утра. Если не вышло ни разу, отдаёт ошибку.
+func (e *Engine) respite(err error) error {
+	if e.State().Cycles == 0 || e.respites >= respiteMost {
+		return err
+	}
+	e.respites++
+	wait := min(time.Duration(2*e.respites)*time.Minute, respiteLong)
+	e.mishap("errand", false, "Передышка вместо остановки: "+err.Error())
+	e.releaseAll()
+	e.say("Не получается несколько кругов подряд, пробую снова через %d мин", int(wait.Minutes()))
+	defer e.hitch("Жду и попробую снова")()
+	return e.sleep(wait)
 }
 
 // maxBad — сколько неудачных кругов подряд терпеть. Макрос с каждым разом меняет то, что не помогло, поэтому попыток несколько.

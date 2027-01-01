@@ -425,11 +425,29 @@ func (n *natroWalk) ramp() error {
 		n.inkOn(inkBetween(theMap().hive(max(1, n.e.Config().Hive)), spotXY{}))
 		defer func() { n.ink = road }()
 	}
-	if err := n.toWall(); err != nil {
-		return err
+	e := n.e
+	for try := 0; ; try++ {
+		was := e.swings
+		if err := n.toWall(); err != nil {
+			return err
+		}
+		if e.swings == was || e.loaded() || try == 2 {
+			// с запасом: если персонаж идёт медленнее, чем кажется, от дальних ульев он не доходил, а в углу всё равно стенка
+			if err := n.go1(KeyD, (9.2*natroHive(e.Config().Hive)-4)*natroTile*1.3+2*natroTile); err != nil {
+				return err
+			}
+		}
+		if e.swings == was || try == 2 || e.loaded() {
+			return nil
+		}
+		// Вернуть камеру мышью точно получается не у всех, а рюкзак ещё пустой: ресет ставит её надёжнее.
+		e.say("Камеру повернули мышкой у самого улья, начинаю от него заново")
+		if err := e.reset(e.Config()); err != nil {
+			return err
+		}
+		n.at = e.g.Now()
+		e.rested()
 	}
-	// с запасом: если персонаж идёт медленнее, чем кажется, от дальних ульев он не доходил, а в углу всё равно стенка
-	return n.go1(KeyD, (9.2*natroHive(n.e.Config().Hive)-4)*natroTile*1.3+2*natroTile)
 }
 
 const (
@@ -440,8 +458,12 @@ const (
 // toWall идёт от улья вперёд, до стенки за ульями: до неё 19 студов. Если персонаж прошёл намного больше и всё ещё не упёрся, значит,
 // камера смотрит от улья, чего faceHive по цвету пола не заметил. Тогда макрос поворачивает её кругом и идёт к стенке снова.
 func (n *natroWalk) toWall() error {
+	was := n.e.swings
 	if err := n.go1(KeyW, 5*natroTile); err != nil {
 		return err
+	}
+	if n.e.swings != was && !n.e.loaded() { // ramp начнёт от улья заново
+		return nil
 	}
 	free, err := n.open()
 	if err != nil || !free {
@@ -992,6 +1014,7 @@ func (e *Engine) natroFind() (found bool, err error) {
 	// лагах на бегу подсказка не успевает показаться, а то и вся площадка остаётся позади между двумя снимками. Слева от ульев стенки
 	// может и не быть, поэтому там вперёд идёт немного.
 	n.calm, e.overran = true, true
+	e.store.ranPast()
 	if err := n.steps(natroStride{KeyD, 11}, natroStride{KeyW, 8}, natroStride{KeyS, midPad}); err != nil {
 		return false, err
 	}
@@ -1006,6 +1029,17 @@ func (e *Engine) natroFind() (found bool, err error) {
 		return ok, err
 	}
 	return n.prompt(KeyA, 9*time.Second, anyPrompt)
+}
+
+// Кто пробегает мимо своего улья, у того это повторяется почти каждый круг. Поэтому макрос помнит об этом и после перезапуска: первый
+// поиск потерять жалко, второй идёт почти минуту, и человек останавливал макрос посреди него, с полным рюкзаком.
+const ranPastLong = 3 * 24 * time.Hour
+
+func (s Store) ranPastPath() string { return filepath.Join(s.dir, "мимо улья.json") }
+func (s Store) ranPast()            { os.WriteFile(s.ranPastPath(), []byte("true"), 0o644) }
+func (s Store) ranPastLately() bool {
+	f, err := os.Stat(s.ranPastPath())
+	return err == nil && time.Since(f.ModTime()) < ranPastLong
 }
 
 const (

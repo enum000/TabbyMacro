@@ -81,6 +81,7 @@ type sim struct {
 	escLag        time.Duration                 // через сколько после Esc меню начинает слушать клавиши
 	escAt         time.Time
 	prop          bool                                  // когда камера смотрит от улья, сам улей подпирает её сзади: она вплотную, и пола не видно
+	vista         func(x, z float64) (color.RGBA, bool) // то же для всего экрана
 	tint          func(x, z float64) (color.RGBA, bool) // настоящий цвет земли; false — цветы, их рисует узор
 	veil          func() haze                           // цветная пелена поверх всего экрана
 	plain         func(x, z float64) bool               // здесь земля полосатая вдоль хода: не видно, идёт персонаж или стоит
@@ -580,6 +581,13 @@ func (s *sim) Capture(r image.Rectangle) (*image.RGBA, error) {
 	}
 	if size := image.Pt(1280, 720); r == wholeBox(size) {
 		s.paintAll(img, lens{size, camPitch})
+		return img, nil
+	}
+	if r == vistaBox(image.Pt(1280, 720)) { // весь экран: улей здесь не нарисован, только пол перед ним
+		if x, z := s.under(); s.vista != nil && s.flying.IsZero() && !s.propped(z) {
+			paintGround(img, lens{image.Pt(1280, 720), camPitch}, x, z, s.yaw, false, nil)
+			tintGround(img, lens{image.Pt(1280, 720), camPitch}, x, z, s.yaw, s.vista)
+		}
 		return img, nil
 	}
 	if r.Min.Y == iconTop {

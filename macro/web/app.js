@@ -335,7 +335,7 @@ const gates = {
 
 const unfresh = new Set() // на эти сообщения об обновлении уже ответили
 // news — что нового в этой версии, коротко. Меняется с каждым выпуском.
-const news = ['0.23.10', 'Если ресет не сработал, сам нажмёт его ещё раз, медленнее', 'Лучше ставит камеру у улья']
+const news = ['0.23.11', 'Видит, что камера смотрит от улья, и не уходит к магазину', 'Точнее возвращает камеру, если её повернули мышкой']
 const freshPage = () => button('freshpage', 'Что нового', () => post('update/page').then(v => v.error && toast(upper(v.error), true)))
 const freshGo = () => button('freshgo', 'Обновить', () => post('update').then(v => v.error && toast(upper(v.error), true)), false, 'main')
 // freshNow — что сказать об обновлении: ключ, слова, плохо ли это и кнопки.

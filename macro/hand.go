@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"math"
 	"time"
 )
@@ -12,7 +13,9 @@ import (
 const (
 	handLeast = 6                      // точек мыши: случайный щелчок правой кнопкой камеру почти не двигает
 	handQuiet = 300 * time.Millisecond // столько мышь не трогают: человек закончил
-	handStep  = 40                     // за одно движение: слишком резкое игра может принять не целиком
+	warpSure  = .55
+	warpMore  = .3
+	handStep  = 40 // за одно движение: слишком резкое игра может принять не целиком
 )
 
 // swing — на сколько человек повёл мышь, пока зажата правая кнопка. held — держит ли он её сейчас.
@@ -51,6 +54,13 @@ func (e *Engine) handed() error {
 	}
 	e.righting = true
 	defer func() { e.righting = false }()
+	var before *plate // земля до того, как камеру повернули: по ней видно, туда ли она вернулась
+	if e.yaw == 0 {
+		before = e.pad
+	}
+	if e.vigil.last != nil && e.vigil.view == e.yaw {
+		before = e.vigil.last.plate()
+	}
 	return e.stand("Камеру повернули мышкой, жду", "Вернул камеру на место, продолжаю", func() error {
 		rest := e.vigil.rest // земля поворачивается вместе с камерой, и это не похоже на гибель
 		e.vigil.rest = true
@@ -69,14 +79,44 @@ func (e *Engine) handed() error {
 		if e.hands++; e.hands == 1 {
 			e.mishap("errand", true, "Камеру повернули мышкой, вернул на место")
 		}
-		return e.swingBack()
+		if err := e.swingBack(); err != nil {
+			return err
+		}
+		return e.upright(before)
 	})
+}
+
+// upright сверяет камеру с землёй до поворота. С ускорением мыши в Windows игра поворачивает камеру не настолько, насколько сдвинули
+// мышь, и обратный путь выходит другим: камера вставала на 45° и больше мимо, и персонаж уходил от улья или с поля (1 января).
+func (e *Engine) upright(before *plate) error {
+	now := e.groundNow(camPitch).plate()
+	if before == nil || now == nil {
+		return nil
+	}
+	// Персонаж тот же самый и стоит там же, поэтому верить можно и меньшему сходству, чем после гибели, лишь бы без поворота было намного хуже.
+	was := before.seek(now, spotXY{}, padReach).like
+	best, turn := was+warpMore, 0
+	for n := 1; n < 8; n++ {
+		if f := before.seek(now.spun(-n), spotXY{}, padReach); f.place() && f.like > max(best, warpSure) {
+			best, turn = f.like, n
+		}
+	}
+	if turn == 0 {
+		return nil
+	}
+	e.say("Камера вернулась не туда, поправляю по земле")
+	e.mishap("errand", true, fmt.Sprintf("После мышки камера встала мимо на %d°, сходство %.0f%% и %.0f%%. Поправил", 45*around8(turn), was*100, best*100))
+	yaw := e.yaw
+	err := e.turn(-around8(turn))
+	e.yaw = yaw // макрос и считал, что она стоит как надо
+	return err
 }
 
 func (e *Engine) swingBack() error {
 	dx := e.swung.dx
 	e.swung = swing{}
 	if dx != 0 {
+		e.swings++
 		e.g.CenterMouse()
 		if err := e.press(MouseR, true); err != nil {
 			return err
