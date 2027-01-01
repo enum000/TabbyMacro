@@ -335,7 +335,7 @@ const gates = {
 
 const unfresh = new Set() // на эти сообщения об обновлении уже ответили
 // news — что нового в этой версии, коротко. Меняется с каждым выпуском.
-const news = ['0.23.8', 'Вход больше не обрывается на «Нет связи с сервером»', 'Если улья не видно, макрос сам откроет игру заново']
+const news = ['0.23.9', 'Если пошёл от улья в обратную сторону, сам это заметит и развернётся', 'Реже пробегает мимо своего улья']
 const freshPage = () => button('freshpage', 'Что нового', () => post('update/page').then(v => v.error && toast(upper(v.error), true)))
 const freshGo = () => button('freshgo', 'Обновить', () => post('update').then(v => v.error && toast(upper(v.error), true)), false, 'main')
 // freshNow — что сказать об обновлении: ключ, слова, плохо ли это и кнопки.

@@ -425,11 +425,66 @@ func (n *natroWalk) ramp() error {
 		n.inkOn(inkBetween(theMap().hive(max(1, n.e.Config().Hive)), spotXY{}))
 		defer func() { n.ink = road }()
 	}
-	if err := n.go1(KeyW, 5*natroTile); err != nil {
+	if err := n.toWall(); err != nil {
 		return err
 	}
 	// с запасом: если персонаж идёт медленнее, чем кажется, от дальних ульев он не доходил, а в углу всё равно стенка
 	return n.go1(KeyD, (9.2*natroHive(n.e.Config().Hive)-4)*natroTile*1.3+2*natroTile)
+}
+
+const (
+	wallPeek  = 3.5 // студов ходьбы между снимками земли
+	wallPeeks = 4   // столько раз подряд земля уехала, как на открытом месте, хотя впереди должна быть стенка
+)
+
+// toWall идёт от улья вперёд, до стенки за ульями: до неё 19 студов. Если персонаж прошёл намного больше и всё ещё не упёрся, значит,
+// камера смотрит от улья, чего faceHive по цвету пола не заметил. Тогда макрос поворачивает её кругом и идёт к стенке снова.
+func (n *natroWalk) toWall() error {
+	if err := n.go1(KeyW, 5*natroTile); err != nil {
+		return err
+	}
+	free, err := n.open()
+	if err != nil || !free {
+		return err
+	}
+	e := n.e
+	e.keep("пошёл от улья.png")
+	e.say("Пошёл не к улью, а от него, поворачиваю камеру кругом")
+	if err := e.about(); err != nil {
+		return err
+	}
+	e.pad = nil // этот отпечаток снят с повёрнутой камерой
+	n.at = e.g.Now()
+	e.rested()
+	if err := n.go1(KeyW, 10*natroTile+wallPeek*wallPeeks); err != nil {
+		return err
+	}
+	if free, err = n.open(); err != nil {
+		return err
+	}
+	e.mishap("errand", !free, "Пошёл от улья, повернул камеру кругом. "+e.facing+". "+e.gait())
+	return nil
+}
+
+// open: персонаж идёт вперёд и ни во что не упирается. Если по земле не понять, отвечает «нет».
+func (n *natroWalk) open() (bool, error) {
+	e := n.e
+	if err := n.key(KeyW, true); err != nil {
+		return false, err
+	}
+	defer n.key(KeyW, false)
+	was := e.groundNow(camPitch)
+	for range wallPeeks {
+		if _, err := n.walkTill(wallPeek, nil); err != nil {
+			return false, err
+		}
+		now := e.groundNow(camPitch)
+		if far, sure := shifted(was, now, 0, 1, wallPeek); !sure || far < wallPeek/2 {
+			return false, nil
+		}
+		was = now
+	}
+	return true, nil
 }
 
 // natroHive: у Natro первый улей стоит у пушки, а у нас там шестой.
@@ -483,7 +538,16 @@ func (n *natroWalk) cannon() error {
 	return errCannon
 }
 
+// leap прыгает на выступ. Если прямо в прыжке впереди открыли другое окно, клавиши отпустились, и он прыгает ещё раз.
 func (n *natroWalk) leap() error {
+	was := n.e.stood
+	if err := n.leap1(); err != nil || n.e.stood == was {
+		return err
+	}
+	return n.leap1()
+}
+
+func (n *natroWalk) leap1() error {
 	e := n.e
 	for _, k := range []Key{KeySpace, KeyD} {
 		if err := n.key(k, true); err != nil {
@@ -905,6 +969,12 @@ func (e *Engine) natroFind() (found bool, err error) {
 	n := &natroWalk{e: e, at: e.g.Now()}
 	e.rested()
 	n.inkOn(inkBetween(theMap().hive(hives), theMap().hive(max(1, e.Config().Hive))))
+	if loaded && e.overran { // уже пробегал мимо: сразу идёт по середине площадок и с остановками, как второй поиск
+		n.calm = true
+		if err := n.steps(natroStride{KeyW, 8}, natroStride{KeyS, midPad}); err != nil {
+			return false, err
+		}
+	}
 	if ok, err := n.prompt(KeyA, 9*time.Second, kind); ok || err != nil || !loaded {
 		return ok, err
 	}
@@ -921,7 +991,7 @@ func (e *Engine) natroFind() (found bool, err error) {
 	// Стенка за ульями почти ровная, и отсчёт от неё ставит его на середину площадок. Ищет с остановками: с Haste и при
 	// лагах на бегу подсказка не успевает показаться, а то и вся площадка остаётся позади между двумя снимками. Слева от ульев стенки
 	// может и не быть, поэтому там вперёд идёт немного.
-	n.calm = true
+	n.calm, e.overran = true, true
 	if err := n.steps(natroStride{KeyD, 11}, natroStride{KeyW, 8}, natroStride{KeyS, midPad}); err != nil {
 		return false, err
 	}

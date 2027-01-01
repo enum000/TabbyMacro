@@ -47,3 +47,32 @@ func TestPineHomeLags(t *testing.T) {
 		t.Error("слишком часто мимо")
 	}
 }
+
+// TestLatePrompt: подсказка у улья появляется с опозданием, и на бегу её не поймать. После первого
+// промаха макрос сразу ищет улей по середине площадок и больше мимо не ходит.
+func TestLatePrompt(t *testing.T) {
+	w := bssWorld(t)
+	for _, late := range []time.Duration{300 * time.Millisecond, 400 * time.Millisecond} {
+		for hive := 1; hive <= 6; hive++ {
+			t.Run(fmt.Sprint(late, " ", hive), func(t *testing.T) {
+				t.Parallel()
+				s := newSim()
+				s.from, s.sellSec, s.slowHint = s.now, 5, late
+				settle(t, s, w, hive)
+				e := newEngine(s, Store{t.TempDir()})
+				cfg := e.Config()
+				cfg.Learn, cfg.Hive, cfg.Field, cfg.MaxMin = "off", hive, "Pine Tree", 1
+				if err := e.SetConfig(cfg); err != nil {
+					t.Fatal(err)
+				}
+				s.haste = func(time.Duration) int { return 0 }
+				st := run(t, s, e, func(x State) bool { return x.Cycles >= 4 })
+				n := strings.Count(strings.Join(st.Log, "\n"), "Свой улей не нашёл")
+				t.Logf("мимо %d, пропало %.2f", n, s.lost)
+				if n > 1 || s.lost > 0 {
+					t.Error(st.Log)
+				}
+			})
+		}
+	}
+}

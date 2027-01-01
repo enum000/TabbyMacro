@@ -103,11 +103,15 @@ func (e *Engine) comeBack(was bool, most time.Duration) error {
 	for {
 		now := e.g.Now()
 		gone := now.Sub(from)
-		if was || gone >= most {
-			return e.sleep(most - gone)
+		if gone >= most {
+			return nil
 		}
 		own := e.hiveHint() != noHint
+		if !own && e.hint() == noHint { // игра поставит камеру ровно, когда персонаж появится. Всё, что повернули позже, макрос вернёт сам
+			e.forgetSwing()
+		}
 		switch {
+		case was:
 		case own && gone < backLeast:
 			was = true
 		case !own:

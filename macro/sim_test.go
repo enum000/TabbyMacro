@@ -78,6 +78,7 @@ type sim struct {
 	hidden        bool                                  // числа на шаре не видно
 	boxes         []rock                                // препятствия
 	lag           func(shot bool) time.Duration         // на сколько компьютер запаздывает: со снимком и просто так
+	prop          bool                                  // когда камера смотрит от улья, сам улей подпирает её сзади: она вплотную, и пола не видно
 	tint          func(x, z float64) (color.RGBA, bool) // настоящий цвет земли; false — цветы, их рисует узор
 	veil          func() haze                           // цветная пелена поверх всего экрана
 	plain         func(x, z float64) bool               // здесь земля полосатая вдоль хода: не видно, идёт персонаж или стоит
@@ -87,6 +88,8 @@ type sim struct {
 	drag          time.Time               // до этого времени персонаж еле идёт
 	other         func(x, z float64) bool // где земля не такая, как раньше
 	wild          bool                    // земля нигде не повторяется, как в игре
+	slowHint      time.Duration           // подсказка у улья появляется не сразу
+	came          time.Time               // когда подошёл к улью
 	homeless      bool                    // своего улья нет: появляется не у него
 	free1         func() bool             // стоит у свободного улья
 	claim         func()                  // занимает его
@@ -165,6 +168,8 @@ func paintGround(img *image.RGBA, l lens, px, pz, yaw float64, wild bool, other 
 		}
 	}
 }
+
+func (s *sim) propped(z float64) bool { return s.prop && math.Cos(s.yaw) < 0 && math.Abs(z) < 6 }
 
 // tintGround закрашивает землю её настоящим цветом там, где он известен.
 func tintGround(img *image.RGBA, l lens, px, pz, yaw float64, tint func(x, z float64) (color.RGBA, bool)) {
@@ -564,7 +569,7 @@ func (s *sim) Capture(r image.Rectangle) (*image.RGBA, error) {
 			z = math.Inf(1)
 		}
 		paintGround(img, l, x, z, s.yaw, s.wild, s.other)
-		if !s.popup.Empty() {
+		if !s.popup.Empty() || s.propped(z) {
 			tintGround(img, l, x, z, s.yaw, func(x, z float64) (color.RGBA, bool) { return color.RGBA{40, 30, 30, 255}, true })
 		} else if s.tint != nil && !math.IsInf(z, 1) {
 			tintGround(img, l, x, z, s.yaw, s.tint)
@@ -587,6 +592,12 @@ func (s *sim) Capture(r image.Rectangle) (*image.RGBA, error) {
 	}
 	x0, x1 := 704, 947
 	own := !s.homeless && s.dead.IsZero() && math.Hypot(s.x-s.hx, s.z) < 5 && !(s.shy && s.bag > 0)
+	if !own {
+		s.came = time.Time{}
+	} else if s.came.IsZero() {
+		s.came = s.now
+	}
+	own = own && s.now.Sub(s.came) >= s.slowHint
 	hint := own || s.atCannon() && !s.mute || s.now.Before(s.pot) || s.homeless && s.dead.IsZero() && s.free1 != nil && s.free1()
 	row := make([]uint8, 4*r.Dx())
 	far := 0.0
@@ -691,7 +702,7 @@ func (s *sim) paintAll(land *image.RGBA, l lens) {
 	if s.tint != nil {
 		tintGround(land, l, x, z, s.yaw, s.tint)
 	}
-	if !s.popup.Empty() {
+	if !s.popup.Empty() || s.propped(z) {
 		tintGround(land, l, x, z, s.yaw, func(x, z float64) (color.RGBA, bool) { return color.RGBA{40, 30, 30, 255}, true })
 	}
 }

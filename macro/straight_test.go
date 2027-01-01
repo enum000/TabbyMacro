@@ -3,6 +3,7 @@
 package main
 
 import (
+	"fmt"
 	"image"
 	"image/color"
 	"math"
@@ -37,12 +38,14 @@ func TestFaceHive(t *testing.T) {
 	for name, c := range map[string]struct {
 		yaw   float64
 		popup bool
+		prop  bool
 		said  string
 	}{
-		"ровно":      {0, false, ""},
-		"от улья":    {math.Pi, false, "Камера смотрела от улья"},
-		"окно пчелы": {0, true, "Камеру у улья что-то закрывало"},
-		"и то и то":  {math.Pi, true, "Камера смотрела от улья"},
+		"ровно":       {0, false, false, ""},
+		"от улья":     {math.Pi, false, false, "Камера смотрела от улья"},
+		"окно пчелы":  {0, true, false, "Камеру у улья что-то закрывало"},
+		"и то и то":   {math.Pi, true, false, "Камера смотрела от улья"},
+		"подпёр улей": {math.Pi, false, true, "Камера смотрела от улья"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
@@ -50,6 +53,7 @@ func TestFaceHive(t *testing.T) {
 			s.tint = func(x, z float64) (color.RGBA, bool) { // голубой пол перед ульями, улей в z = 0
 				return color.RGBA{190, 220, 238, 255}, z < -6 && z > -45
 			}
+			s.prop = c.prop
 			s.askew = func(int) float64 {
 				if c.popup {
 					s.popup = image.Rect(500, 180, 780, 540)
@@ -62,5 +66,35 @@ func TestFaceHive(t *testing.T) {
 				t.Errorf("кругов %d, ресетов %d\n%s", st.Cycles, s.resets, log)
 			}
 		})
+	}
+}
+
+// TestWrongWay: после ресета камера смотрит от улья, а пол у улья такой, что по нему этого не видно. Макрос замечает, что стенки впереди нет.
+func TestWrongWay(t *testing.T) {
+	w := bssWorld(t)
+	for hive := 1; hive <= 6; hive++ {
+		for _, yaw := range []float64{0, math.Pi} {
+			for _, fast := range []float64{.75, 1} {
+				t.Run(fmt.Sprint(hive, yaw != 0, fast), func(t *testing.T) {
+					t.Parallel()
+					s := newSim()
+					s.from, s.sellSec = s.now, 5
+					m := settle(t, s, w, hive)
+					m.fast = fast
+					s.askew = func(int) float64 { return yaw }
+					e := newEngine(s, Store{t.TempDir()})
+					cfg := e.Config()
+					cfg.Learn, cfg.Hive, cfg.Field, cfg.MaxMin = "off", hive, "Mountain Top", 1
+					if err := e.SetConfig(cfg); err != nil {
+						t.Fatal(err)
+					}
+					st := run(t, s, e, func(x State) bool { return x.Cycles >= 1 || s.resets >= 3 })
+					log := strings.Join(st.Log, "\n")
+					if strings.Contains(log, "Пушку не нашёл") || strings.Contains(log, "Пошёл не к улью") != (yaw != 0) {
+						t.Errorf("кругов %d, ресетов %d\n%s", st.Cycles, s.resets, log)
+					}
+				})
+			}
+		}
 	}
 }

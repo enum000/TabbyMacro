@@ -98,6 +98,7 @@ func (e *Engine) stand(why, then string, wait func() error) error {
 	}
 	d := e.g.Now().Sub(from)
 	e.rest += d
+	e.stood++
 	e.textAt = e.g.Now()
 	e.income.shift(d)
 	return nil

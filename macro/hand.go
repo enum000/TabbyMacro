@@ -41,7 +41,7 @@ func (e *Engine) forgetSwing() {
 // swayed: камеру повернул человек, и её надо вернуть.
 func (e *Engine) swayed() bool {
 	e.takeSwing()
-	return !e.righting && !e.numb && abs(e.swung.dx)+abs(e.swung.dy) >= handLeast
+	return !e.righting && !e.rising && !e.numb && abs(e.swung.dx)+abs(e.swung.dy) >= handLeast
 }
 
 // handed возвращает камеру на место, если её повернул человек.

@@ -109,6 +109,7 @@ type Engine struct {
 	quest       questEye        // квесты, см. quest.go
 	natroMiss   map[string]int  // сколько раз пришёл на поле, а пыльцы нет
 	natroBad    map[string]int  // сколько раз подряд не дошёл домой с этого поля
+	overran     bool            // пробегал мимо своего улья: дальше ищет его медленно с первого раза
 	fieldYaw    int             // как стояла камера, когда пришёл на поле
 	g           Game
 	store       Store
@@ -147,9 +148,10 @@ type Engine struct {
 	meter      speedo
 	seen       bool // она прочитана в меню игры, а не посчитана по Haste
 	views      album
-	cornerSeen bool // угол у пушки хоть раз совпал со снимком
-	offs       int  // сколько раз подряд он пришёл от улья совсем не в тот угол
-	floorless  bool // у улья пола не видно, и поправить это не вышло
+	cornerSeen bool   // угол у пушки хоть раз совпал со снимком
+	offs       int    // сколько раз подряд он пришёл от улья совсем не в тот угол
+	facing     string // что после ресета показал пол у улья, для записи о сбое
+	floorless  bool   // у улья пола не видно, и поправить это не вышло
 	partFrom   struct {
 		at, corner spotXY // откуда вышел в угол поля и где этот угол
 		known      bool
@@ -179,6 +181,7 @@ type Engine struct {
 	full       bool        // ушёл с поля, потому что рюкзак набился
 	income     income
 	rest       time.Duration // простоял на паузе, см. pause.go
+	stood      int           // сколько раз вставал на паузу
 	farmed     bool          // после прошлой сдачи был фарм
 
 	gate    func() error                         // можно ли сейчас работать, см. access.go
@@ -202,6 +205,7 @@ type Engine struct {
 	jumped   time.Time            // когда был прыжок
 	swung    swing                // на сколько камеру повернул человек
 	righting bool                 // макрос как раз возвращает её
+	rising   bool                 // персонаж появляется после ресета, и камеру вот-вот поставит ровно сама игра
 	hands    int                  // сколько раз возвращал
 	joins    int                  // сколько раз подряд заходил в игру снова, см. rejoin.go
 	numb     bool                 // чужие движения мыши от своих не отличить
@@ -369,7 +373,11 @@ func (e *Engine) begin(mode string, work func() error) error {
 			e.spill("макрос остановился")
 		}
 		if errors.Is(err, errStop) {
-			e.mishap("left", true, "")
+			text := ""
+			if at == stOut { // остановил по дороге к пушке: может быть, персонаж шёл не туда
+				text = e.facing + ". " + e.gait()
+			}
+			e.mishap("left", true, text)
 		} else if err != nil {
 			e.mishap("stop", false, err.Error())
 		}
@@ -723,6 +731,9 @@ func (e *Engine) reset(cfg Config) error {
 // respawn — сам ресет: меню Roblox и ожидание, пока персонаж появится.
 func (e *Engine) respawn(cfg Config) error {
 	was := e.hiveHint() != noHint
+	e.forgetSwing()
+	e.rising = true
+	defer func() { e.rising = false }()
 	for _, k := range []Key{KeyEsc, KeyR, KeyEnter} {
 		if err := e.tap(k); err != nil {
 			return err
@@ -734,7 +745,6 @@ func (e *Engine) respawn(cfg Config) error {
 	if err := e.comeBack(was, time.Duration(cfg.Respawn)*time.Second); err != nil {
 		return err
 	}
-	e.forgetSwing()
 	return nil
 }
 

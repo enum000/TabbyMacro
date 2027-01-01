@@ -111,3 +111,60 @@ func TestHandOften(t *testing.T) {
 		})
 	}
 }
+
+// TestHandReset: человек крутит камеру, пока макрос делает ресет. Игра сама ставит её ровно, когда персонаж появляется, и прежде макрос
+// после этого ещё раз возвращал её на столько же: камера смотрела от улья, и дорога к пушке уходила в другую сторону.
+func TestHandReset(t *testing.T) {
+	w := bssWorld(t)
+	for _, away := range []bool{false, true} { // ресет у самого улья и вдали от него
+		for _, at := range []float64{.5, 2, 4, 5, 5.7, 6.5, 7.5} {
+			for _, dx := range []int{125, 500} { // четверть и половина круга
+				t.Run(fmt.Sprint(away, at, dx), func(t *testing.T) {
+					t.Parallel()
+					s := newSim()
+					s.from, s.rounds = s.now, true
+					m := settle(t, s, w, 3)
+					e := newEngine(s, Store{t.TempDir()})
+					cfg := e.Config()
+					cfg.Hive, cfg.Field = 3, "Pepper"
+					if err := e.SetConfig(cfg); err != nil {
+						t.Fatal(err)
+					}
+					e.stop, e.speed = make(chan struct{}), 28
+					if err := e.reset(cfg); err != nil {
+						t.Fatal(err)
+					}
+					if p, ok := w.Place("field", "Dandelion"); away && ok {
+						m.put(p.At)
+					}
+					start, left := s.now, dx
+					spy := s.spy
+					s.spy = func() {
+						spy()
+						if left == 0 || s.now.Sub(start).Seconds() < at {
+							return
+						}
+						d := min(12, left)
+						left -= d
+						s.hand.dx, s.hand.held = s.hand.dx+d, left != 0
+						s.yaw += float64(d) * .36 * math.Pi / 180
+					}
+					if err := e.reset(cfg); err != nil {
+						t.Fatal(err)
+					}
+					for left != 0 {
+						if err := e.sleep(100 * time.Millisecond); err != nil {
+							t.Fatal(err)
+						}
+					}
+					if err := e.sleep(time.Second); err != nil {
+						t.Fatal(err)
+					}
+					if off := math.Remainder(s.yaw, 2*math.Pi) * 180 / math.Pi; math.Abs(off) > 3 {
+						t.Errorf("камера смотрит в сторону на %.0f°: %v", off, e.State().Log)
+					}
+				})
+			}
+		}
+	}
+}
