@@ -150,7 +150,7 @@ func (a *Access) enter() error {
 	err := a.hub.post("enter", nil, &in)
 	if err == nil && (k.Build != version || len(k.Kit) == 0) {
 		k.Kit = nil
-		if err = a.hub.post("kit", nil, &k.Kit); err == nil {
+		if k.Kit, err = a.hub.kit(); err == nil {
 			k.Build = version
 		}
 	}

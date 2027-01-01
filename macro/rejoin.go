@@ -251,6 +251,15 @@ func (e *Engine) rejoin(d dialog, seen bool) error {
 			return err
 		}
 	}
+	if err := e.relaunch(); err != nil {
+		return err
+	}
+	e.mishap("errand", true, "Связь пропала, открыл игру заново")
+	return nil
+}
+
+// relaunch закрывает игру, открывает её по ссылке и ждёт, пока она загрузится.
+func (e *Engine) relaunch() error {
 	g, can := e.g.(interface{ Relaunch(link string) error })
 	if !can {
 		return errKicked
@@ -264,8 +273,24 @@ func (e *Engine) rejoin(d dialog, seen bool) error {
 	} else if !in {
 		return errKicked
 	}
-	e.mishap("errand", true, "Связь пропала, открыл игру заново")
 	return nil
+}
+
+// anew: улей так и не нашёлся, хотя игра идёт, и макрос остановился бы до утра. Вместо этого он открывает игру заново: на новом
+// сервере улей можно занять с чистого листа. why — с чем остановиться, если и это уже не помогло.
+func (e *Engine) anew(cfg Config, why error) error {
+	if e.joins++; !cfg.Rejoin || e.joins > joinTries {
+		return why
+	}
+	e.keep("улья не видно.png")
+	e.stage(0)
+	if err := e.relaunch(); errors.Is(err, errKicked) {
+		return why
+	} else if err != nil {
+		return err
+	}
+	e.mishap("errand", true, "Улья не видно, открыл игру заново")
+	return e.claim(cfg, true)
 }
 
 // joined ждёт, пока игра загрузится: видно рюкзак, и камера слушается.
@@ -338,7 +363,7 @@ func (e *Engine) claim(cfg Config, fresh bool) error {
 		}
 	}
 	e.keep("не нашёл свободный улей.png")
-	e.mishap("nohome", false, "Свободный улей не нашёл")
+	e.mishap("nohome", false, fmt.Sprintf("Свободный улей не нашёл, %s", e.terrain()))
 	return nil
 }
 

@@ -1949,7 +1949,16 @@ func (e *Engine) Start() error {
 				e.say("Улей не принял пыльцу, пробую ещё раз")
 			case errors.Is(err, errHome):
 				if badHive++; badHive >= maxBad {
-					return err
+					if err := e.anew(cfg, err); errors.Is(err, errFocus) || errors.Is(err, errMoved) {
+						e.releaseAll()
+						if err := e.awaitGame(); err != nil {
+							return err
+						}
+					} else if err != nil {
+						return err
+					}
+					badHive = 0
+					break
 				}
 				e.keep("после ресета.png")
 				if badHive == 1 || badHive == maxBad-1 {

@@ -201,6 +201,8 @@ type natroWalk struct {
 	jumped time.Time    // когда нажал пробел
 	saw    int          // сколько подсказок встретил у ульев
 	alien  int          // и сколько из них не свои
+	gone   int          // подсказка была, но пропала, пока он к ней возвращался
+	trades int          // вместо улья предлагали обмен
 	calm   bool         // ищет подсказку с остановками
 }
 
@@ -538,6 +540,7 @@ func (n *natroWalk) prompt(k Key, most time.Duration, kind natroPrompt) (bool, e
 		}
 		n.at = e.g.Now()
 		if e.trading() {
+			n.trades++
 			continue
 		}
 		if kind == ownPrompt {
@@ -584,6 +587,7 @@ func (n *natroWalk) prompt(k Key, most time.Duration, kind natroPrompt) (bool, e
 		if kind == cannonPrompt {
 			return false, nil
 		}
+		n.gone++
 		// Мелькнула и пропала: сосед отошёл от своего улья. Свой улей дальше, и макрос продолжает путь к нему.
 		if err := n.key(k, true); err != nil {
 			return false, err
@@ -906,7 +910,7 @@ func (e *Engine) natroFind() (found bool, err error) {
 	}
 	// Мимо: столкнули, задержался лаг или кто-то стоял на дороге. Ресет опустошит рюкзак, поэтому сначала проходит вдоль ульев
 	// обратно, а если и так нет, то выравнивается в углу у пушки, как авторы дорог, и идёт ещё раз.
-	first := fmt.Sprintf("надписей %d, чужих %d, строго %v, %s", n.saw, n.alien, kind == ownPrompt, e.terrain())
+	first := fmt.Sprintf("надписей %d, чужих %d, пропало %d, обменов %d, строго %v, %s", n.saw, n.alien, n.gone, n.trades, kind == ownPrompt, e.terrain())
 	e.say("Свой улей не нашёл, а рюкзак не пустой. Прохожу вдоль ульев ещё раз")
 	defer e.hitch("Улей не нашёл, ищу ещё раз")()
 	defer func() {

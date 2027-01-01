@@ -35,7 +35,7 @@ func TestMissedHive(t *testing.T) {
 		s.homeless = s.homeless || s.onField > 20*time.Second
 	}
 	st := run(t, s, e, func(State) bool { return len(got) > 0 })
-	want := regexp.MustCompile(`^Скорость .*, Haste \d+; надписей \d+, чужих \d+, строго (true|false), земля; в конце \d+ и \d+$`)
+	want := regexp.MustCompile(`^Скорость .*, Haste \d+; надписей \d+, чужих \d+, пропало \d+, обменов \d+, строго (true|false), земля; в конце \d+ и \d+$`)
 	if len(got) == 0 || !want.MatchString(got[0].Text) || len([]rune(got[0].Text)) > 200 {
 		t.Fatalf("запись о сбое: %+v, %v", got, st.Log)
 	}

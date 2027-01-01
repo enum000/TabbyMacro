@@ -37,6 +37,11 @@ func init() {
 		panic(err)
 	}
 	if out := os.Getenv("TABBY_KIT"); out != "" {
+		if key, err := os.ReadFile(os.Getenv("TABBY_KIT_KEY")); err == nil { // запечатанный, он поедет внутри программы
+			if b, err = sealKit(b, key); err != nil {
+				panic(err)
+			}
+		}
 		if err := os.WriteFile(out, b, 0o600); err != nil {
 			panic(err)
 		}

@@ -44,7 +44,7 @@ func (h hubError) Error() string { return h.Text }
 // errNoHub: сборка создателя, сервера у неё нет.
 var errNoHub = errors.New("сервер ещё не подключён, каталог заработает позже")
 
-var errNoLink = errors.New("нет связи с сервером Tabby Macro. Проверь интернет")
+var errNoLink = errors.New("нет связи с сервером Tabby Macro. Проверь интернет или включи VPN")
 
 func newHub(addr, key string) (*Hub, error) {
 	key, door, _ := strings.Cut(key, ".")
@@ -68,7 +68,10 @@ func newHub(addr, key string) (*Hub, error) {
 			return nil
 		}}
 	tr := &http.Transport{TLSClientConfig: conf, ForceAttemptHTTP2: true, IdleConnTimeout: 90 * time.Second, TLSHandshakeTimeout: 10 * time.Second, ResponseHeaderTimeout: 40 * time.Second}
-	return &Hub{url: "https://" + addr + "/v1/", key: k, door: door, http: &http.Client{Transport: tr, Timeout: 45 * time.Second}, stream: &http.Client{Transport: tr.Clone()}}, nil
+	// Каждый запрос идёт по новому соединению: старое у людей за фильтрами провайдера замирает после первых 16 КБ.
+	once := tr.Clone()
+	once.DisableKeepAlives = true
+	return &Hub{url: "https://" + addr + "/v1/", key: k, door: door, http: &http.Client{Transport: once, Timeout: 45 * time.Second}, stream: &http.Client{Transport: tr.Clone()}}, nil
 }
 
 func (h *Hub) request(ctx context.Context, method, path string, body io.Reader) *http.Request {
@@ -76,6 +79,9 @@ func (h *Hub) request(ctx context.Context, method, path string, body io.Reader) 
 	r.Header.Set("X-Version", version)
 	if path == "kit" {
 		r.Header.Set("X-Version", kitVersion)
+		if len(kitBox) > 0 {
+			r.Header.Set("X-Version", boxVersion)
+		}
 	}
 	r.Header.Set("X-Door", h.door)
 	r.Header.Set("X-Device", h.device)

@@ -15,4 +15,5 @@ bss.json
 журнал*.txt
 Данные макроса*/
 macro/macro
+*.box
 *.net

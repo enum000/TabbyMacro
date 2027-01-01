@@ -91,6 +91,7 @@ type sim struct {
 	free1         func() bool             // стоит у свободного улья
 	claim         func()                  // занимает его
 	cut           *lostLink               // связь с игрой потеряна
+	link          *lostLink               // что будет, если открыть игру заново, хотя связь есть
 	dull          bool                    // земля гладкая, по ней ничего не понять
 }
 
@@ -200,6 +201,9 @@ type lostLink struct {
 
 func (s *sim) Relaunch(string) error {
 	defer s.lock()()
+	if s.cut == nil {
+		s.cut = s.link
+	}
 	s.cut.new++
 	s.cut.back = s.now.Add(40 * time.Second)
 	return nil

@@ -203,3 +203,42 @@ func TestRejoin(t *testing.T) {
 		})
 	}
 }
+
+// Игра идёт, а улья не видно, и свободного нет. Раньше макрос вставал до утра, теперь открывает игру заново. Выключенный
+// переключатель оставляет всё как было.
+func TestAnew(t *testing.T) {
+	t.Parallel()
+	w := bssWorld(t)
+	for _, on := range []bool{true, false} {
+		t.Run(fmt.Sprint(on), func(t *testing.T) {
+			t.Parallel()
+			s := newSim()
+			s.from, s.sellSec, s.rounds = s.now, 5, true
+			m := settle(t, s, w, 4)
+			evict(s, w, m, "xxxxxx", 0)
+			s.link = &lostLink{in: func() {
+				evict(s, w, m, "..xxxx", 0)
+				s.x, s.z, s.yaw, s.bag, s.flying, s.dead = worldR-87, -82-hiveA, 0, 0, time.Time{}, time.Time{}
+				m.dead = false
+				m.b.Put(-87, -82, 1.5)
+			}}
+			spy := s.spy
+			s.spy = func() {
+				if s.cut == nil {
+					spy()
+				}
+			}
+			e := newEngine(s, Store{t.TempDir()})
+			cfg := e.Config()
+			cfg.Learn, cfg.Hive, cfg.Field, cfg.MaxMin, cfg.Rejoin = "off", 4, "Pine Tree", 1, on
+			if err := e.SetConfig(cfg); err != nil {
+				t.Fatal(err)
+			}
+			st := run(t, s, e, func(x State) bool { return x.Cycles >= 1 })
+			t.Logf("улей %d, открыл заново %d, %.0f с, %q", e.Config().Hive, s.link.new, s.now.Sub(s.from).Seconds(), st.Error)
+			if on && (st.Error != "" || e.Config().Hive != 2 || s.link.new != 1) || !on && (st.Error == "" || s.link.new != 0) {
+				t.Errorf("%v", st.Log)
+			}
+		})
+	}
+}
