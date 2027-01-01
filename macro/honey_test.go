@@ -281,7 +281,7 @@ func TestResetWhileMaking(t *testing.T) {
 	s.going, s.making = true, true
 	from := s.now
 	st := run(t, s, e, func(x State) bool { return strings.HasPrefix(x.Text, "Фармлю") })
-	if took := s.now.Sub(from).Seconds(); st.Error != "" || s.resets != 1 || s.hivePress != 0 || took > 37 { // рёбер в этом рисунке нет, и до 4 с уходит на поиск наклона камеры
+	if took := s.now.Sub(from).Seconds(); st.Error != "" || s.resets != 1 || s.hivePress != 0 || took > 41 { // ни рёбер, ни пола в этом рисунке нет, и до 6 с уходит на поиск наклона камеры и разворот
 		t.Errorf("%s, ресетов %d, нажатий %d, %.0f с\n%s", st.Error, s.resets, s.hivePress, took, strings.Join(st.Log, "\n"))
 	}
 }

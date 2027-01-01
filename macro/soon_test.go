@@ -3,9 +3,11 @@
 package main
 
 import (
+	"errors"
 	"image"
 	"image/color"
 	"image/draw"
+	"math"
 	"testing"
 	"time"
 )
@@ -97,6 +99,56 @@ func TestComeBack(t *testing.T) {
 		}
 		if !s.dead.IsZero() != (name == "долго") {
 			t.Errorf("%s: персонаж ещё не появился", name)
+		}
+	}
+}
+
+// TestSlowMenu: меню игры открывается медленно, и клавиши ресета до него не доходят. Персонаж стоит у своего улья, камера смотрит от него.
+func TestSlowMenu(t *testing.T) {
+	for _, lag := range []time.Duration{0, 700 * time.Millisecond, time.Hour} {
+		s := newSim()
+		e := newEngine(s, Store{t.TempDir()})
+		text, _ := e.signNow()
+		e.learnSign(text)
+		cfg := e.Config()
+		e.stop = make(chan struct{})
+		s.escLag, s.yaw = lag, math.Pi
+		for range 2 {
+			if err := e.respawn(cfg); err != nil {
+				t.Fatal(err)
+			}
+		}
+		want := 2
+		if lag == time.Hour {
+			want = 0
+		}
+		if s.resets != want || want > 0 && s.yaw != 0 || e.slowMenu != (lag == 700*time.Millisecond) || e.noBlink != (want == 0) {
+			t.Errorf("меню %v: ресетов %d, камера %.1f, медленно %v, не пропадает %v", lag, s.resets, s.yaw, e.slowMenu, e.noBlink)
+		}
+	}
+}
+
+// TestSlowMenuAway: то же вдали от улья: подсказки нет, и макрос повторяет ресет медленнее, а не ищет свободный улей.
+func TestSlowMenuAway(t *testing.T) {
+	w := bssWorld(t)
+	for _, lag := range []time.Duration{0, 700 * time.Millisecond, time.Hour} {
+		s := newSim()
+		s.from = s.now
+		m := settle(t, s, w, 4)
+		e := newEngine(s, Store{t.TempDir()})
+		cfg := e.Config()
+		cfg.Hive = 4
+		if err := e.SetConfig(cfg); err != nil {
+			t.Fatal(err)
+		}
+		e.stop = make(chan struct{})
+		if p, ok := w.Place("field", "Dandelion"); ok {
+			m.put(p.At)
+		}
+		s.escLag, s.yaw = lag, math.Pi
+		err := e.reset(cfg)
+		if want := lag == time.Hour; errors.Is(err, errHome) != want || !want && (s.resets != 1 || math.Abs(math.Remainder(s.yaw, 2*math.Pi)) > .05) {
+			t.Errorf("меню %v: ресетов %d, камера %.2f, ошибка %v", lag, s.resets, s.yaw, err)
 		}
 	}
 }

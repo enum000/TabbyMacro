@@ -69,15 +69,17 @@ type sim struct {
 	onField       time.Duration
 	balloon       float64 // сколько секунд пчёлы разбирают шар после рюкзака
 	honey         float64
-	carry         float64                               // столько секунд пчёлы уже берут пыльцу из шара, а мёд ещё не растёт
-	quitEarly     float64                               // сколько шара осталось, когда макрос ушёл
-	instant       bool                                  // на поле всё сразу становится мёдом, рюкзак пустой
-	sameHint      bool                                  // надпись у улья всегда одна и та же
-	tail          float64                               // сколько секунд пчёлы доносят мёд, когда шара уже нет
-	halt          float64                               // при таком остатке шара сдача один раз сама остановится
-	hidden        bool                                  // числа на шаре не видно
-	boxes         []rock                                // препятствия
-	lag           func(shot bool) time.Duration         // на сколько компьютер запаздывает: со снимком и просто так
+	carry         float64                       // столько секунд пчёлы уже берут пыльцу из шара, а мёд ещё не растёт
+	quitEarly     float64                       // сколько шара осталось, когда макрос ушёл
+	instant       bool                          // на поле всё сразу становится мёдом, рюкзак пустой
+	sameHint      bool                          // надпись у улья всегда одна и та же
+	tail          float64                       // сколько секунд пчёлы доносят мёд, когда шара уже нет
+	halt          float64                       // при таком остатке шара сдача один раз сама остановится
+	hidden        bool                          // числа на шаре не видно
+	boxes         []rock                        // препятствия
+	lag           func(shot bool) time.Duration // на сколько компьютер запаздывает: со снимком и просто так
+	escLag        time.Duration                 // через сколько после Esc меню начинает слушать клавиши
+	escAt         time.Time
 	prop          bool                                  // когда камера смотрит от улья, сам улей подпирает её сзади: она вплотную, и пола не видно
 	tint          func(x, z float64) (color.RGBA, bool) // настоящий цвет земли; false — цветы, их рисует узор
 	veil          func() haze                           // цветная пелена поверх всего экрана
@@ -408,9 +410,9 @@ func (s *sim) Send(k Key, d bool) {
 			s.yaw = math.Round(s.yaw/math.Pi*4) * math.Pi / 4
 		}
 	case KeyEsc:
-		s.menu = 1
+		s.menu, s.escAt = 1, s.now
 	case KeyR:
-		if s.menu == 1 {
+		if s.menu == 1 && s.now.Sub(s.escAt) >= s.escLag {
 			s.menu = 2
 		}
 	case KeyEnter:

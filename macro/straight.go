@@ -90,15 +90,18 @@ func (e *Engine) faceHive() error {
 	if err := e.about(); err != nil {
 		return err
 	}
+	if unseen { // отдаляла и наклоняла её вплотную к улью, там наклон не измерить
+		if err := e.cameraAt(.22); err != nil {
+			return err
+		}
+	}
 	if err := look(); err != nil {
 		return err
 	}
+	e.facing += fmt.Sprintf(", кругом: сзади %.0f%%, впереди %.0f%%", back*100, front*100)
 	if back-front >= floorAround {
 		e.facing += ", повернул кругом"
 		e.say("Камера смотрела от улья, повернул её обратно")
-		if unseen { // отдаляла и наклоняла её вплотную к улью
-			return e.cameraAt(.22)
-		}
 		return nil
 	}
 	e.floorless = unseen

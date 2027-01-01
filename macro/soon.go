@@ -107,6 +107,7 @@ func (e *Engine) comeBack(was bool, most time.Duration) error {
 			return nil
 		}
 		own := e.hiveHint() != noHint
+		e.blinked = e.blinked || !own
 		if !own && e.hint() == noHint { // игра поставит камеру ровно, когда персонаж появится. Всё, что повернули позже, макрос вернёт сам
 			e.forgetSwing()
 		}

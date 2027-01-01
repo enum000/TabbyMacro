@@ -181,6 +181,10 @@ type Engine struct {
 	full       bool        // ушёл с поля, потому что рюкзак набился
 	income     income
 	rest       time.Duration // простоял на паузе, см. pause.go
+	slowMenu   bool          // меню игры открывается медленно, клавиши ресета нажимать с паузами
+	slowTried  bool          // медленные нажатия не помогли, больше не пробовать
+	blinked    bool          // подсказка своего улья пропадала после клавиш ресета
+	noBlink    bool          // она не пропадает никогда, и по ней не понять, был ли ресет
 	stood      int           // сколько раз вставал на паузу
 	farmed     bool          // после прошлой сдачи был фарм
 
@@ -702,6 +706,7 @@ func (e *Engine) reset(cfg Config) error {
 	}
 	found := e.want("hint")
 	defer found()
+	slow := 0                                             // сколько раз уже нажимал ресет медленнее
 	for i := 0; e.hint() == noHint && !e.trading(); i++ { // у улья вверху синяя подсказка или красная, если он уже делает мёд
 		if closed, err := e.dismiss(); err != nil {
 			return err
@@ -718,34 +723,73 @@ func (e *Engine) reset(cfg Config) error {
 			} else if near {
 				break
 			}
-			return errHome
+			// Может быть, ресета и не было. Сначала всё-таки ищет улей рядом: если с него столкнули, ещё один ресет стоил бы всей пыльцы
+			if slow == 2 || e.slowTried {
+				if slow > 0 { // медленно тоже не вышло, дело в другом
+					e.slowTried, e.slowMenu = true, false
+				}
+				return errHome
+			}
+			slow++ // дважды, потому что Esc мог и закрыть меню, которое открылось с опозданием
+			e.slowMenu = true
+			e.say("Ресет не сработал, нажимаю ещё раз медленнее")
+			if err := e.respawn(cfg); err != nil {
+				return err
+			}
+			i = -1
+			continue
 		}
 		if err := e.sleep(500 * time.Millisecond); err != nil {
 			return err
 		}
 	}
 	found()
+	if slow > 0 && e.slowMenu {
+		e.mishap("errand", true, fmt.Sprintf("Ресет сработал с %d-го раза, нажал медленнее. %s", slow+1, e.gait()))
+	}
 	return e.settle()
 }
 
 // respawn — сам ресет: меню Roblox и ожидание, пока персонаж появится.
+//
+// На медленном компьютере меню открывается не сразу, и R с Enter до него не доходят: персонаж остаётся, где стоял, и камера не
+// выравнивается. Видно это у своего улья: при настоящем ресете подсказка на время пропадает. Тогда макрос нажимает ещё раз, медленнее.
 func (e *Engine) respawn(cfg Config) error {
-	was := e.hiveHint() != noHint
-	e.forgetSwing()
 	e.rising = true
 	defer func() { e.rising = false }()
-	for _, k := range []Key{KeyEsc, KeyR, KeyEnter} {
-		if err := e.tap(k); err != nil {
+	for again := false; ; again = true {
+		was := e.hiveHint() != noHint
+		e.forgetSwing()
+		gap := 350 * time.Millisecond
+		if e.slowMenu {
+			gap = 900 * time.Millisecond
+		}
+		for _, k := range []Key{KeyEsc, KeyR, KeyEnter} {
+			if err := e.tap(k); err != nil {
+				return err
+			}
+			if err := e.sleep(gap); err != nil {
+				return err
+			}
+		}
+		e.blinked = false
+		if err := e.comeBack(was, time.Duration(cfg.Respawn)*time.Second); err != nil {
 			return err
 		}
-		if err := e.sleep(350 * time.Millisecond); err != nil {
-			return err
+		if !was || e.blinked || e.noBlink {
+			if again && was {
+				e.mishap("errand", true, "Ресет не сработал с первого раза, нажал медленнее. "+e.gait())
+			}
+			return nil
 		}
+		if again { // и медленно не пропала: значит, у этого человека по подсказке не понять
+			e.noBlink, e.slowMenu = true, false
+			e.mishap("errand", false, "Подсказка улья не пропадает при ресете. "+e.gait())
+			return nil
+		}
+		e.slowMenu = true
+		e.say("Ресет не сработал, нажимаю ещё раз медленнее")
 	}
-	if err := e.comeBack(was, time.Duration(cfg.Respawn)*time.Second); err != nil {
-		return err
-	}
-	return nil
 }
 
 // settle: персонаж только что появился у улья после ресета. Ставит камеру и открывает меню со скоростью.
