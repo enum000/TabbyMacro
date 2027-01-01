@@ -240,6 +240,11 @@ func (g *fitGame) Relaunch(link string) error {
 	return errors.New("здесь игру не открыть")
 }
 
+func (g *fitGame) Running() bool {
+	r, ok := g.raw.(interface{ Running() bool })
+	return ok && r.Running()
+}
+
 func (g *fitGame) Swung() (s swing) {
 	if r, ok := g.raw.(interface{ Swung() swing }); ok {
 		s = r.Swung()

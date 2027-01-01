@@ -86,7 +86,10 @@ func winText(p *syscall.LazyProc, h uintptr) string {
 // и если он в это время сам ждёт поиска игры, программа замирает.
 func isRoblox(h uintptr) bool {
 	c := winText(pGetClass, h) // обычная версия и версия из Microsoft Store
-	return (c == "WINDOWSCLIENT" || c == "ApplicationFrameWindow") && winText(pGetText, h) == "Roblox"
+	if c != "WINDOWSCLIENT" && c != "ApplicationFrameWindow" {
+		return false
+	}
+	return winText(pGetText, h) == "Roblox" || c == "WINDOWSCLIENT" && fromPlayer(h)
 }
 
 var (

@@ -1034,8 +1034,18 @@ func (h *gatherer) face(yaw int, low bool) error {
 		}
 		h.view++
 		n, sure := turned(before, h.ground())
+		// На медленном компьютере картинка запаздывает за камерой. Раньше макрос считал такой поворот пропавшим, нажимал ещё раз и потом
+		// шёл домой с камерой, повёрнутой на 45° или 90°: до ульев он не доходил совсем.
+		for end := e.g.Now().Add(turnLate); sure && n != step && e.g.Now().Before(end); {
+			if err := e.sleep(150 * time.Millisecond); err != nil {
+				return err
+			}
+			n, sure = turned(before, h.ground())
+		}
 		if !sure {
 			n = step // поле закрыто, верим клавише
+		} else if n == 0 && h.turns > 0 {
+			e.yaw -= step // обычно клавиша работает, а эту игра пропустила
 		}
 		h.yaw += n
 		if n == step {
@@ -1057,6 +1067,8 @@ func (h *gatherer) face(yaw int, low bool) error {
 	h.viewAt, h.last = e.g.Now(), e.g.Now()
 	return nil
 }
+
+const turnLate = 1200 * time.Millisecond
 
 func (e *Engine) turnSign() int {
 	if e.flipTurn {
@@ -1132,7 +1144,7 @@ func (h *gatherer) leave(err error) error {
 		}
 		// По полю камера ровно, а по нажатиям нет. Кто прав, неизвестно, а с повёрнутой камерой дорога домой уведёт куда угодно.
 		if err == nil && h.unsure && (e.yaw-h.yaw0)%8 != 0 {
-			err = errAskew
+			err = h.askKeys()
 		}
 		if err == nil && !risen { // дороги Natro домой начинаются от спринклера
 			err = h.toSpot()
@@ -1161,6 +1173,41 @@ func (h *gatherer) leave(err error) error {
 		h.report()
 	}
 	return err
+}
+
+// askKeys решает, кто прав: поле или счёт нажатий. Поворачивает камеру на шаг и ждёт подольше: на медленном компьютере картинка
+// запаздывает, и тогда клавиши работали, а поле показывало старое. Раньше макрос в этом месте всегда делал ресет, и полный рюкзак пропадал.
+func (h *gatherer) askKeys() error {
+	e := h.e
+	if e.flipTurn {
+		return errAskew
+	}
+	const slow = 900 * time.Millisecond
+	if err := e.sleep(slow); err != nil {
+		return err
+	}
+	before := h.ground()
+	if err := e.turn(1); err != nil {
+		return err
+	}
+	if err := e.sleep(slow); err != nil {
+		return err
+	}
+	n, sure := turned(before, h.ground())
+	switch {
+	case sure && n == 1, !sure && e.loaded(): // с полным рюкзаком терять нечего: ресет опустошил бы его наверняка
+		if err := e.turn(-around8(e.yaw - h.yaw0)); err != nil {
+			return err
+		}
+		e.say("Камеру на поле поправил по нажатиям, иду домой")
+	case sure && n == 0 && e.loaded(): // клавиши не работают, и камера стоит, как стояла
+		e.yaw = h.yaw0
+	default:
+		return errAskew
+	}
+	h.yaw = 0
+	h.view++
+	return e.sleep(slow)
 }
 
 // toSpot идёт к спринклеру, по возможности мимо зон.

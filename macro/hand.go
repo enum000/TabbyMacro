@@ -117,6 +117,7 @@ func (e *Engine) swingBack() error {
 	e.swung = swing{}
 	if dx != 0 {
 		e.swings++
+		e.faced = false
 		e.g.CenterMouse()
 		if err := e.press(MouseR, true); err != nil {
 			return err

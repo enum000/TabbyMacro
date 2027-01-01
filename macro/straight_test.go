@@ -176,3 +176,35 @@ func TestFaceHivePad(t *testing.T) {
 		}
 	}
 }
+
+// TestNoFalseTurn: у улья по полу видно, что камера стоит верно, но до стенки за ульем персонаж не дошёл: его оттолкнули назад. 1 января
+// макрос в таком случае развернул верную камеру кругом.
+func TestNoFalseTurn(t *testing.T) {
+	w := bssWorld(t)
+	for _, seen := range []bool{true, false} {
+		s := newSim()
+		s.from = s.now
+		m := settle(t, s, w, 3)
+		s.vista = func(x, z float64) (color.RGBA, bool) { return color.RGBA{190, 220, 238, 255}, seen && z < -12 && z > -70 }
+		e := newEngine(s, Store{t.TempDir()})
+		cfg := e.Config()
+		cfg.Hive = 3
+		if err := e.SetConfig(cfg); err != nil {
+			t.Fatal(err)
+		}
+		e.stop, e.speed = make(chan struct{}), 28
+		if err := e.reset(cfg); err != nil {
+			t.Fatal(err)
+		}
+		at := m.b.At
+		at.A -= 30
+		m.put(at)
+		was := s.yaw
+		if err := (&natroWalk{e: e, at: s.now}).toWall(); err != nil {
+			t.Fatal(err)
+		}
+		if turned := math.Abs(s.yaw-was) > 1; turned == seen {
+			t.Errorf("пол виден %v, повернул %v: %s", seen, turned, e.facing)
+		}
+	}
+}

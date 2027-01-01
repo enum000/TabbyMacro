@@ -34,6 +34,8 @@ type meadow struct {
 	deaf    bool    // клавиши поворота не работают
 	stuckAt bool    // камера поворачивается, а по полю этого не видно
 	flipped bool
+	behind  time.Duration // на сколько картинка поля запаздывает за камерой
+	wasYaw  []yawAt
 	hide    func(m *meadow, l *lying) bool
 	far     float64 // дальше всего от середины
 	turns   int
@@ -52,6 +54,11 @@ type meadow struct {
 	took    time.Duration // сколько макрос думает над снимком
 	dull    float64       // какая доля находок слабая
 	rest    time.Duration // и сколько отдыхает
+}
+
+type yawAt struct {
+	at  time.Time
+	yaw float64
 }
 
 type lying struct {
@@ -93,6 +100,14 @@ func (m *meadow) Capture(r image.Rectangle) (*image.RGBA, error) {
 				yaw := m.yaw
 				if m.stuckAt {
 					yaw = 0
+				}
+				if m.behind > 0 {
+					yaw = 0
+					for _, w := range m.wasYaw {
+						if m.now.Sub(w.at) >= m.behind {
+							yaw = w.yaw
+						}
+					}
 				}
 				u, v := spinBy(a, b, yaw)
 				i, j := int(math.Floor((m.x+u)/4)), int(math.Floor((m.z+v)/4))
@@ -137,6 +152,9 @@ func (m *meadow) Send(k Key, d bool) {
 		}
 	}
 	m.sim.Send(k, d)
+	if k == KeyLeft || k == KeyRight {
+		m.wasYaw = append(m.wasYaw, yawAt{m.now, m.yaw})
+	}
 }
 
 func (m *meadow) Sleep(d time.Duration) {
@@ -591,6 +609,24 @@ func TestTurnKeys(t *testing.T) {
 	}
 	if got, born := m.total(); !e.flipTurn || got*3 < born {
 		t.Errorf("клавиши наоборот: заметил %v, собрал %d из %d", e.flipTurn, got, born)
+	}
+}
+
+// TestSlowCamera: картинка запаздывает на полсекунды, поле и нажатия спорят, но домой макрос идёт с ровной камерой и без ресета.
+func TestSlowCamera(t *testing.T) {
+	t.Parallel()
+	for seed := range 6 {
+		m := newMeadow(int64(seed))
+		m.behind = time.Duration(300+100*seed) * time.Millisecond
+		e := newEngine(m, Store{t.TempDir()})
+		m.eng, e.finder, e.finderNow, e.stop, e.speed = e, m.find, true, make(chan struct{}), 28
+		c := e.Config()
+		c.Size, c.UseTool = 2, false
+		end := m.Now().Add(time.Minute)
+		err := e.gather(c, "Clover", func() (bool, error) { return m.Now().After(end), nil })
+		if off := math.Abs(math.Remainder(m.yaw, 2*math.Pi)); err != nil || off > .01 {
+			t.Errorf("запаздывает на %v: камера на %.0f°, %v\n%s", m.behind, off*180/math.Pi, err, strings.Join(e.State().Log, "\n"))
+		}
 	}
 }
 

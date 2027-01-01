@@ -185,6 +185,7 @@ type Engine struct {
 	slowTried  bool          // медленные нажатия не помогли, больше не пробовать
 	blinked    bool          // подсказка своего улья пропадала после клавиш ресета
 	noBlink    bool          // она не пропадает никогда, и по ней не понять, был ли ресет
+	faced      bool          // по полу ясно видно, что камера смотрит на улей
 	swings     int           // сколько раз возвращал камеру, которую повернули мышкой
 	respites   int           // сколько раз подряд передохнул вместо остановки
 	stood      int           // сколько раз вставал на паузу
@@ -636,6 +637,9 @@ func (e *Engine) look() (float64, bool) {
 func (e *Engine) ready() error {
 	size, ok := e.g.Window()
 	if !ok {
+		if g, ok := e.g.(interface{ Running() bool }); ok && g.Running() {
+			return errors.New("Roblox запущен, но его окна не вижу. Дождись, пока игра загрузится, и нажми старт ещё раз")
+		}
 		return errors.New("не нашёл окно Roblox. Открой Bee Swarm и нажми старт ещё раз")
 	}
 	if size.X < 400 || size.Y < 300 {

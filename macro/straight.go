@@ -94,6 +94,8 @@ func vista(img *image.RGBA) (way int, up, low float64) {
 func (e *Engine) faceHive() error {
 	var back, front, up, low float64
 	var way int
+	e.faced = false
+	defer func() { e.faced = way > 0 || way == 0 && back < 1 && back-front >= floorAround }()
 	look := func() error {
 		for {
 			if err := e.away(); err != nil {
