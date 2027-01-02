@@ -160,14 +160,14 @@ func (e *Engine) answers() (bool, error) {
 	}
 	area := dialogArea(size)
 	a, errA := e.g.Capture(area)
-	if err := e.turn(1); err != nil {
+	if err := e.spin(1); err != nil {
 		return false, err
 	}
 	if err := e.sleep(300 * time.Millisecond); err != nil {
 		return false, err
 	}
 	b, errB := e.g.Capture(area)
-	if err := e.turn(-1); err != nil {
+	if err := e.spin(-1); err != nil {
 		return false, err
 	}
 	return errA == nil && errB == nil && moving(a, b) > .1, nil

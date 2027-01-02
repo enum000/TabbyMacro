@@ -36,6 +36,15 @@ func turns(evs []Event) (n int) {
 
 // turn поворачивает камеру на n шагов вправо, а если n меньше нуля, то влево.
 func (e *Engine) turn(n int) error {
+	before := e.standing()
+	if err := e.spin(n); err != nil {
+		return err
+	}
+	return e.squared(before, n*e.turnSign())
+}
+
+// spin только нажимает, без проверки.
+func (e *Engine) spin(n int) error {
 	k := KeyRight
 	if n < 0 {
 		k, n = KeyLeft, -n

@@ -107,7 +107,7 @@ func (e *Engine) upright(before *plate) error {
 	e.say("Камера вернулась не туда, поправляю по земле")
 	e.mishap("errand", true, fmt.Sprintf("После мышки камера встала мимо на %d°, сходство %.0f%% и %.0f%%. Поправил", 45*around8(turn), was*100, best*100))
 	yaw := e.yaw
-	err := e.turn(-around8(turn))
+	err := e.spin(-around8(turn))
 	e.yaw = yaw // макрос и считал, что она стоит как надо
 	return err
 }
@@ -136,10 +136,10 @@ func (e *Engine) swingBack() error {
 		if err := e.sleep(100 * time.Millisecond); err != nil {
 			return err
 		}
-		if err := e.turn(1); err != nil {
+		if err := e.spin(1); err != nil {
 			return err
 		}
-		if err := e.turn(-1); err != nil {
+		if err := e.spin(-1); err != nil {
 			return err
 		}
 	}

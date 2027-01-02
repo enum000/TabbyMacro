@@ -1031,7 +1031,7 @@ func (h *gatherer) face(yaw int, low bool) error {
 			step = -1
 		}
 		before := h.ground()
-		if err := e.turn(step * e.turnSign()); err != nil {
+		if err := e.spin(step * e.turnSign()); err != nil {
 			return err
 		}
 		h.view++
@@ -1189,7 +1189,7 @@ func (h *gatherer) askKeys() error {
 		return err
 	}
 	before := h.ground()
-	if err := e.turn(1); err != nil {
+	if err := e.spin(1); err != nil {
 		return err
 	}
 	if err := e.sleep(slow); err != nil {

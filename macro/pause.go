@@ -131,7 +131,7 @@ func (e *Engine) walkTime() time.Time { return e.g.Now().Add(-e.rest) }
 // shift вычитает паузу из времени, на которое делится мёд.
 func (i *income) shift(d time.Duration) {
 	if !i.from.IsZero() {
-		i.from, i.dotAt = i.from.Add(d), i.dotAt.Add(d)
+		i.from, i.dotAt, i.rest = i.from.Add(d), i.dotAt.Add(d), later(i.rest, d)
 	}
 }
 

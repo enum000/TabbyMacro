@@ -265,9 +265,21 @@ func (n *natroWalk) key(k Key, down bool) error {
 
 const natroTap = 45 * time.Millisecond
 
-func (n *natroWalk) tap(k Key, times int) error {
+func (n *natroWalk) tap(k Key, times int) (err error) {
 	if k == KeyShift && times%2 == 1 {
 		n.locked = !n.locked
+	}
+	if k == KeyLeft || k == KeyRight {
+		side := 1
+		if (k == KeyLeft) != n.e.flipTurn {
+			side = -1
+		}
+		before := n.e.standing()
+		defer func() {
+			if err == nil {
+				err = n.e.squared(before, side*times)
+			}
+		}()
 	}
 	for range times {
 		if err := n.e.press(k, true); err != nil {
@@ -1031,14 +1043,20 @@ func (e *Engine) natroFind() (found bool, err error) {
 	if ok, err := n.prompt(KeyD, 8*time.Second, kind); ok || err != nil {
 		return ok, err
 	}
-	// Дорога могла оборваться и далеко от ульев, а они всегда впереди: теперь вперёд идёт с запасом, пока не упрётся.
-	if err := n.steps(natroStride{KeyA, 10}, natroStride{KeyW, 45}, natroStride{KeyS, midPad}); err != nil {
+	// Дорога могла оборваться и далеко от ульев, а они всегда впереди: теперь вперёд идёт с запасом, пока не упрётся. Упереться он может
+	// и в забор или скалу на полпути, поэтому отступает на пару шагов, сдвигается вправо и снова идёт вперёд, пока не найдёт проход. Дальше пушки
+	// вправо не пускает стенка, а оттуда до последнего улья всё идёт влево.
+	list := []natroStride{{KeyA, 14}, {KeyW, 45}}
+	for range 8 {
+		list = append(list, natroStride{KeyS, 3}, natroStride{KeyD, 4}, natroStride{KeyW, 12})
+	}
+	if err := n.steps(append(list, natroStride{KeyS, midPad})...); err != nil {
 		return false, err
 	}
-	if ok, err := n.prompt(KeyD, 2200*time.Millisecond, kind); ok || err != nil { // ближние к пушке, если вышел левее них
+	if ok, err := n.prompt(KeyA, 9*time.Second, anyPrompt); ok || err != nil {
 		return ok, err
 	}
-	return n.prompt(KeyA, 9*time.Second, anyPrompt)
+	return n.prompt(KeyD, 9*time.Second, anyPrompt) // при сильном лаге подсказка могла и не показаться: обратно тем же рядом
 }
 
 // Кто пробегает мимо своего улья, у того это повторяется почти каждый круг. Поэтому макрос помнит об этом и после перезапуска: первый

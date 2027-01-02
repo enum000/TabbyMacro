@@ -121,6 +121,7 @@ type Engine struct {
 	stop      chan struct{}
 	done      chan struct{}
 	aloft     bool      // летит из пушки: паузу пока не ставить
+	skipped   int       // сколько раз игра пропустила поворот камеры
 	finish    bool      // F2 во время записи
 	balloonAt time.Time // когда шар у улья сдан полностью
 	started   time.Time
@@ -375,7 +376,7 @@ func (e *Engine) begin(mode string, work func() error) error {
 	go func() {
 		defer close(done)
 		e.passed, e.noMenu = nil, 0 // в прошлый раз меню могло не открыться, но это не навсегда
-		e.aloft = false
+		e.aloft, e.skipped = false, 0
 		e.full = false // остановили по дороге домой: в новом запуске это уже не «не дошёл до улья»
 		if mode != "record" {
 			go e.watch20(done)
@@ -1402,7 +1403,7 @@ func (e *Engine) walkCorner(cfg Config) error {
 }
 
 // convert сдаёт пыльцу в улье. selling — E уже нажата и пыльца убывает.
-func (e *Engine) convert(cfg Config, selling bool) error {
+func (e *Engine) convert(cfg Config, selling bool) (err error) {
 	t0 := e.g.Now()
 	defer func() { sec := int(e.g.Now().Sub(t0).Seconds()); e.set(func(s *State) { s.HiveSec += sec }) }()
 	defer e.set(func(s *State) { s.Selling = false })
@@ -1427,6 +1428,11 @@ func (e *Engine) convert(cfg Config, selling bool) error {
 	}
 	farmed, full := e.farmed, e.wholeBalloon(cfg)
 	e.farmed = false
+	defer func() {
+		if err == nil {
+			e.income.sale(e.g.Now(), farmed)
+		}
+	}()
 	if v < 0.01 { // нечего сдавать: лишние крохи останутся в рюкзаке до следующего раза
 		// с поля можно прийти и пустым, если всё сразу стало мёдом, а у улья всё равно висит шар
 		full = full && (farmed || cfg.Balloon == "timer")

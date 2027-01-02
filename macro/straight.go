@@ -177,7 +177,7 @@ func (e *Engine) about() error {
 		if err := e.away(); err != nil {
 			return err
 		}
-		if err := e.turn(1); err != nil {
+		if err := e.spin(1); err != nil {
 			return err
 		}
 	}

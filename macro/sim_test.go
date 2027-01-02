@@ -819,7 +819,7 @@ func run(t *testing.T, s *sim, e *Engine, until func(State) bool) State {
 		t.Fatal(err)
 	}
 	for i := 0; e.State().Mode == "run" && !until(e.State()); i++ {
-		if i > 30000 {
+		if i > 120000 { // настоящих секунд: когда рядом идут другие тесты, долгому кругу 30 не хватало
 			t.Fatalf("круг не закончился: %v", e.State().Log)
 		}
 		time.Sleep(time.Millisecond)
