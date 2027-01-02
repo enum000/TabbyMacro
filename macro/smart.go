@@ -175,6 +175,30 @@ func (c Config) smart(field string) bool {
 // natroRim: столько студов до края поля на каждую миллисекунду ходьбы из natroFields.
 const natroRim = .018
 
+// rim — края поля от места, где персонаж начинает фармить. nil — неизвестно.
+func (c Config) rim(field string) *plot {
+	if _, ok := natroFields[field]; !natroOnly || !ok {
+		return nil
+	}
+	f := c.natroSet(field)
+	at := f.stand()
+	w, l := f.wide*natroRim, f.long*natroRim
+	return &plot{-w - at.x, -l - at.y, w - at.x, l - at.y}
+}
+
+// indoors придвигает углы рисунка, которые вышли за край поля. За краем пыльцы нет, и макрос принимал это за гибель
+// персонажа. Упоры в забор сбивали и счёт шагов: на карте он ошибался до 50 студов, теперь до 30.
+func (h *gatherer) indoors(path []stop) []stop {
+	if h.rim == nil {
+		return path
+	}
+	for i, s := range path {
+		p := h.rim.in(spotXY{s.x, s.y})
+		path[i].x, path[i].y = p.x, p.y
+	}
+	return path
+}
+
 // ponder включает умный рисунок. Ходит только по полю и не заходит в зоны.
 func (h *gatherer) ponder(size int) {
 	r := wiseRound(size)
@@ -189,10 +213,7 @@ func (h *gatherer) ponder(size int) {
 	}
 	var rim *plot
 	if natroOnly { // размеры поля берутся у Natro, а не с карты
-		f := h.e.Config().natroSet(h.field)
-		at := f.stand()
-		w, l := f.wide*natroRim, f.long*natroRim
-		rim = &plot{-w - at.x, -l - at.y, w - at.x, l - at.y}
+		rim = h.e.Config().rim(h.field)
 	}
 	h.left, h.top = max(14, r+tokMargin), max(14, r+tokMargin)
 	h.wise = newWise(r, func(x, y float64) bool {

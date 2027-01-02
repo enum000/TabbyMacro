@@ -172,6 +172,7 @@ type Engine struct {
 	vigil      vigil       // не погиб ли персонаж по дороге домой
 	reborn     bool        // погиб, и макрос это заметил
 	fieldDeath bool        // погиб ещё на поле
+	withered   string      // что было видно, когда пыльца перестала расти, см. faded
 	knocks     []knock     // упоры на поле, которые ещё не записаны
 	veil       haze        // последняя пелена, сквозь которую макрос узнал землю
 	fits       int64       // сколько влезает в рюкзак; на поле обычно больше, чем у улья
@@ -1803,9 +1804,11 @@ func (e *Engine) farm(cfg Config, field string) error {
 				e.say("Пыльца перестала прибавляться, но она при мне, значит, персонаж жив. Несу её домой")
 				return true, nil
 			}
+			e.withered = e.faded(field, worked, gained, roomy, now.Sub(t0))
 			if worked && now.Sub(t0) > time.Minute {
 				return false, errKnocked
 			}
+			e.mishap("errand", false, e.withered)
 			return false, errLost
 		}
 		return false, nil
@@ -2078,8 +2081,8 @@ func (e *Engine) Start() error {
 				e.say("Не смог обойти препятствие, начинаю круг заново")
 			case errors.Is(err, errKnocked): // дорога ни при чём: раз пыльца собиралась, работать можно дальше
 				badHive, badField, lost = 0, 0, 0
-				e.mishap("death", false, "")
-				e.fieldDeath, e.knocks = true, nil
+				e.mishap("death", false, e.withered)
+				e.fieldDeath, e.knocks, e.withered = true, nil, ""
 				e.keep("пыльца не прибавляется.png")
 				e.say("Пыльца перестала прибавляться, похоже, персонаж погиб. Начинаю круг заново")
 			case errors.Is(err, errAskew): // ресет поставит камеру ровно

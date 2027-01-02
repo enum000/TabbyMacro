@@ -112,3 +112,20 @@ func bluePanel(pic image.Image) string {
 	y0, y1 := span(ys)
 	return fmt.Sprintf(", синее %d%%, %d-%d на %d-%d", n*100/all, x0, x1, y0, y1)
 }
+
+// faded — что видно, когда пыльца на поле перестала расти. Погибший персонаж стоит у улья с пустым рюкзаком, а сошедший с поля
+// стоит за его краем, и рюкзак там вмещает меньше. Раньше запись их не различала.
+func (e *Engine) faded(field string, worked bool, gained, roomy int64, stay time.Duration) string {
+	where := "место неизвестно"
+	if at, _, _, ok := e.here.now(); ok {
+		if area, ok := theMap().field(field); ok {
+			d := at.sub(area.mid())
+			where = fmt.Sprintf("от середины %.0f и %.0f", d.x, d.y)
+			if !area.has(at) {
+				where += ", за краем"
+			}
+		}
+	}
+	return fmt.Sprintf("Пыльца не растёт: было %d, стало %d, вмещает %d из %d, росла %v, на поле %.0f с, %s, подсказка улья %v, %s",
+		gained, e.have, e.fits, roomy, worked, stay.Seconds(), where, e.hiveHint() != noHint, e.terrain())
+}

@@ -18,6 +18,14 @@ func TestRespite(t *testing.T) {
 			s.from, s.sellSec = s.now, 5
 			settle(t, s, w, 4)
 			e := newEngine(s, Store{t.TempDir()})
+			var told atomic.Int32 // записей о том, что пыльца не растёт, с местом на поле
+			e.oops = func(x Trouble) {
+				if strings.Contains(x.Text, "Пыльца не растёт: было") && strings.Contains(x.Text, "от середины") {
+					if told.Add(1) == 1 {
+						t.Log(x.Text)
+					}
+				}
+			}
 			cfg := e.Config()
 			cfg.Learn, cfg.Hive, cfg.Field, cfg.MaxMin = "off", 4, "Mountain Top", 1
 			if err := e.SetConfig(cfg); err != nil {
@@ -38,6 +46,9 @@ func TestRespite(t *testing.T) {
 			})
 			if good && (st.Cycles < 2 || !seen.Load()) || !good && (st.Error == "" || seen.Load()) {
 				t.Errorf("кругов %d, пережидал %v, ошибка %q\n%s", st.Cycles, seen.Load(), st.Error, strings.Join(st.Log, "\n"))
+			}
+			if told.Load() == 0 {
+				t.Error("не записал, что видно, когда пыльца не растёт")
 			}
 		})
 	}

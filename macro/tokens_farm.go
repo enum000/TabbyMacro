@@ -82,6 +82,7 @@ type spot struct {
 }
 
 type gatherer struct {
+	rim        *plot // края поля, см. Config.rim
 	e          *Engine
 	field      string
 	cfg        Config
@@ -166,7 +167,8 @@ func (e *Engine) gather(cfg Config, field string, tick func() (bool, error)) (er
 	if !e.canGather(cfg) { // токены выключены, а обходить зоны надо
 		h.firstError, h.cfg.TokenCam = errNoFinder, false
 	}
-	plan := h.path(cfg.legs(field))
+	h.rim = cfg.rim(field)
+	plan := h.indoors(h.path(cfg.legs(field)))
 	h.fence.spot = e.onField(field)
 	h.zoned(true)
 	h.style = cfg.style(field)
