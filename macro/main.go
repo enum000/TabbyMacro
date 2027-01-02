@@ -19,7 +19,7 @@ import (
 
 const (
 	title   = "Tabby Macro"
-	version = "0.23.14"
+	version = "0.23.15"
 	// kitVersion — с какой версии набор (kit.go) не менялся. Сервер хранит набор под этим именем, поэтому новой версии с тем же набором ничего на сервере не нужно.
 	kitVersion = "0.23.6"
 	addr       = "127.0.0.1:47831"
@@ -383,11 +383,19 @@ func (a *App) liveState(w http.ResponseWriter, r *http.Request) {
 
 // hotkeys: F1 старт (только когда впереди Roblox), F2 конец записи, F3 стоп, F4 снимок.
 func (a *App) hotkeys() {
-	was := map[Key]bool{}
-	for range time.Tick(30 * time.Millisecond) {
-		for _, k := range []Key{KeyF1, KeyF2, KeyF3, KeyF4} {
+	was, keys := map[Key]bool{}, []Key{KeyF1, KeyF2, KeyF3, KeyF4}
+	tapped := a.e.g.Pressed
+	if g, ok := a.e.g.(interface{ Tapped(Key) bool }); ok {
+		tapped = g.Tapped
+	}
+	for _, k := range keys { // нажатое до запуска не считается
+		tapped(k)
+	}
+	for range time.Tick(20 * time.Millisecond) {
+		for _, k := range keys {
+			short := tapped(k)
 			p := a.e.g.Pressed(k)
-			if p && !was[k] {
+			if (p || short) && !was[k] {
 				switch k {
 				case KeyF1:
 					if a.e.g.Focused() && a.e.State().Mode == "idle" {

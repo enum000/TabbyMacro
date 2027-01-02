@@ -368,6 +368,12 @@ func (g *winGame) Pressed(k Key) bool {
 	return v&0x8000 != 0
 }
 
+// Tapped замечает и короткое нажатие, которое началось и кончилось между двумя взглядами: Windows помнит его до следующего вопроса.
+func (g *winGame) Tapped(k Key) bool {
+	v, _, _ := pAsyncKey.Call(vks[k])
+	return v&0x8001 != 0
+}
+
 func (g *winGame) Wheel(n int)          { sendMouse(0, 0, int32(n)*120, 0x0800) }
 func (g *winGame) MoveMouse(dx, dy int) { sendMouse(dx, dy, 0, 0x0001) }
 

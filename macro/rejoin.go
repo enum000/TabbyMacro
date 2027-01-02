@@ -266,7 +266,10 @@ func (e *Engine) relaunch() error {
 		return errKicked
 	}
 	e.say("Открываю Bee Swarm заново")
-	if err := g.Relaunch(gameLink); err != nil {
+	var failed error
+	if err := e.brisk(func() { failed = g.Relaunch(gameLink) }); err != nil {
+		return err
+	} else if failed != nil {
 		return errKicked
 	}
 	if in, err := e.joined(joinMost); err != nil {

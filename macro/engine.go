@@ -65,6 +65,7 @@ type State struct {
 	Graph   []int64 `json:"graph"`   // то же по отрезкам в полминуты
 
 	Paused   bool `json:"paused"`   // человек нажал паузу; стоит макрос, когда Phase — pause
+	Halting  bool `json:"halting"`  // человек нажал стоп, макрос доделывает последнее движение
 	FieldSec int  `json:"fieldSec"` // сколько секунд уже на этом поле
 	FieldMax int  `json:"fieldMax"` // сколько самое большее там пробудет, 0 — сейчас не на поле
 
@@ -376,6 +377,7 @@ func (e *Engine) begin(mode string, work func() error) error {
 			go e.watch20(done)
 		}
 		err := work()
+		e.releaseAll() // сначала отпустить клавиши, снимки и записи потом
 		at := e.State().At
 		if errors.Is(err, errStop) && (at > 0 || mode == "run") {
 			e.spill("остановил человек")
@@ -397,7 +399,7 @@ func (e *Engine) begin(mode string, work func() error) error {
 				s.Last, s.LastAt, s.LastName = "stopped", s.At, s.Field
 			}
 			s.Mode, s.Phase, s.Field, s.Hive, s.Step, s.At, s.Move, s.Honey, s.Full, s.Balloon = "idle", "", "", 0, 0, 0, "", 0, false, 0
-			s.Paused, s.FieldSec, s.FieldMax = false, 0, 0
+			s.Paused, s.Halting, s.FieldSec, s.FieldMax = false, false, 0, 0
 			s.Task, s.Act, s.Hitch, s.Next, s.Check = "", "", "", nil, ""
 			s.Homing, s.Selling, s.Leaving, s.LeaveIn, s.LeaveWhy = false, false, false, 0, ""
 		})
@@ -427,6 +429,20 @@ func (e *Engine) Stop() {
 	case <-e.stop:
 	default:
 		close(e.stop)
+		e.st.Halting = true
+		go e.note("Нажали стоп") // по времени видно, сразу ли макрос остановился
+	}
+}
+
+// brisk считает что-то долгое так, чтобы стоп не ждал конца. Брошенный счёт доделается сам, поэтому f не трогает состояние макроса.
+func (e *Engine) brisk(f func()) error {
+	done := make(chan struct{})
+	go func() { defer close(done); f() }()
+	select {
+	case <-done:
+		return nil
+	case <-e.stop:
+		return errStop
 	}
 }
 
@@ -500,7 +516,11 @@ func (e *Engine) press(k Key, down bool) error {
 	if e.stopped() {
 		return errStop
 	}
-	if err := e.away(); err != nil {
+	if k != KeySpace { // прыжок и планер ждать не могут
+		if err := e.away(); err != nil {
+			return err
+		}
+	} else if _, err := e.behind(awayMost); err != nil {
 		return err
 	}
 	e.paced()
@@ -905,7 +925,7 @@ func (e *Engine) playFrom(r *Route, start float64) error {
 		for {
 			e.vigil.flies(flying(air, pos) || r.Name != "" && float64(r.Ms)-pos < deadFar)
 			now := e.g.Now()
-			if !flying(air, pos) && (!e.g.Focused() || e.swayed()) {
+			if !flying(air, pos) && (!e.g.Focused() || e.swayed() || e.pausing()) {
 				if err := e.away(); err != nil {
 					return err
 				}

@@ -634,7 +634,12 @@ func (e *Engine) readQuests(cfg Config) error {
 		} else {
 			still, old = 0, img
 			plates += len(questPlates(img, pct))
-			now, titles := questPage(img, pct, got)
+			var now map[string]*Quest
+			var titles []string
+			page := img
+			if err := e.brisk(func() { now, titles = questPage(page, pct, got) }); err != nil {
+				return err
+			}
 			for id, q := range now {
 				got[id] = q
 			}

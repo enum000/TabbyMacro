@@ -164,7 +164,7 @@ function view(s) {
     const [title, hint] = s.oneWall ? ['Здесь только одна стенка', 'Иди вдоль неё до угла. Угла нет? Жми F2 ещё раз'] : guide(s.step || (s.hive ? 1 : 2), s.field)
     return {tone: 'you', title, sub: `${hint}. ${clock(s.recSec)}. Задел стенку? Жми F1${s.walls ? `, отмечено ${s.walls}` : ''}`, acts: [{text: 'Готово', key: 'F2', kind: 'main', f: finish}]}
   }
-  if (busy()) return {quiet: true, now: s.phase === 'pause' ? 'Пауза' : s.paused ? 'Пауза будет на поле' : s.mode === 'run' ? s.honey ? selling(s) : s.text : s.mode === 'try' ? 'Проверяю путь, не трогай мышь' : 'Не трогай мышь и клавиши'}
+  if (busy()) return {quiet: true, now: s.halting ? 'Останавливаюсь' : s.phase === 'pause' ? 'Пауза' : s.paused ? 'Сейчас встану на паузу' : s.mode === 'run' ? s.honey ? selling(s) : s.text : s.mode === 'try' ? 'Проверяю путь, не трогай мышь' : 'Не трогай мышь и клавиши'}
 
   const on = plan()
   const Start = {text: 'Старт', kind: 'main', f: start}
@@ -335,7 +335,7 @@ const gates = {
 
 const unfresh = new Set() // на эти сообщения об обновлении уже ответили
 // news — что нового в этой версии, коротко. Меняется с каждым выпуском.
-const news = ['0.23.14', 'Не выходит за край поля, пока фармит', 'Реже останавливается: сам открывает игру заново и пробует ещё раз']
+const news = ['0.23.15', 'F2 ставит на паузу сразу, а не только на поле', 'F3 останавливает сразу, даже когда макрос читает экран']
 const freshPage = () => button('freshpage', 'Что нового', () => post('update/page').then(v => v.error && toast(upper(v.error), true)))
 const freshGo = () => button('freshgo', 'Обновить', () => post('update').then(v => v.error && toast(upper(v.error), true)), false, 'main')
 // freshNow — что сказать об обновлении: ключ, слова, плохо ли это и кнопки.
@@ -751,7 +751,7 @@ addEventListener('keydown', e => {
   if (e.repeat || !cfg || !online) return
   if (e.key === 'F1' && !busy() && plan().length) start()
   if (e.key === 'F2' && state.phase === 'you') finish()
-  if (e.key === 'F2' && state.mode === 'run') pause()
+  // пауза во время фарма тут не нужна: F2 макрос слышит сам, а второе нажатие отсюда её сразу снимало
   if (e.key === 'F3' && busy()) stop()
 })
 

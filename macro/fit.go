@@ -229,8 +229,14 @@ func (g *fitGame) Focus() bool           { return g.raw.Focus() }
 func (g *fitGame) Focused() bool         { return g.raw.Focused() }
 func (g *fitGame) Send(k Key, down bool) { g.raw.Send(k, down) }
 func (g *fitGame) Pressed(k Key) bool    { return g.raw.Pressed(k) }
-func (g *fitGame) Wheel(n int)           { g.raw.Wheel(n) }
-func (g *fitGame) MoveMouse(dx, dy int)  { g.raw.MoveMouse(dx, dy) }
+func (g *fitGame) Tapped(k Key) bool {
+	if r, ok := g.raw.(interface{ Tapped(Key) bool }); ok {
+		return r.Tapped(k)
+	}
+	return g.raw.Pressed(k)
+}
+func (g *fitGame) Wheel(n int)          { g.raw.Wheel(n) }
+func (g *fitGame) MoveMouse(dx, dy int) { g.raw.MoveMouse(dx, dy) }
 
 // Relaunch закрывает игру и открывает её по ссылке.
 func (g *fitGame) Relaunch(link string) error {

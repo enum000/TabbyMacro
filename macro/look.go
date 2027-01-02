@@ -229,10 +229,12 @@ func runNow(s State) (title, sub string) {
 		title = "Начинаю"
 	}
 	switch {
+	case s.Halting:
+		title, sub = "Останавливаюсь", "Отпускаю клавиши"
 	case s.Hitch != "":
 		sub = s.Hitch
 	case s.Paused:
-		sub = "Пауза будет на поле"
+		sub = "Сейчас встану на паузу"
 	case s.RunSec < 6:
 		sub = "Не трогай мышь и клавиши"
 	}

@@ -5,7 +5,7 @@ import (
 	"time"
 )
 
-// Пауза в фарме. Встаёт макрос только на поле: посреди дороги остановка сбила бы её, поэтому там он сначала дойдёт.
+// Пауза в фарме. Встаёт макрос сразу, где бы ни был, кроме полёта: оттуда он сначала приземлится.
 
 // Pause ставит фарм на паузу или снимает с неё.
 func (e *Engine) Pause() {
@@ -17,6 +17,9 @@ func (e *Engine) Pause() {
 }
 
 func (e *Engine) paused() bool { e.mu.Lock(); defer e.mu.Unlock(); return e.st.Paused }
+
+// pausing: пора встать. В полёте нельзя: без клавиш персонаж упадёт мимо поля.
+func (e *Engine) pausing() bool { return !e.vigil.rest && e.paused() }
 
 // standBy отпускает клавиши и стоит на месте, пока человек не снимет паузу.
 func (e *Engine) standBy() error {
@@ -45,6 +48,18 @@ func (e *Engine) away() error { _, err := e.awayFor(awayMost); return err }
 
 // awayFor говорит ещё, сколько ждал.
 func (e *Engine) awayFor(most time.Duration) (time.Duration, error) {
+	start := e.g.Now()
+	if e.pausing() {
+		if err := e.standBy(); err != nil {
+			return e.g.Now().Sub(start), err
+		}
+	}
+	_, err := e.behind(most)
+	return e.g.Now().Sub(start), err
+}
+
+// behind ждёт, пока игра снова окажется впереди.
+func (e *Engine) behind(most time.Duration) (time.Duration, error) {
 	start := e.g.Now()
 	if e.g.Focused() {
 		err := e.adapt()
