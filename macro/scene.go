@@ -74,5 +74,41 @@ func (e *Engine) terrain() string {
 		}
 		out += fmt.Sprintf(" %02x%02x%02x", sum[0]/n, sum[1]/n, sum[2]/n)
 	}
-	return out
+	return out + bluePanel(pic)
+}
+
+// bluePanel — где на снимке синее цвета окон игры, в процентах экрана. Одно и то же место в нескольких записях подряд значит, что
+// экран закрывает окно, а не что макрос заблудился.
+func bluePanel(pic image.Image) string {
+	b := pic.Bounds()
+	var xs, ys [20]int
+	n, all := 0, 0
+	for j := range ys {
+		for i := range xs {
+			R, G, B, _ := pic.At(b.Min.X+(2*i+1)*b.Dx()/40, b.Min.Y+(2*j+1)*b.Dy()/40).RGBA()
+			r, g, bl := int(R>>8), int(G>>8), int(B>>8)
+			all++
+			if r < 70 && g > 75 && g < 150 && bl > 150 && bl > g*3/2 {
+				xs[i], ys[j], n = xs[i]+1, ys[j]+1, n+1
+			}
+		}
+	}
+	if n*50 < all {
+		return ""
+	}
+	span := func(v [20]int) (int, int) { // крайние ряды, где такого цвета хотя бы две точки
+		from, to := -1, 0
+		for i, c := range v {
+			if c >= 2 {
+				if from < 0 {
+					from = i
+				}
+				to = i + 1
+			}
+		}
+		return max(from, 0) * 5, to * 5
+	}
+	x0, x1 := span(xs)
+	y0, y1 := span(ys)
+	return fmt.Sprintf(", синее %d%%, %d-%d на %d-%d", n*100/all, x0, x1, y0, y1)
 }

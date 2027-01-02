@@ -14,6 +14,7 @@ import (
 const (
 	gameLink   = "roblox://placeId=1537690962" // Bee Swarm Simulator
 	joinMost   = 4 * time.Minute               // столько игра загружается на слабом компьютере
+	freeTries  = 2                             // столько раз искать свободный улей, прежде чем открыть игру заново
 	joinTries  = 3                             // столько раз подряд заходить, если ни одного круга не вышло
 	kickedWait = 2 * time.Minute               // игра не предлагает вернуться: вдруг человек сам зашёл с телефона
 	spawnFar   = 59.                           // от места, где появляются без улья, до ряда ульев
@@ -279,15 +280,17 @@ func (e *Engine) relaunch() error {
 // anew: улей так и не нашёлся, хотя игра идёт, и макрос остановился бы до утра. Вместо этого он открывает игру заново: на новом
 // сервере улей можно занять с чистого листа. why — с чем остановиться, если и это уже не помогло.
 func (e *Engine) anew(cfg Config, why error) error {
-	if e.joins++; !cfg.Rejoin || e.joins > joinTries {
-		return why
-	}
 	e.keep("улья не видно.png")
 	e.stage(0)
-	if err := e.relaunch(); errors.Is(err, errKicked) {
-		return why
-	} else if err != nil {
-		return err
+	for {
+		if e.joins++; !cfg.Rejoin || e.joins > joinTries {
+			return why
+		}
+		if err := e.relaunch(); err == nil {
+			break
+		} else if !errors.Is(err, errKicked) {
+			return err
+		}
 	}
 	e.mishap("errand", true, "Улья не видно, открыл игру заново")
 	return e.claim(cfg, true)
@@ -363,6 +366,7 @@ func (e *Engine) claim(cfg Config, fresh bool) error {
 		}
 	}
 	e.keep("не нашёл свободный улей.png")
+	e.noFree++
 	e.mishap("nohome", false, fmt.Sprintf("Свободный улей не нашёл, %s", e.terrain()))
 	return nil
 }

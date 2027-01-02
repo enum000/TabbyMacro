@@ -205,6 +205,7 @@ type lostLink struct {
 	back        time.Time // когда игра загрузится
 	in          func()    // человек появился в игре
 	clicks, new int
+	late        int // столько первых запусков не загрузятся
 }
 
 func (s *sim) Relaunch(string) error {
@@ -213,7 +214,9 @@ func (s *sim) Relaunch(string) error {
 		s.cut = s.link
 	}
 	s.cut.new++
-	s.cut.back = s.now.Add(40 * time.Second)
+	if s.cut.back = s.now.Add(40 * time.Second); s.cut.new <= s.cut.late {
+		s.cut.back = time.Time{}
+	}
 	return nil
 }
 

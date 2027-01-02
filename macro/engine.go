@@ -214,6 +214,7 @@ type Engine struct {
 	righting bool                 // макрос как раз возвращает её
 	rising   bool                 // персонаж появляется после ресета, и камеру вот-вот поставит ровно сама игра
 	hands    int                  // сколько раз возвращал
+	noFree   int                  // сколько раз подряд не нашёл и свободного улья, см. rejoin.go
 	joins    int                  // сколько раз подряд заходил в игру снова, см. rejoin.go
 	numb     bool                 // чужие движения мыши от своих не отличить
 	turnedAt time.Time            // когда поворачивалась камера
@@ -1384,7 +1385,7 @@ func (e *Engine) convert(cfg Config, selling bool) error {
 		v, ok = e.look()
 	}
 	if !ok {
-		return errors.New("не вижу полоску Pollen вверху экрана. Открой настройки и нажми «Проверить экран»")
+		return errBar
 	}
 	e.full = false
 	written, h := e.signNow()
@@ -1964,7 +1965,7 @@ func (e *Engine) Start() error {
 		if err := e.ready(); err != nil {
 			return err
 		}
-		badHive, badField, lost := 0, 0, 0
+		badHive, badField, lost, badBar := 0, 0, 0, 0
 		for n := 0; ; {
 			cfg := e.Config()
 			routes := e.plan(cfg) // поле можно поменять на ходу: макрос перейдёт на него со следующего круга
@@ -1989,7 +1990,7 @@ func (e *Engine) Start() error {
 			}
 			switch {
 			case err == nil:
-				badHive, badField, lost, e.joins, e.respites = 0, 0, 0, 0, 0
+				badHive, badField, lost, badBar, e.joins, e.respites, e.noFree = 0, 0, 0, 0, 0, 0, 0
 				if r == queued { // поле по желанию квеста очередь не двигает
 					n++
 				}
@@ -2009,12 +2010,18 @@ func (e *Engine) Start() error {
 				e.keep("улей не принял.png")
 				e.say("Улей не принял пыльцу, пробую ещё раз")
 			case errors.Is(err, errHome):
-				if badHive++; badHive >= maxBad {
+				if badHive++; badHive >= maxBad || e.noFree >= freeTries {
+					e.noFree = 0
 					if err := e.anew(cfg, err); errors.Is(err, errFocus) || errors.Is(err, errMoved) {
 						e.releaseAll()
 						if err := e.awaitGame(); err != nil {
 							return err
 						}
+					} else if errors.Is(err, errHome) { // игра не загрузилась: может, у неё самой перерыв или пропал интернет
+						if err := e.respite(err); err != nil {
+							return err
+						}
+						e.joins = 0
 					} else if err != nil {
 						return err
 					}
@@ -2038,6 +2045,19 @@ func (e *Engine) Start() error {
 				e.say("Ресет не сработал, пробую ещё раз")
 			case errors.Is(err, errOff):
 				e.say("Пришёл не в тот угол, начинаю круг заново")
+			case errors.Is(err, errBar): // полоску могло закрыть окно игры, и новый ресет его часто убирает
+				if badBar++; badBar == 1 {
+					e.keep("не вижу полоску.png")
+					e.mishap("errand", false, "Не вижу полоску Pollen. "+e.scene())
+				}
+				if badBar >= maxBlind {
+					if err := e.respite(err); err != nil {
+						return err
+					}
+					badBar = maxBlind - 2
+					break
+				}
+				e.say("Не вижу полоску Pollen, пробую ещё раз")
 			case errors.Is(err, errCannon):
 				if badField++; badField >= maxBad {
 					if err := e.respite(err); err != nil {
@@ -2123,8 +2143,12 @@ func (e *Engine) respite(err error) error {
 // maxBad — сколько неудачных кругов подряд терпеть. Макрос с каждым разом меняет то, что не помогло, поэтому попыток несколько.
 const maxBad = 6
 
+// maxBlind — сколько кругов подряд терпеть, что полоски Pollen не видно. Если её не видно с самого начала, человеку лучше узнать об этом скорее.
+const maxBlind = 3
+
 var (
 	errLost    = errors.New("пыльца не прибавляется")
+	errBar     = errors.New("не вижу полоску Pollen вверху экрана. Открой настройки и нажми «Проверить экран»")
 	errKnocked = errors.New("пыльца перестала прибавляться")
 )
 

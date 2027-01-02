@@ -209,14 +209,18 @@ func TestRejoin(t *testing.T) {
 func TestAnew(t *testing.T) {
 	t.Parallel()
 	w := bssWorld(t)
-	for _, on := range []bool{true, false} {
-		t.Run(fmt.Sprint(on), func(t *testing.T) {
+	for _, c := range []struct {
+		on   bool
+		late int // сколько запусков игра не загрузится
+	}{{true, 0}, {true, 1}, {false, 0}} {
+		on := c.on
+		t.Run(fmt.Sprint(c), func(t *testing.T) {
 			t.Parallel()
 			s := newSim()
 			s.from, s.sellSec, s.rounds = s.now, 5, true
 			m := settle(t, s, w, 4)
 			evict(s, w, m, "xxxxxx", 0)
-			s.link = &lostLink{in: func() {
+			s.link = &lostLink{late: c.late, in: func() {
 				evict(s, w, m, "..xxxx", 0)
 				s.x, s.z, s.yaw, s.bag, s.flying, s.dead = worldR-87, -82-hiveA, 0, 0, time.Time{}, time.Time{}
 				m.dead = false
@@ -236,7 +240,7 @@ func TestAnew(t *testing.T) {
 			}
 			st := run(t, s, e, func(x State) bool { return x.Cycles >= 1 })
 			t.Logf("улей %d, открыл заново %d, %.0f с, %q", e.Config().Hive, s.link.new, s.now.Sub(s.from).Seconds(), st.Error)
-			if on && (st.Error != "" || e.Config().Hive != 2 || s.link.new != 1) || !on && (st.Error == "" || s.link.new != 0) {
+			if on && (st.Error != "" || e.Config().Hive != 2 || s.link.new != 1+c.late) || !on && (st.Error == "" || s.link.new != 0) {
 				t.Errorf("%v", st.Log)
 			}
 		})
