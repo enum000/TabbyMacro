@@ -335,7 +335,7 @@ const gates = {
 
 const unfresh = new Set() // на эти сообщения об обновлении уже ответили
 // news — что нового в этой версии, коротко. Меняется с каждым выпуском.
-const news = ['0.23.15', 'F2 ставит на паузу сразу, а не только на поле', 'F3 останавливает сразу, даже когда макрос читает экран']
+const news = ['0.23.16', 'Надёжнее находит свободный улей', 'Сам открывает Roblox, если игра закрылась']
 const freshPage = () => button('freshpage', 'Что нового', () => post('update/page').then(v => v.error && toast(upper(v.error), true)))
 const freshGo = () => button('freshgo', 'Обновить', () => post('update').then(v => v.error && toast(upper(v.error), true)), false, 'main')
 // freshNow — что сказать об обновлении: ключ, слова, плохо ли это и кнопки.

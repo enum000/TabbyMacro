@@ -32,6 +32,10 @@ type sim struct {
 	menu          int
 	rival         func() bool // рядом чужой игрок, и вместо своей подсказки висит обмен с ним
 	rivalPic      *image.RGBA
+	shut          bool                  // Roblox вылетел, окна нет
+	talk          int                   // столько раз ещё нажать, чтобы разговор кончился
+	askNo         func(img *image.RGBA) // вопрос с Yes и No посреди экрана, пока на него не ответят No
+	askedYes      bool
 	notice        *image.RGBA // окно с кнопкой OK посреди экрана, пока его не закроют
 	trades        int         // сколько раз макрос отправил ему заявку
 	dead          time.Time
@@ -214,6 +218,7 @@ func (s *sim) Relaunch(string) error {
 		s.cut = s.link
 	}
 	s.cut.new++
+	s.shut = false
 	if s.cut.back = s.now.Add(40 * time.Second); s.cut.new <= s.cut.late {
 		s.cut.back = time.Time{}
 	}
@@ -362,9 +367,9 @@ func (s *sim) hasty() int {
 }
 
 func (s *sim) lock() func()                { s.mu.Lock(); return s.mu.Unlock }
-func (s *sim) Window() (image.Point, bool) { return image.Pt(1280, 720), true }
+func (s *sim) Window() (image.Point, bool) { defer s.lock()(); return image.Pt(1280, 720), !s.shut }
 func (s *sim) Focus() bool                 { return true }
-func (s *sim) Focused() bool               { defer s.lock()(); return s.now.After(s.unfocusedTill) }
+func (s *sim) Focused() bool               { defer s.lock()(); return s.now.After(s.unfocusedTill) && !s.shut }
 func (s *sim) Beep(bool)                   {}
 func (s *sim) CenterMouse()                { s.Point(image.Pt(640, 360)) }
 func (s *sim) Point(p image.Point)         { defer s.lock()(); s.mouse = p }
@@ -407,6 +412,16 @@ func (s *sim) Send(k Key, d bool) {
 	}
 	if k == MouseL && s.mouse.In(image.Rect(545, 390, 735, 430)) {
 		s.notice = nil
+	}
+	if k == MouseL && s.askNo != nil {
+		if s.mouse.In(image.Rect(680, 380, 800, 430)) {
+			s.askNo = nil
+		} else if s.mouse.In(image.Rect(480, 380, 600, 430)) {
+			s.askNo, s.askedYes = nil, true
+		}
+	}
+	if k == MouseL && s.talk > 0 && s.mouse.Y > 480 {
+		s.talk--
 	}
 	switch k {
 	case KeyLeft, KeyRight:
@@ -552,6 +567,23 @@ func (s *sim) Capture(r image.Rectangle) (*image.RGBA, error) {
 		s.cut.btn = drawnDialog(all, 500, 300, color.RGBA{57, 59, 61, 255}, s.cut.alone)
 		draw.Draw(img, r, all, r.Min, draw.Src)
 		return img, nil
+	}
+	if s.talk > 0 || s.askNo != nil {
+		ask, talk := s.askNo, s.talk > 0
+		defer func() {
+			for i := range img.Pix {
+				if i%4 < 3 {
+					img.Pix[i] = uint8(int(img.Pix[i]) * 3 / 10)
+				}
+			}
+			if ask != nil {
+				ask(img)
+			}
+			if talk {
+				draw.Draw(img, image.Rect(340, 540, 940, 552).Intersect(r), image.NewUniform(color.RGBA{34, 87, 168, 255}), image.Point{}, draw.Src)
+				draw.Draw(img, image.Rect(340, 552, 940, 690).Intersect(r), image.NewUniform(color.RGBA{50, 131, 255, 255}), image.Point{}, draw.Src)
+			}
+		}()
 	}
 	if s.notice != nil { // всё, кроме окна, темнеет
 		defer func() {

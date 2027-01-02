@@ -204,6 +204,7 @@ type natroWalk struct {
 	gone   int          // подсказка была, но пропала, пока он к ней возвращался
 	trades int          // вместо улья предлагали обмен
 	calm   bool         // ищет подсказку с остановками
+	east   float64      // на сколько студов ушёл вправо, если камера не повёрнута
 }
 
 // natroStep — кусок дороги: с какими клавишами, как стояла камера и сколько прошёл.
@@ -222,6 +223,7 @@ func (e *Engine) natroRun(name string, vars map[string]ahkVal) error {
 	n := &natroWalk{e: e, at: e.g.Now(), trod: new([]natroStep), ink: e.ink}
 	e.trod, e.ink = n.trod, nil
 	defer func() {
+		e.aloft = false
 		e.releaseAll()
 		if n.locked { // иначе камера так и останется привязанной к персонажу
 			e.g.Send(KeyShift, true)
@@ -256,6 +258,7 @@ func (n *natroWalk) key(k Key, down bool) error {
 	if k == KeyE && !down {
 		n.fired, n.flew = true, true
 		n.e.vigil.flies(true)
+		n.e.aloft = true
 	}
 	return nil
 }
@@ -282,6 +285,7 @@ func (n *natroWalk) tap(k Key, times int) error {
 	if k == KeyE {
 		n.fired, n.flew = true, true
 		n.e.vigil.flies(true)
+		n.e.aloft = true
 	}
 	return nil
 }
@@ -373,6 +377,7 @@ func (n *natroWalk) walkTill(studs float64, stop func() bool) (bool, error) {
 			*n.trod = append(*n.trod, natroStep{keys, e.yaw, studs - max(0, left)})
 		}()
 	}
+	e.aloft = false // по шагам дорога идёт только на земле
 	for left > 0 {
 		speed := e.pace()
 		step := min(time.Duration(left/speed*float64(time.Second))+time.Microsecond, 30*time.Millisecond)
@@ -389,6 +394,7 @@ func (n *natroWalk) walkTill(studs float64, stop func() bool) (bool, error) {
 		now := e.g.Now()
 		gone := now.Sub(n.at).Seconds() * speed
 		left -= gone
+		n.east += gone * float64(btoi(e.held[KeyD])-btoi(e.held[KeyA]))
 		n.inked(gone)
 		n.at = now
 		e.vigil.peek(e, time.Duration(left/speed*float64(time.Second))) // не погиб ли. Время, пока смотрит, посчитает следующий шаг

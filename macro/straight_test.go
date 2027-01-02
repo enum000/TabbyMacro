@@ -185,7 +185,9 @@ func TestNoFalseTurn(t *testing.T) {
 		s := newSim()
 		s.from = s.now
 		m := settle(t, s, w, 3)
-		s.vista = func(x, z float64) (color.RGBA, bool) { return color.RGBA{190, 220, 238, 255}, seen && z < -12 && z > -70 }
+		s.vista = func(x, z float64) (color.RGBA, bool) {
+			return color.RGBA{190, 220, 238, 255}, seen && z < -12 && z > -70
+		}
 		e := newEngine(s, Store{t.TempDir()})
 		cfg := e.Config()
 		cfg.Hive = 3

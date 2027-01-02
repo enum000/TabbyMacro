@@ -92,7 +92,7 @@ func vista(img *image.RGBA) (way int, up, low float64) {
 // совсем: когда камера смотрит от улья, сам улей подпирает её сзади, она стоит вплотную, и под персонажем виден один круг (1 января).
 // Сначала верит всему экрану, и только если по нему непонятно, земле вокруг персонажа.
 func (e *Engine) faceHive() error {
-	var back, front, up, low float64
+	var back, front, up, low, side float64
 	var way int
 	e.faced = false
 	defer func() { e.faced = way > 0 || way == 0 && back < 1 && back-front >= floorAround }()
@@ -111,8 +111,10 @@ func (e *Engine) faceHive() error {
 			if !e.g.Focused() { // на снимке уже другое окно
 				continue
 			}
-			if back, front = 1, 0; p != nil {
+			if back, front, side = 1, 0, 0; p != nil {
 				back, front = p.floors()
+				left, right := p.spun(2).floors() // справа стало впереди, а слева сзади
+				side = right - left
 			}
 			return nil
 		}
@@ -120,7 +122,9 @@ func (e *Engine) faceHive() error {
 	if err := look(); err != nil {
 		return err
 	}
-	e.facing = fmt.Sprintf("Пол у улья: сзади %.0f%%, впереди %.0f%%, экран %.0f%% и %.0f%%", back*100, front*100, low*100, up*100)
+	// Сбоку пола бывает больше и при верной камере, поэтому поворачивать по этому числу нельзя. Оно только для записи о сбое: по нему видно,
+	// появляется ли персонаж к улью боком.
+	e.facing = fmt.Sprintf("Пол у улья: сзади %.0f%%, впереди %.0f%%, вбок %.0f%%, экран %.0f%% и %.0f%%", back*100, front*100, side*100, low*100, up*100)
 	blind := func() bool { return way == 0 && back < floorSeen && front < floorSeen }
 	if way > 0 || e.floorless && blind() {
 		return nil

@@ -246,3 +246,96 @@ func TestAnew(t *testing.T) {
 		})
 	}
 }
+
+// oddSign — красная или синяя подсказка у чужого улья. Слова в ней макросу незнакомы.
+func oddSign(t *testing.T, blue bool) *image.RGBA {
+	src := load(t, "signs/trade.png")
+	b := src.Bounds()
+	out := image.NewRGBA(b)
+	for y := b.Min.Y; y < b.Max.Y; y++ {
+		for x := b.Min.X; x < b.Max.X; x++ {
+			c := src.RGBAAt(b.Min.X+b.Max.X-1-x, y)
+			if blue {
+				out.SetRGBA(x, y, c)
+			} else {
+				out.SetRGBA(x, y, color.RGBA{c.B, c.R, c.R, 255})
+			}
+		}
+	}
+	return out
+}
+
+// У занятых ульев висят подсказки, которых макрос не знает: у соседа выключен обмен. Первая такая не должна обрывать поиск.
+func TestClaimPastNeighbours(t *testing.T) {
+	t.Parallel()
+	w := bssWorld(t)
+	for _, c := range []struct {
+		taken string
+		blue  bool
+		want  int
+	}{{"..xxxx", false, 2}, {"..xxxx", true, 2}, {"x.xxxx", true, 2}, {"xxxxx.", false, 6}, {"xxxxx.", true, 6}, {".xxxxx", true, 1}} {
+		t.Run(fmt.Sprint(c), func(t *testing.T) {
+			t.Parallel()
+			s := newSim()
+			s.from, s.sellSec, s.rounds = s.now, 5, true
+			m := settle(t, s, w, 2)
+			evict(s, w, m, c.taken, 0)
+			s.rivalPic = oddSign(t, c.blue)
+			s.rival = func() bool {
+				for i := 1; i <= hives; i++ {
+					if h, _ := w.Place("hive", strconv.Itoa(i)); c.taken[i-1] == 'x' && m.b.At.Flat(h.At) < 6 {
+						return true
+					}
+				}
+				return false
+			}
+			e := newEngine(s, Store{t.TempDir()})
+			cfg := e.Config()
+			cfg.Learn, cfg.Hive, cfg.Field, cfg.MaxMin = "off", 2, "Pine Tree", 1
+			if err := e.SetConfig(cfg); err != nil {
+				t.Fatal(err)
+			}
+			st := run(t, s, e, func(x State) bool { return x.Cycles >= 1 })
+			t.Logf("улей %d, ресетов %d, E у чужих %d, %.0f с, %q", e.Config().Hive, s.resets, s.trades, s.now.Sub(s.from).Seconds(), st.Error)
+			if st.Error != "" || e.Config().Hive != c.want || s.homeless {
+				t.Errorf("занял %d, а свободен %d\n%v", e.Config().Hive, c.want, st.Log)
+			}
+		})
+	}
+}
+
+// Свой улей на месте, а у соседей с обеих сторон висит незнакомая подсказка. Домой макрос приходит к себе и номер улья не меняет.
+func TestHomeBesideNeighbours(t *testing.T) {
+	t.Parallel()
+	w := bssWorld(t)
+	for _, blue := range []bool{false, true} {
+		t.Run(fmt.Sprint(blue), func(t *testing.T) {
+			t.Parallel()
+			s := newSim()
+			s.from, s.sellSec, s.rounds = s.now, 5, true
+			m := settle(t, s, w, 3)
+			s.rivalPic = oddSign(t, blue)
+			near := 0
+			s.rival = func() bool {
+				for _, i := range []int{1, 2, 4, 5, 6} {
+					if h, _ := w.Place("hive", strconv.Itoa(i)); m.b.At.Flat(h.At) < 6 {
+						near++
+						return true
+					}
+				}
+				return false
+			}
+			e := newEngine(s, Store{t.TempDir()})
+			cfg := e.Config()
+			cfg.Learn, cfg.Hive, cfg.Field, cfg.MaxMin = "off", 3, "Pine Tree", 1
+			if err := e.SetConfig(cfg); err != nil {
+				t.Fatal(err)
+			}
+			st := run(t, s, e, func(x State) bool { return x.Cycles >= 2 })
+			t.Logf("ресетов %d, чужие подсказки на экране %d, E у чужих %d, %q", s.resets, near, s.trades, st.Error)
+			if st.Error != "" || e.Config().Hive != 3 {
+				t.Errorf("улей стал %d\n%v", e.Config().Hive, st.Log)
+			}
+		})
+	}
+}

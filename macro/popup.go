@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"image"
 	"time"
 )
@@ -87,4 +88,42 @@ func (e *Engine) dismiss() (bool, error) {
 	}
 	e.aside()
 	return true, e.sleep(400 * time.Millisecond)
+}
+
+// clearWay закрывает и остальные окна игры, которые ресет не убирает: вопрос с Yes и No, на который отвечает No, и разговор с медведем.
+// Звать её можно, только когда макрос сам ни о чём игру не спрашивал.
+func (e *Engine) clearWay() (bool, error) {
+	if closed, err := e.dismiss(); closed || err != nil {
+		return closed, err
+	}
+	if _, asked := e.button("yes"); asked {
+		if no, ok := e.button("no"); ok {
+			e.keep("окно игры.png")
+			e.note("Экран закрывал вопрос игры, отвечаю No")
+			if err := e.click(no); err != nil {
+				return false, err
+			}
+			e.aside()
+			return true, e.sleep(400 * time.Millisecond)
+		}
+	}
+	size, ok := e.g.Window()
+	if !ok {
+		return false, nil
+	}
+	img, err := e.g.Capture(talkArea(size))
+	if err != nil {
+		return false, nil
+	}
+	if _, talks := seeTalk(img); !talks {
+		return false, nil
+	}
+	e.keep("окно игры.png")
+	e.note("Экран закрывал разговор, прощёлкиваю его")
+	err = e.talkOver()
+	e.aside()
+	if errors.Is(err, errTalk) { // не кончается: пусть дальше решает ресет
+		err = nil
+	}
+	return err == nil, err
 }

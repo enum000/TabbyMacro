@@ -459,7 +459,7 @@ func (c *superRun) step(s superStep) error {
 			return nil
 		}
 		if _, ok := e.g.Window(); !ok {
-			return errors.New("окно Roblox закрылось")
+			return errShut
 		}
 		if score() == was {
 			c.bad(s.rows[0], "%v", err)

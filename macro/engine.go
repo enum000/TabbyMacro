@@ -120,6 +120,7 @@ type Engine struct {
 	cfg       Config
 	stop      chan struct{}
 	done      chan struct{}
+	aloft     bool      // летит из пушки: паузу пока не ставить
 	finish    bool      // F2 во время записи
 	balloonAt time.Time // когда шар у улья сдан полностью
 	started   time.Time
@@ -206,20 +207,22 @@ type Engine struct {
 
 	common atomic.Pointer[spotMap] // где застревают остальные, см. common.go
 
-	walls    map[string]roadWalls // нужные упоры, которые макрос узнал сам
-	touched  map[Key]time.Time    // когда клавишу в прошлый раз нажали или отпустили
-	outToo   bool                 // для проверок: обходить препятствия и от улья к пушке
-	passed   []passed             // дороги, про которые ещё не ясно, туда ли они привели
-	fails    map[string]int       // сколько раз подряд дорога привела не туда
-	jumped   time.Time            // когда был прыжок
-	swung    swing                // на сколько камеру повернул человек
-	righting bool                 // макрос как раз возвращает её
-	rising   bool                 // персонаж появляется после ресета, и камеру вот-вот поставит ровно сама игра
-	hands    int                  // сколько раз возвращал
-	noFree   int                  // сколько раз подряд не нашёл и свободного улья, см. rejoin.go
-	joins    int                  // сколько раз подряд заходил в игру снова, см. rejoin.go
-	numb     bool                 // чужие движения мыши от своих не отличить
-	turnedAt time.Time            // когда поворачивалась камера
+	walls      map[string]roadWalls // нужные упоры, которые макрос узнал сам
+	touched    map[Key]time.Time    // когда клавишу в прошлый раз нажали или отпустили
+	outToo     bool                 // для проверок: обходить препятствия и от улья к пушке
+	passed     []passed             // дороги, про которые ещё не ясно, туда ли они привели
+	fails      map[string]int       // сколько раз подряд дорога привела не туда
+	jumped     time.Time            // когда был прыжок
+	swung      swing                // на сколько камеру повернул человек
+	righting   bool                 // макрос как раз возвращает её
+	rising     bool                 // персонаж появляется после ресета, и камеру вот-вот поставит ровно сама игра
+	hands      int                  // сколько раз возвращал
+	noFree     int                  // сколько раз подряд не нашёл и свободного улья, см. rejoin.go
+	basics     []string             // какие настройки Roblox мешают, см. basics.go
+	othersSeen int                  // сколько незнакомых подсказок встретил, пока искал свободный улей
+	joins      int                  // сколько раз подряд заходил в игру снова, см. rejoin.go
+	numb       bool                 // чужие движения мыши от своих не отличить
+	turnedAt   time.Time            // когда поворачивалась камера
 
 	finder                 tokenFinder                      // кто находит токены; nil — фармить просто рисунком
 	posts                  func(*image.RGBA, lens) []spotXY // кто находит спринклеры, nil — место на поле только по счёту
@@ -372,7 +375,8 @@ func (e *Engine) begin(mode string, work func() error) error {
 	go func() {
 		defer close(done)
 		e.passed, e.noMenu = nil, 0 // в прошлый раз меню могло не открыться, но это не навсегда
-		e.full = false              // остановили по дороге домой: в новом запуске это уже не «не дошёл до улья»
+		e.aloft = false
+		e.full = false // остановили по дороге домой: в новом запуске это уже не «не дошёл до улья»
 		if mode != "record" {
 			go e.watch20(done)
 		}
@@ -735,11 +739,16 @@ func (e *Engine) reset(cfg Config) error {
 	}
 	found := e.want("hint")
 	defer found()
-	slow := 0                                             // сколько раз уже нажимал ресет медленнее
+	slow, cleared := 0, 0                                 // сколько раз уже нажимал ресет медленнее и сколько окон закрыл
 	for i := 0; e.hint() == noHint && !e.trading(); i++ { // у улья вверху синяя подсказка или красная, если он уже делает мёд
-		if closed, err := e.dismiss(); err != nil {
+		clear := e.dismiss
+		if i%4 == 3 && cleared < 5 { // остальные окна редкие, а искать их дольше
+			clear = e.clearWay
+		}
+		if closed, err := clear(); err != nil {
 			return err
 		} else if closed {
+			cleared++
 			continue
 		}
 		if i == 12 {
@@ -894,7 +903,7 @@ func (e *Engine) play(r *Route) error { return e.playFrom(r, 0) }
 
 // playFrom — то же с середины дороги: персонаж уже стоит там, где он был на отметке start, и камера повёрнута как там.
 func (e *Engine) playFrom(r *Route, start float64) error {
-	defer func() { e.early = 0; e.sees("") }()
+	defer func() { e.early, e.aloft = 0, false; e.sees("") }()
 	defer e.releaseAll()
 	air := flights(r.Events)
 	pos, last := start, e.g.Now() // где мы в записи, мс
@@ -923,6 +932,7 @@ func (e *Engine) playFrom(r *Route, start float64) error {
 	e.cut = cutAt{r: r, ms: start, went: e.went}
 	to := func(ms int) error {
 		for {
+			e.aloft = flying(air, pos)
 			e.vigil.flies(flying(air, pos) || r.Name != "" && float64(r.Ms)-pos < deadFar)
 			now := e.g.Now()
 			if !flying(air, pos) && (!e.g.Focused() || e.swayed() || e.pausing()) {
@@ -1745,7 +1755,7 @@ func (e *Engine) farm(cfg Config, field string) error {
 				}
 			}
 			if now.Sub(seenAt) > 25*time.Second {
-				return false, errors.New("полоска Pollen пропала. Похоже, игра вылетела или открыто меню")
+				return false, errGone
 			}
 			return false, nil
 		}
@@ -1988,6 +1998,7 @@ func (e *Engine) Start() error {
 		if err := e.ready(); err != nil {
 			return err
 		}
+		e.checkBasics()
 		badHive, badField, lost, badBar := 0, 0, 0, 0
 		for n := 0; ; {
 			cfg := e.Config()
@@ -2007,11 +2018,25 @@ func (e *Engine) Start() error {
 			if errors.Is(err, errOff) || errors.Is(err, errCannon) || errors.Is(err, errLost) || errors.Is(err, errStuck) {
 				e.failed()
 			}
+			if errors.Is(err, errGone) { // полоска пропала уже на поле: либо пропала связь, либо её что-то закрыло, как и до поля
+				back := e.cameBack(cfg, err)
+				if back != nil && !errors.Is(back, errGone) {
+					err = back
+				} else if err = errBar; back == nil {
+					badBar = 0
+					continue
+				}
+			}
 			if badField > 0 && badField%3 == 2 && (errors.Is(err, errCannon) || errors.Is(err, errStuck) || errors.Is(err, errLost)) && len(routes) > 1 {
 				e.say("Дорога на %s не получается, иду на другое поле", r.Name)
 				n++
 			}
 			switch {
+			case errors.Is(err, errShut):
+				if err := e.reopen(cfg); err != nil {
+					return err
+				}
+				badHive = 0
 			case err == nil:
 				badHive, badField, lost, badBar, e.joins, e.respites, e.noFree = 0, 0, 0, 0, 0, 0, 0
 				if r == queued { // поле по желанию квеста очередь не двигает
@@ -2023,7 +2048,7 @@ func (e *Engine) Start() error {
 				if lost++; lost > 10 {
 					return errors.New("окно Roblox всё время теряется")
 				}
-				if err := e.awaitGame(); err != nil {
+				if err := e.comeForward(cfg); err != nil {
 					return err
 				}
 			case errors.Is(err, errHive):
@@ -2037,7 +2062,7 @@ func (e *Engine) Start() error {
 					e.noFree = 0
 					if err := e.anew(cfg, err); errors.Is(err, errFocus) || errors.Is(err, errMoved) {
 						e.releaseAll()
-						if err := e.awaitGame(); err != nil {
+						if err := e.comeForward(cfg); err != nil {
 							return err
 						}
 					} else if errors.Is(err, errHome) { // игра не загрузилась: может, у неё самой перерыв или пропал интернет
@@ -2058,7 +2083,7 @@ func (e *Engine) Start() error {
 				if cfg.Rejoin {
 					if err := e.regain(cfg, badHive > 1); errors.Is(err, errFocus) || errors.Is(err, errMoved) {
 						e.releaseAll()
-						if err := e.awaitGame(); err != nil {
+						if err := e.comeForward(cfg); err != nil {
 							return err
 						}
 					} else if err != nil {
@@ -2071,7 +2096,7 @@ func (e *Engine) Start() error {
 			case errors.Is(err, errBar): // полоску могло закрыть окно игры, и новый ресет его часто убирает
 				if badBar++; badBar == 1 {
 					e.keep("не вижу полоску.png")
-					e.mishap("errand", false, "Не вижу полоску Pollen. "+e.scene())
+					e.mishap("errand", false, fmt.Sprintf("Не вижу полоску Pollen. Мешающих настроек Roblox %d. %s", len(e.basics), e.scene()))
 				}
 				if badBar >= maxBlind {
 					if err := e.respite(err); err != nil {
@@ -2136,7 +2161,7 @@ func (e *Engine) awaitGame() error {
 			return err
 		}
 		if _, ok := e.g.Window(); !ok {
-			return errors.New("окно Roblox закрылось")
+			return errShut
 		}
 	}
 	e.phase("macro")
@@ -2173,6 +2198,8 @@ var (
 	errLost    = errors.New("пыльца не прибавляется")
 	errBar     = errors.New("не вижу полоску Pollen вверху экрана. Открой настройки и нажми «Проверить экран»")
 	errKnocked = errors.New("пыльца перестала прибавляться")
+	errGone    = errors.New("полоска Pollen пропала. Похоже, игра вылетела или открыто меню")
+	errShut    = errors.New("окно Roblox закрылось")
 )
 
 // circle — один круг: домой с прошлого поля, пыльца, дела, новое поле. at — поле по очереди, квест может его поменять.

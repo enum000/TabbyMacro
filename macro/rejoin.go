@@ -17,6 +17,7 @@ const (
 	freeTries  = 2                             // столько раз искать свободный улей, прежде чем открыть игру заново
 	joinTries  = 3                             // столько раз подряд заходить, если ни одного круга не вышло
 	kickedWait = 2 * time.Minute               // игра не предлагает вернуться: вдруг человек сам зашёл с телефона
+	shutWait   = 30 * time.Second              // столько ждать, не вернётся ли окно само
 	spawnFar   = 59.                           // от места, где появляются без улья, до ряда ульев
 	spawnHive  = 4                             // напротив него этот улей
 )
@@ -299,6 +300,59 @@ func (e *Engine) anew(cfg Config, why error) error {
 	return e.claim(cfg, true)
 }
 
+// comeForward ждёт, пока Roblox выйдет вперёд, а если его окна больше нет, открывает игру заново.
+func (e *Engine) comeForward(cfg Config) error {
+	err := e.awaitGame()
+	if errors.Is(err, errShut) {
+		return e.reopen(cfg)
+	}
+	return err
+}
+
+// reopen: окна Roblox больше нет, игра вылетела. Раньше макрос на этом останавливался до утра. Сначала ждёт: окно могло пропасть на миг,
+// а человек мог закрыть игру сам и ещё не нажать стоп.
+func (e *Engine) reopen(cfg Config) error {
+	if _, can := e.g.(interface{ Relaunch(link string) error }); !cfg.Rejoin || !can {
+		return errShut
+	}
+	e.releaseAll()
+	e.stage(0)
+	e.say("Roblox закрылся. Через %d с открою игру заново. Если закрыл её сам, нажми стоп", int(shutWait.Seconds()))
+	defer e.hitch("Roblox закрылся, открываю заново")()
+	for end := e.g.Now().Add(shutWait); e.g.Now().Before(end); {
+		if err := e.sleep(500 * time.Millisecond); err != nil {
+			return err
+		}
+		if _, back := e.g.Window(); back {
+			return nil
+		}
+	}
+	for {
+		if e.joins++; e.joins > joinTries { // не загружается: может, у игры перерыв или пропал интернет
+			if err := e.respite(errShut); err != nil {
+				return err
+			}
+			e.joins = 0
+			continue
+		}
+		if err := e.relaunch(); err == nil {
+			break
+		} else if !errors.Is(err, errKicked) {
+			return calmed(err)
+		}
+	}
+	e.mishap("errand", true, "Roblox закрылся, открыл игру заново")
+	return calmed(e.claim(cfg, true))
+}
+
+// calmed: другое окно или рука человека помешали занять улей. Это не повод остановиться: следующий круг начнёт с ресета.
+func calmed(err error) error {
+	if errors.Is(err, errFocus) || errors.Is(err, errMoved) {
+		return nil
+	}
+	return err
+}
+
 // joined ждёт, пока игра загрузится: видно рюкзак, и камера слушается.
 func (e *Engine) joined(most time.Duration) (bool, error) {
 	since := time.Time{}
@@ -344,6 +398,7 @@ func (e *Engine) joined(most time.Duration) (bool, error) {
 // claim занимает свободный улей. Без улья персонаж появляется напротив четвёртого и смотрит на ряд ульев. fresh — он только что
 // появился и ещё никуда не ходил.
 func (e *Engine) claim(cfg Config, fresh bool) error {
+	e.othersSeen = 0
 	for try, turned := range []int{0, 4} {
 		if try > 0 || !fresh {
 			if err := e.respawn(cfg); err != nil {
@@ -370,7 +425,7 @@ func (e *Engine) claim(cfg Config, fresh bool) error {
 	}
 	e.keep("не нашёл свободный улей.png")
 	e.noFree++
-	e.mishap("nohome", false, fmt.Sprintf("Свободный улей не нашёл, %s", e.terrain()))
+	e.mishap("nohome", false, fmt.Sprintf("Свободный улей не нашёл, незнакомых подсказок %d, %s", e.othersSeen, e.terrain()))
 	return nil
 }
 
@@ -386,29 +441,39 @@ func (e *Engine) freeHive() (int, error) {
 	row := theMap()
 	x := row.hive(spawnHive).x
 	look := func(k Key, studs float64) (int, error) {
-		dx, _ := way([]Key{k})
-		trod := 0.
-		for trod < studs {
+		for trod := 0.; trod < studs; {
 			step := min(12, studs-trod)
 			ok, err := n.prompt(k, secs(step), anyPrompt)
 			if err != nil {
 				return 0, err
 			}
 			trod += step
-			x += dx * step
 			if !ok {
 				continue
 			}
+			now := x + n.east
 			best := 1
 			for i := 2; i <= hives; i++ {
-				if math.Abs(row.hive(i).x-x) < math.Abs(row.hive(best).x-x) {
+				if math.Abs(row.hive(i).x-now) < math.Abs(row.hive(best).x-now) {
 					best = i
 				}
 			}
 			if took, err := e.take(); took || err != nil {
 				return best, err
 			}
-			return 0, nil
+			// Улей занят, а подсказка незнакомая: у соседа закрыт обмен. Проходит её целиком и смотрит дальше: раньше макрос здесь бросал
+			// всю сторону и до свободного улья не доходил.
+			e.othersSeen++
+			n.at = e.g.Now()
+			e.rested()
+			if err := n.key(k, true); err != nil {
+				return 0, err
+			}
+			was := n.east
+			if _, err := n.walkTill(5*natroTile, func() bool { return !e.home() }); err != nil {
+				return 0, err
+			}
+			trod += math.Abs(n.east - was)
 		}
 		return 0, nil
 	}
@@ -424,7 +489,7 @@ func (e *Engine) freeHive() (int, error) {
 		return got, err
 	}
 	n.key(KeyD, false)
-	return look(KeyA, x-row.hive(1).x+10)
+	return look(KeyA, x+n.east-row.hive(1).x+10)
 }
 
 // take нажимает E у свободного улья и смотрит, стал ли он своим.

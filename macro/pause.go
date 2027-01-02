@@ -1,7 +1,6 @@
 package main
 
 import (
-	"errors"
 	"time"
 )
 
@@ -19,7 +18,7 @@ func (e *Engine) Pause() {
 func (e *Engine) paused() bool { e.mu.Lock(); defer e.mu.Unlock(); return e.st.Paused }
 
 // pausing: пора встать. В полёте нельзя: без клавиш персонаж упадёт мимо поля.
-func (e *Engine) pausing() bool { return !e.vigil.rest && e.paused() }
+func (e *Engine) pausing() bool { return !e.aloft && e.paused() }
 
 // standBy отпускает клавиши и стоит на месте, пока человек не снимет паузу.
 func (e *Engine) standBy() error {
@@ -78,7 +77,7 @@ func (e *Engine) behind(most time.Duration) (time.Duration, error) {
 				return err
 			}
 			if _, ok := e.g.Window(); !ok {
-				return errors.New("окно Roblox закрылось")
+				return errShut
 			}
 		}
 		e.phase("macro")
